@@ -15,12 +15,222 @@
     "spec": {
       "description": "spec defines the desired state of ValkeyCluster",
       "properties": {
+        "acl": {
+          "description": "ACL configures the Valkey access control the operator manages.",
+          "properties": {
+            "systemUsers": {
+              "description": "SystemUsers configures the operator's internal users (_operator,\n_replication, _exporter).",
+              "properties": {
+                "passwordRotation": {
+                  "description": "PasswordRotation turns on rotation of the passwords the operator\ngenerates for its internal users. Unset leaves those passwords\nunchanged.",
+                  "properties": {
+                    "intervalDays": {
+                      "default": 30,
+                      "description": "IntervalDays is how many days a password stays current before the\noperator generates the next one. The first rotation happens one\ninterval after rotation is turned on.",
+                      "format": "int32",
+                      "maximum": 3650,
+                      "minimum": 1,
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              },
+              "type": "object",
+              "additionalProperties": false
+            },
+            "users": {
+              "description": "Users managed by the operator",
+              "items": {
+                "description": "ACLUserSpec defines a Valkey ACL user.\nAn unchanged stored user stays valid.",
+                "properties": {
+                  "channels": {
+                    "description": "Channel restrictions",
+                    "properties": {
+                      "patterns": {
+                        "description": "Pub/Sub channel patterns - maps to Valkey: &pattern",
+                        "items": {
+                          "pattern": "^[^\\s]+$",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "type": "object",
+                    "additionalProperties": false
+                  },
+                  "commands": {
+                    "description": "Valkey command categories, commands, and subcommands restrictions for this user",
+                    "properties": {
+                      "allow": {
+                        "description": "Allowed commands for this user",
+                        "items": {
+                          "pattern": "^(@[A-Za-z]+|[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*(\\.[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)*(\\|[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*(\\.[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)*)?)$",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "deny": {
+                        "description": "Denied commands for this user",
+                        "items": {
+                          "pattern": "^(@[A-Za-z]+|[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*(\\.[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)*(\\|[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*(\\.[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*)*)?)$",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "type": "object",
+                    "additionalProperties": false
+                  },
+                  "keys": {
+                    "description": "Key restrictions",
+                    "properties": {
+                      "readOnly": {
+                        "description": "Keys restricted to read-only; maps to Valkey: %R~pattern",
+                        "items": {
+                          "pattern": "^[^\\s]+$",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "readWrite": {
+                        "description": "Keys on which this user can read, and write; maps to Valkey: ~pattern",
+                        "items": {
+                          "pattern": "^[^\\s]+$",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "writeOnly": {
+                        "description": "Keys restricted to write-only; maps to Valkey: %W~pattern",
+                        "items": {
+                          "pattern": "^[^\\s]+$",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "type": "object",
+                    "additionalProperties": false
+                  },
+                  "name": {
+                    "description": "Username",
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "pattern": "^[^\\s]+$",
+                    "type": "string",
+                    "x-kubernetes-validations": [
+                      {
+                        "message": "Username cannot start with '_'",
+                        "reason": "FieldValueForbidden",
+                        "rule": "!self.startsWith('_')"
+                      }
+                    ]
+                  },
+                  "password": {
+                    "default": {},
+                    "description": "Password authentication. An enabled user whose type is Secret, the\ndefault, must name its Secret in secret.name.",
+                    "properties": {
+                      "secret": {
+                        "description": "Reference information to a Secret containing user passwords",
+                        "properties": {
+                          "keys": {
+                            "description": "An array of keys inside the referencing Secret to find passwords; defaults to username\nValkey supports multiple passwords per user for rotation",
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          },
+                          "name": {
+                            "description": "Name of the Secret, in the cluster's namespace, that holds the passwords.\nRequired for an enabled user that authenticates with Secret passwords.",
+                            "type": "string"
+                          }
+                        },
+                        "type": "object",
+                        "additionalProperties": false
+                      },
+                      "type": {
+                        "default": "Secret",
+                        "description": "How the user authenticates with a password",
+                        "enum": [
+                          "Secret",
+                          "Any",
+                          "Disabled"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "type": "object",
+                    "x-kubernetes-validations": [
+                      {
+                        "fieldPath": ".secret",
+                        "message": "secret is only used when type is Secret",
+                        "reason": "FieldValueForbidden",
+                        "rule": "!has(self.secret) || !has(self.type) || self.type == 'Secret'"
+                      }
+                    ],
+                    "additionalProperties": false
+                  },
+                  "permissions": {
+                    "description": "Raw ACL for (additional) permissions. Appended to anything generated.",
+                    "pattern": "^[^\\r\\n]*\\n?$",
+                    "type": "string"
+                  },
+                  "state": {
+                    "default": "Enabled",
+                    "description": "Whether the user can authenticate",
+                    "enum": [
+                      "Enabled",
+                      "Disabled"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object",
+                "x-kubernetes-validations": [
+                  {
+                    "fieldPath": ".password.secret.name",
+                    "message": "password.secret.name is required for an enabled user whose password.type is Secret, the default",
+                    "optionalOldSelf": true,
+                    "reason": "FieldValueRequired",
+                    "rule": "(oldSelf.hasValue() && oldSelf.value() == self) || ((has(self.state) && self.state == 'Disabled') || (has(self.password) && has(self.password.type) && self.password.type in ['Any', 'Disabled']) || (has(self.password) && has(self.password.secret) && has(self.password.secret.name) && size(self.password.secret.name) > 0))"
+                  }
+                ],
+                "additionalProperties": false
+              },
+              "type": "array",
+              "x-kubernetes-list-map-keys": [
+                "name"
+              ],
+              "x-kubernetes-list-type": "map"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
         "config": {
           "additionalProperties": {
             "type": "string"
           },
-          "description": "Additional Valkey configuration parameters",
-          "type": "object"
+          "description": "Config holds additional Valkey configuration parameters.\nKeys the operator owns are rejected. See docs/valkeycluster.md for the list.\nKeys may contain only lowercase letters, digits, '.', '_' and '-'.\nAn unchanged stored value stays valid.",
+          "maxProperties": 1000,
+          "type": "object",
+          "x-kubernetes-validations": [
+            {
+              "message": "spec.config must not set operator-owned keys: the operator sets these itself and a user value would be ignored or would break its connection to the nodes. See docs/valkeycluster.md for the full list",
+              "optionalOldSelf": true,
+              "rule": "(oldSelf.hasValue() && oldSelf.value() == self) || (self.all(key, !(key.lowerAscii() in ['aclfile','cluster-allow-replica-migration','cluster-announce-hostname','cluster-announce-ip','cluster-config-file','cluster-enabled','cluster-preferred-endpoint-type','cluster-replica-validity-factor','dir','port','primaryauth','primaryuser','protected-mode','shutdown-on-sigterm','tls-auth-clients','tls-auth-clients-user','tls-ca-cert-file','tls-cert-file','tls-cluster','tls-key-file','tls-port','tls-replication'])))"
+            },
+            {
+              "message": "spec.config keys may contain only lowercase letters, digits, '.', '_' and '-'. Valkey unquotes and trims keys, so quoted or padded keys are rejected. The operator matches keys as written, so they must be lowercase",
+              "optionalOldSelf": true,
+              "rule": "(oldSelf.hasValue() && oldSelf.value() == self) || (self.all(key, key.matches('^[a-z0-9._-]+$')))"
+            }
+          ]
         },
         "containers": {
           "description": "Additional containers or overrides for existing containers, applied using strategic merge patch",
@@ -63,7 +273,7 @@
                           "description": "Selects a key of a ConfigMap.",
                           "properties": {
                             "key": {
-                              "description": "The key to select.",
+                              "description": "The key to select from the ConfigMap's Data field.\nKeys in the BinaryData field are not currently propagated to container env vars.",
                               "type": "string"
                             },
                             "name": {
@@ -331,6 +541,10 @@
                             "description": "Name or number of the port to access on the container.\nNumber must be in the range 1 to 65535.\nName must be an IANA_SVC_NAME.",
                             "x-kubernetes-int-or-string": true
                           },
+                          "protocol": {
+                            "description": "Protocol selects the wire protocol for the probe connection.\nNil defaults to HTTP/1.1.",
+                            "type": "string"
+                          },
                           "scheme": {
                             "description": "Scheme to use for connecting to the host.\nDefaults to HTTP.",
                             "type": "string"
@@ -452,6 +666,10 @@
                             "description": "Name or number of the port to access on the container.\nNumber must be in the range 1 to 65535.\nName must be an IANA_SVC_NAME.",
                             "x-kubernetes-int-or-string": true
                           },
+                          "protocol": {
+                            "description": "Protocol selects the wire protocol for the probe connection.\nNil defaults to HTTP/1.1.",
+                            "type": "string"
+                          },
                           "scheme": {
                             "description": "Scheme to use for connecting to the host.\nDefaults to HTTP.",
                             "type": "string"
@@ -542,6 +760,10 @@
                   "grpc": {
                     "description": "GRPC specifies a GRPC HealthCheckRequest.",
                     "properties": {
+                      "mode": {
+                        "description": "mode specifies the connection mode for the gRPC health probe.\nSet to \"TLS\" to use TLS without certificate verification.\nSet to \"Plaintext\" to use a plaintext (insecure) connection explicitly.\nIf not specified, the probe uses a plaintext (insecure) connection.",
+                        "type": "string"
+                      },
                       "port": {
                         "description": "Port number of the gRPC service. Number must be in the range 1 to 65535.",
                         "format": "int32",
@@ -605,6 +827,10 @@
                         ],
                         "description": "Name or number of the port to access on the container.\nNumber must be in the range 1 to 65535.\nName must be an IANA_SVC_NAME.",
                         "x-kubernetes-int-or-string": true
+                      },
+                      "protocol": {
+                        "description": "Protocol selects the wire protocol for the probe connection.\nNil defaults to HTTP/1.1.",
+                        "type": "string"
                       },
                       "scheme": {
                         "description": "Scheme to use for connecting to the host.\nDefaults to HTTP.",
@@ -744,6 +970,10 @@
                   "grpc": {
                     "description": "GRPC specifies a GRPC HealthCheckRequest.",
                     "properties": {
+                      "mode": {
+                        "description": "mode specifies the connection mode for the gRPC health probe.\nSet to \"TLS\" to use TLS without certificate verification.\nSet to \"Plaintext\" to use a plaintext (insecure) connection explicitly.\nIf not specified, the probe uses a plaintext (insecure) connection.",
+                        "type": "string"
+                      },
                       "port": {
                         "description": "Port number of the gRPC service. Number must be in the range 1 to 65535.",
                         "format": "int32",
@@ -807,6 +1037,10 @@
                         ],
                         "description": "Name or number of the port to access on the container.\nNumber must be in the range 1 to 65535.\nName must be an IANA_SVC_NAME.",
                         "x-kubernetes-int-or-string": true
+                      },
+                      "protocol": {
+                        "description": "Protocol selects the wire protocol for the probe connection.\nNil defaults to HTTP/1.1.",
+                        "type": "string"
                       },
                       "scheme": {
                         "description": "Scheme to use for connecting to the host.\nDefaults to HTTP.",
@@ -1064,7 +1298,7 @@
                     "type": "boolean"
                   },
                   "procMount": {
-                    "description": "procMount denotes the type of proc mount to use for the containers.\nThe default value is Default which uses the container runtime defaults for\nreadonly paths and masked paths.\nThis requires the ProcMountType feature flag to be enabled.\nNote that this field cannot be set when spec.os.name is windows.",
+                    "description": "procMount denotes the type of proc mount to use for the containers.\nThe default value is Default which uses the container runtime defaults for\nreadonly paths and masked paths.\nNote that this field cannot be set when spec.os.name is windows.",
                     "type": "string"
                   },
                   "readOnlyRootFilesystem": {
@@ -1179,6 +1413,10 @@
                   "grpc": {
                     "description": "GRPC specifies a GRPC HealthCheckRequest.",
                     "properties": {
+                      "mode": {
+                        "description": "mode specifies the connection mode for the gRPC health probe.\nSet to \"TLS\" to use TLS without certificate verification.\nSet to \"Plaintext\" to use a plaintext (insecure) connection explicitly.\nIf not specified, the probe uses a plaintext (insecure) connection.",
+                        "type": "string"
+                      },
                       "port": {
                         "description": "Port number of the gRPC service. Number must be in the range 1 to 65535.",
                         "format": "int32",
@@ -1242,6 +1480,10 @@
                         ],
                         "description": "Name or number of the port to access on the container.\nNumber must be in the range 1 to 65535.\nName must be an IANA_SVC_NAME.",
                         "x-kubernetes-int-or-string": true
+                      },
+                      "protocol": {
+                        "description": "Protocol selects the wire protocol for the probe connection.\nNil defaults to HTTP/1.1.",
+                        "type": "string"
                       },
                       "scheme": {
                         "description": "Scheme to use for connecting to the host.\nDefaults to HTTP.",
@@ -1361,8 +1603,16 @@
                 "items": {
                   "description": "VolumeMount describes a mounting of a Volume within a container.",
                   "properties": {
+                    "bindMountOptions": {
+                      "description": "bindMountOptions is the list of additional bind mount options to apply when\nmounting this volume into the container. Allowed values are noexec,\nnodev, and nosuid. These are Linux mount options and have no effect on\nWindows nodes.\nThis field is not supported with image volumes.\nThis is an alpha field and requires enabling the VolumeBindMountOptions feature gate.",
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array",
+                      "x-kubernetes-list-type": "set"
+                    },
                     "mountPath": {
-                      "description": "Path within the container at which the volume should be mounted.  Must\nnot contain ':'.",
+                      "description": "Path within the container at which the volume should be mounted.",
                       "type": "string"
                     },
                     "mountPropagation": {
@@ -1414,7 +1664,14 @@
             "type": "object",
             "additionalProperties": false
           },
-          "type": "array"
+          "type": "array",
+          "x-kubernetes-validations": [
+            {
+              "message": "container name 'server-init' is reserved for the operator-managed init container",
+              "reason": "FieldValueForbidden",
+              "rule": "!self.exists(c, c.name == 'server-init')"
+            }
+          ]
         },
         "exporter": {
           "default": {
@@ -1557,7 +1814,7 @@
                   "type": "boolean"
                 },
                 "procMount": {
-                  "description": "procMount denotes the type of proc mount to use for the containers.\nThe default value is Default which uses the container runtime defaults for\nreadonly paths and masked paths.\nThis requires the ProcMountType feature flag to be enabled.\nNote that this field cannot be set when spec.os.name is windows.",
+                  "description": "procMount denotes the type of proc mount to use for the containers.\nThe default value is Default which uses the container runtime defaults for\nreadonly paths and masked paths.\nNote that this field cannot be set when spec.os.name is windows.",
                   "type": "string"
                 },
                 "readOnlyRootFilesystem": {
@@ -1672,8 +1929,36 @@
           "type": "array"
         },
         "networking": {
-          "description": "Networking groups how clients and peers reach cluster nodes (TLS today;\ndiscovery and external access land in follow-ups under this object).",
+          "description": "Networking groups how clients and peers reach cluster nodes (TLS,\nin-cluster discovery announce, per-node Services, and later external access).",
           "properties": {
+            "clusterDomain": {
+              "default": "cluster.local",
+              "description": "ClusterDomain is the DNS suffix kubelet publishes Service DNS under\n(kubelet --cluster-domain). Used when building Hostname announce FQDNs\nand the default TLS ServerName. Must match the cluster. Default cluster.local.",
+              "maxLength": 253,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\.?$",
+              "type": "string"
+            },
+            "discovery": {
+              "description": "Discovery configures in-cluster endpoint announcement after CLUSTER SLOTS.",
+              "properties": {
+                "preferredEndpointType": {
+                  "default": "IP",
+                  "description": "PreferredEndpointType selects IP (default) or Hostname announcement.\nHostname uses per-pod DNS under the cluster headless Service\n(<pod>.<headless>.<namespace>.svc.<clusterDomain>) and requires\nworkloadType StatefulSet (or the default).",
+                  "enum": [
+                    "IP",
+                    "Hostname"
+                  ],
+                  "type": "string"
+                }
+              },
+              "type": "object",
+              "additionalProperties": false
+            },
+            "perNodeServices": {
+              "description": "PerNodeServices opts in to one ClusterIP Service per node.\nOmit it to create none. Each Service selects that one pod.\nAnnounce settings are unchanged.",
+              "type": "object"
+            },
             "tls": {
               "description": "TLS configuration for the cluster.",
               "properties": {
@@ -1702,6 +1987,98 @@
                   ],
                   "type": "object",
                   "additionalProperties": false
+                },
+                "clientAuth": {
+                  "description": "ClientAuth configures client certificate authentication. When omitted,\nmode defaults to `Optional` and certificateUser defaults to `Disabled`.",
+                  "properties": {
+                    "ca": {
+                      "description": "CA lists additional trust roots for verifying client certificates, for\nclients whose certificates are issued by a different CA than the server\ncertificate. Each entry names a Secret or a ConfigMap, and the key in it\nholding the roots (default `ca.crt`) as PEM certificates or a SPIFFE\ntrust bundle.\n\nThe operator merges the server secret's `ca.crt` with the roots under\neach entry's key, in list order and without duplicates, into the\noperator-managed `valkey-<cluster>-tls-trust` Secret, and nodes verify clients\nand peers against that bundle. The server root always stays in the\nbundle, since peers present the server certificate on the cluster bus\nand replication links.\n\nThe operator re-reads these sources on every reconcile, and nodes reload\na changed bundle live, without a restart. SPIRE's\nbundle ConfigMap can be referenced as is, with its key (`bundle.spiffe`\nor `bundle.crt`).",
+                      "items": {
+                        "description": "TrustSource references CA certificates held in a Secret or a ConfigMap.\nExactly one of secretName and configMapName must be set.",
+                        "properties": {
+                          "configMapName": {
+                            "description": "ConfigMapName is the name of a ConfigMap holding the roots, as SPIRE and\ntrust-manager publish bundles.",
+                            "maxLength": 253,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "key": {
+                            "default": "ca.crt",
+                            "description": "Key is the key holding the roots. Defaults to `ca.crt`. Its contents are\neither PEM certificates or a SPIFFE trust bundle (a JWK Set, as SPIRE\npublishes under `bundle.spiffe`); the operator tells them apart by their\ncontent and, for a SPIFFE bundle, uses the `x5c` certificate of every\nkey whose `use` is `x509-svid`.",
+                            "maxLength": 253,
+                            "minLength": 1,
+                            "pattern": "^[-._a-zA-Z0-9]+$",
+                            "type": "string"
+                          },
+                          "secretName": {
+                            "description": "SecretName is the name of a Secret holding the roots. The Secret type\ndoes not matter.",
+                            "maxLength": 253,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "type": "object",
+                        "x-kubernetes-validations": [
+                          {
+                            "message": "exactly one of secretName and configMapName must be set",
+                            "rule": "has(self.secretName) != has(self.configMapName)"
+                          }
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 16,
+                      "type": "array",
+                      "x-kubernetes-list-type": "atomic"
+                    },
+                    "certificateUser": {
+                      "default": "Disabled",
+                      "description": "CertificateUser configures how Valkey maps an authenticated client\ncertificate to an ACL user. Set to `CN` to use the certificate's Common Name\n(requires Valkey >= 9.0), or `URI` to use the first matching URI from the\ncertificate's Subject Alternative Name (SAN) (requires Valkey >= 9.1).\nDefaults to `Disabled`, which leaves the directive unset.",
+                      "enum": [
+                        "CN",
+                        "URI",
+                        "Disabled"
+                      ],
+                      "type": "string"
+                    },
+                    "mode": {
+                      "default": "Optional",
+                      "description": "Mode controls whether clients must authenticate with a TLS certificate.\n`Required` enforces mTLS, `Optional` allows both authenticated and\nunauthenticated clients, and `Disabled` turns client certificate processing\noff entirely.\nDefaults to `Optional`.",
+                      "enum": [
+                        "Required",
+                        "Optional",
+                        "Disabled"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-kubernetes-validations": [
+                    {
+                      "fieldPath": ".certificateUser",
+                      "message": "certificateUser has no effect when mode=Disabled: Valkey ignores client certificates in that mode",
+                      "reason": "FieldValueForbidden",
+                      "rule": "!(has(self.mode) && self.mode == 'Disabled' && has(self.certificateUser) && self.certificateUser != 'Disabled')"
+                    },
+                    {
+                      "fieldPath": ".ca",
+                      "message": "ca has no effect when mode=Disabled: Valkey ignores client certificates in that mode",
+                      "reason": "FieldValueForbidden",
+                      "rule": "!(has(self.mode) && self.mode == 'Disabled' && has(self.ca) && size(self.ca) > 0)"
+                    }
+                  ],
+                  "additionalProperties": false
+                },
+                "serverName": {
+                  "description": "ServerName is the hostname used for TLS verification when the operator\nconnects to a node by pod IP. When unset, the operator uses\nvalkey-<name>.<namespace>.svc.<clusterDomain> (default cluster.local).",
+                  "maxLength": 253,
+                  "minLength": 1,
+                  "type": "string",
+                  "x-kubernetes-validations": [
+                    {
+                      "message": "must be a valid DNS-1123 subdomain (lowercase alphanumerics, '-' and '.', starting and ending with an alphanumeric)",
+                      "rule": "self.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?([.][a-z0-9]([-a-z0-9]*[a-z0-9])?)*$')"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -1766,6 +2143,58 @@
           "type": "object",
           "additionalProperties": false
         },
+        "podMetadata": {
+          "description": "PodMetadata adds labels and annotations to every Valkey pod of the cluster.\nThey are not part of the workload selector, so they can be changed at any\ntime; a change rolls the pods. Keys the operator sets itself are rejected.",
+          "properties": {
+            "annotations": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Annotations added to the object. Values have no format rule, but keys and\nvalues together are limited to 256 KiB.\nKeys under valkey.io/ are reserved for the operator.",
+              "maxProperties": 1024,
+              "type": "object",
+              "x-kubernetes-validations": [
+                {
+                  "message": "annotations must total at most 262144 characters (keys plus values)",
+                  "rule": "self.map(k, size(k) + size(self[k])).sum() <= 262144"
+                },
+                {
+                  "message": "annotation keys must be an optional DNS subdomain prefix (at most 253 characters) and '/', followed by a name of at most 63 alphanumerics, '-', '_' or '.', starting and ending with an alphanumeric",
+                  "rule": "self.all(k, k.matches('^([A-Za-z0-9]([-A-Za-z0-9]*[A-Za-z0-9])?([.][A-Za-z0-9]([-A-Za-z0-9]*[A-Za-z0-9])?)*/)?([A-Za-z0-9][-A-Za-z0-9_.]{0,61})?[A-Za-z0-9]$') && (!k.contains('/') || k.indexOf('/') <= 253))"
+                },
+                {
+                  "message": "annotation keys under valkey.io/ are reserved for the operator",
+                  "reason": "FieldValueForbidden",
+                  "rule": "self.all(k, !k.startsWith('valkey.io/'))"
+                }
+              ]
+            },
+            "labels": {
+              "additionalProperties": {
+                "description": "LabelValue is a label value: at most 63 characters, empty or alphanumerics,\n'-', '_' and '.', starting and ending with an alphanumeric.",
+                "maxLength": 63,
+                "pattern": "^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$",
+                "type": "string"
+              },
+              "description": "Labels added to the object. Keys under valkey.io/ and the\napp.kubernetes.io/ name, instance, component, part-of and managed-by keys\nare reserved for the operator.",
+              "maxProperties": 1024,
+              "type": "object",
+              "x-kubernetes-validations": [
+                {
+                  "message": "label keys must be an optional DNS subdomain prefix (lowercase, at most 253 characters) and '/', followed by a name of at most 63 alphanumerics, '-', '_' or '.', starting and ending with an alphanumeric",
+                  "rule": "self.all(k, k.matches('^([a-z0-9]([-a-z0-9]*[a-z0-9])?([.][a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?([A-Za-z0-9][-A-Za-z0-9_.]{0,61})?[A-Za-z0-9]$') && (!k.contains('/') || k.indexOf('/') <= 253))"
+                },
+                {
+                  "message": "label keys under valkey.io/ and app.kubernetes.io/ name, instance, component, part-of and managed-by are reserved for the operator",
+                  "reason": "FieldValueForbidden",
+                  "rule": "self.all(k, !k.startsWith('valkey.io/') && !(k in ['app.kubernetes.io/name', 'app.kubernetes.io/instance', 'app.kubernetes.io/component', 'app.kubernetes.io/part-of', 'app.kubernetes.io/managed-by']))"
+                }
+              ]
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
         "podSecurityContext": {
           "description": "Override the PodSecurityContext applied to each ValkeyNode pod of the cluster.\nWhen set, this overrides the default PodSecurityContext.",
           "properties": {
@@ -1811,7 +2240,7 @@
               "type": "integer"
             },
             "seLinuxChangePolicy": {
-              "description": "seLinuxChangePolicy defines how the container's SELinux label is applied to all volumes used by the Pod.\nIt has no effect on nodes that do not support SELinux or to volumes does not support SELinux.\nValid values are \"MountOption\" and \"Recursive\".\n\n\"Recursive\" means relabeling of all files on all Pod volumes by the container runtime.\nThis may be slow for large volumes, but allows mixing privileged and unprivileged Pods sharing the same volume on the same node.\n\n\"MountOption\" mounts all eligible Pod volumes with `-o context` mount option.\nThis requires all Pods that share the same volume to use the same SELinux label.\nIt is not possible to share the same volume among privileged and unprivileged Pods.\nEligible volumes are in-tree FibreChannel and iSCSI volumes, and all CSI volumes\nwhose CSI driver announces SELinux support by setting spec.seLinuxMount: true in their\nCSIDriver instance. Other volumes are always re-labelled recursively.\n\"MountOption\" value is allowed only when SELinuxMount feature gate is enabled.\n\nIf not specified and SELinuxMount feature gate is enabled, \"MountOption\" is used.\nIf not specified and SELinuxMount feature gate is disabled, \"MountOption\" is used for ReadWriteOncePod volumes\nand \"Recursive\" for all other volumes.\n\nThis field affects only Pods that have SELinux label set, either in PodSecurityContext or in SecurityContext of all containers.\n\nAll Pods that use the same volume should use the same seLinuxChangePolicy, otherwise some pods can get stuck in ContainerCreating state.\nNote that this field cannot be set when spec.os.name is windows.",
+              "description": "seLinuxChangePolicy defines how the container's SELinux label is applied to all volumes used by the Pod.\nIt has no effect on nodes that do not support SELinux or to volumes does not support SELinux.\nValid values are \"MountOption\" and \"Recursive\".\n\n\"Recursive\" means relabeling of all files on all Pod volumes by the container runtime.\nThis may be slow for large volumes, but allows mixing privileged and unprivileged Pods sharing the same volume on the same node.\n\n\"MountOption\" mounts all eligible Pod volumes with `-o context` mount option.\nThis requires all Pods that share the same volume to use the same SELinux label.\nIt is not possible to share the same volume among privileged and unprivileged Pods.\nEligible volumes are in-tree FibreChannel and iSCSI volumes, and all CSI volumes\nwhose CSI driver announces SELinux support by setting spec.seLinuxMount: true in their\nCSIDriver instance. Other volumes are always re-labelled recursively.\n\nIf not specified, \"MountOption\" is used.\n\nThis field affects only Pods that have SELinux label set, either in PodSecurityContext or in SecurityContext of all containers.\n\nAll Pods that use the same volume should use the same seLinuxChangePolicy, otherwise some pods can get stuck in ContainerCreating state.\nNote that this field cannot be set when spec.os.name is windows.",
               "type": "string"
             },
             "seLinuxOptions": {
@@ -1919,8 +2348,139 @@
           "type": "object",
           "additionalProperties": false
         },
+        "probes": {
+          "description": "Probes tunes the startup, liveness and readiness probes of the server\ncontainer. Unset fields keep the operator defaults, and a change rolls\nthe pods. spec.containers patches are applied afterwards.",
+          "properties": {
+            "liveness": {
+              "description": "Liveness tunes the liveness probe, or removes it.",
+              "properties": {
+                "failureThreshold": {
+                  "description": "FailureThreshold is how many checks in a row may fail before the\nkubelet restarts the server container. Defaults to 5.",
+                  "format": "int32",
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "mode": {
+                  "description": "Mode selects the liveness check. BuiltIn runs the operator's built-in\ncheck. Disabled removes the probe, so the kubelet never restarts the\nserver container for failing it. Defaults to BuiltIn when unset.",
+                  "enum": [
+                    "BuiltIn",
+                    "Disabled"
+                  ],
+                  "type": "string"
+                },
+                "periodSeconds": {
+                  "description": "PeriodSeconds is how often the check runs. Defaults to 5.",
+                  "format": "int32",
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "timeoutSeconds": {
+                  "description": "TimeoutSeconds is how long Valkey has to answer a check. The probe's\nown timeout is one second longer, so that the check normally gives up\nfirst; a check that runs later fails on the probe's timeout instead.\nDefaults to 4.",
+                  "format": "int32",
+                  "maximum": 3600,
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "type": "object",
+              "x-kubernetes-validations": [
+                {
+                  "fieldPath": ".periodSeconds",
+                  "message": "periodSeconds cannot be set when mode is Disabled",
+                  "reason": "FieldValueForbidden",
+                  "rule": "!has(self.mode) || self.mode != 'Disabled' || !has(self.periodSeconds)"
+                },
+                {
+                  "fieldPath": ".timeoutSeconds",
+                  "message": "timeoutSeconds cannot be set when mode is Disabled",
+                  "reason": "FieldValueForbidden",
+                  "rule": "!has(self.mode) || self.mode != 'Disabled' || !has(self.timeoutSeconds)"
+                },
+                {
+                  "fieldPath": ".failureThreshold",
+                  "message": "failureThreshold cannot be set when mode is Disabled",
+                  "reason": "FieldValueForbidden",
+                  "rule": "!has(self.mode) || self.mode != 'Disabled' || !has(self.failureThreshold)"
+                }
+              ],
+              "additionalProperties": false
+            },
+            "readiness": {
+              "description": "Readiness tunes the readiness probe.",
+              "properties": {
+                "failureThreshold": {
+                  "description": "FailureThreshold is how many checks in a row may fail before the\ncontainer stops counting as ready. Defaults to 5.",
+                  "format": "int32",
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "periodSeconds": {
+                  "description": "PeriodSeconds is how often the check runs. Defaults to 5.",
+                  "format": "int32",
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "successThreshold": {
+                  "description": "SuccessThreshold is how many checks in a row must pass before the\ncontainer counts as ready, including after a failure. Defaults to 1.",
+                  "format": "int32",
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "timeoutSeconds": {
+                  "description": "TimeoutSeconds is how long Valkey has to answer a check. The probe's\nown timeout is one second longer, so that the check normally gives up\nfirst; a check that runs later fails on the probe's timeout instead.\nDefaults to 1.",
+                  "format": "int32",
+                  "maximum": 3600,
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "type": "object",
+              "additionalProperties": false
+            },
+            "startup": {
+              "description": "Startup tunes the startup probe. The liveness and readiness probes\nstart only after it passes.",
+              "properties": {
+                "failureThreshold": {
+                  "description": "FailureThreshold is how many checks in a row may fail before the\nkubelet restarts the container. The probe gives up after\ninitialDelaySeconds + (failureThreshold - 1) x periodSeconds. A set\nvalue is used as is. Unset, it is the smallest value that gives up no\nsooner than 100s, or 400s on a cluster node without persistence, where\nprimary-handoff.sh can hold a restarted primary back for up to 300s for\na replica hand-off, and at least 3: 20 or 80 at the default delay and\nperiod. On a cluster without persistence that has replicas, a probe\nthat gives up before 400s is reported as a StartupProbeTooShort\nConfigurationWarning.",
+                  "format": "int32",
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "initialDelaySeconds": {
+                  "description": "InitialDelaySeconds is how long after the container starts the first\ncheck runs. Defaults to 5.",
+                  "format": "int32",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "periodSeconds": {
+                  "description": "PeriodSeconds is how often the check runs. Defaults to 5.",
+                  "format": "int32",
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "timeoutSeconds": {
+                  "description": "TimeoutSeconds is how long Valkey has to answer a check. The probe's\nown timeout is one second longer, so that the check normally gives up\nfirst; a check that runs later fails on the probe's timeout instead.\nDefaults to 4.",
+                  "format": "int32",
+                  "maximum": 3600,
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "type": "object",
+              "additionalProperties": false
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
         "replicas": {
-          "description": "The number of replicas for each shard group.",
+          "description": "Deprecated: use replicasPerShard, which has the same meaning. A spec\ncannot set both. A new or changed value is rejected. Removing it\nrequires replicasPerShard set to this same count in that update.\nAn unset replicasPerShard counts as 0.",
+          "format": "int32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "replicasPerShard": {
+          "description": "The number of replicas in each shard, in addition to its primary.",
           "format": "int32",
           "minimum": 0,
           "type": "integer"
@@ -2991,7 +3551,7 @@
                   "description": "Pinning assigns every pod a deterministic zone by round-robin over an\nordered zone list. Mutually exclusive with any non-Disabled Spread field\non this axis: pinning already fixes each pod's zone, so a zone spread\nconstraint can only contradict it. Unset means no pinning.",
                   "properties": {
                     "zones": {
-                      "description": "Zones is the ordered round-robin sequence. A pod's zone is\nzones[(shardIndex + nodeIndex) % len(zones)], so each shard's pods walk\nthe list from a different starting point, and while there are at least\nas many zones as shards, primaries land in distinct zones as a side\neffect. When replicas+1 exceeds the zone count, some members of a shard\nnecessarily share a zone.\n\nAdding shards or replicas never moves an existing pod, because a pod's\nindices never change. Changing this list would move nearly all of them,\nso it is immutable while set: remove pinning, reconcile, then re-add it\nwith the new sequence. On a cluster with persistence, note that zonal\nvolumes cannot follow a pod to a new zone.\n\nThe list is ordered, so it is atomic rather than a set: a set list is\nunordered under server-side apply, which would scramble the assignment.\nUniqueness is enforced by CEL for the same reason.\n\nEach entry must be a valid Kubernetes label value, because it is rendered\nas the value of a topology.kubernetes.io/zone nodeSelector entry. Without\nthat constraint an entry such as \"eu-west-1a!\" is accepted here and then\nrejected when the StatefulSet is created, surfacing on the ValkeyNode\nrather than on the ValkeyCluster the user edited.",
+                      "description": "Zones is the ordered round-robin sequence. A pod's zone is\nzones[(shardIndex + nodeIndex) % len(zones)], so each shard's pods walk\nthe list from a different starting point, and while there are at least\nas many zones as shards, primaries land in distinct zones as a side\neffect. When replicasPerShard+1 exceeds the zone count, some members of\na shard necessarily share a zone.\n\nAdding shards or replicas never moves an existing pod, because a pod's\nindices never change. Changing this list would move nearly all of them,\nso it is immutable while set: remove pinning, reconcile, then re-add it\nwith the new sequence. On a cluster with persistence, note that zonal\nvolumes cannot follow a pod to a new zone.\n\nThe list is ordered, so it is atomic rather than a set: a set list is\nunordered under server-side apply, which would scramble the assignment.\nUniqueness is enforced by CEL for the same reason.\n\nEach entry must be a valid Kubernetes label value, because it is rendered\nas the value of a topology.kubernetes.io/zone nodeSelector entry. Without\nthat constraint an entry such as \"eu-west-1a!\" is accepted here and then\nrejected when the StatefulSet is created, surfacing on the ValkeyNode\nrather than on the ValkeyCluster the user edited.",
                       "items": {
                         "maxLength": 63,
                         "minLength": 1,
@@ -3010,7 +3570,9 @@
                   "type": "object",
                   "x-kubernetes-validations": [
                     {
+                      "fieldPath": ".zones",
                       "message": "zone.pinning.zones entries must be unique: a repeated zone silently biases the round-robin",
+                      "reason": "FieldValueForbidden",
                       "rule": "self.zones.all(z, self.zones.exists_one(y, y == z))"
                     }
                   ],
@@ -3079,6 +3641,13 @@
           "type": "object",
           "additionalProperties": false
         },
+        "serviceAccountName": {
+          "description": "ServiceAccountName specifies the name of the ServiceAccount to use for\nValkeyCluster pods. If unset, the namespace's default ServiceAccount is used.",
+          "maxLength": 253,
+          "minLength": 1,
+          "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$",
+          "type": "string"
+        },
         "shards": {
           "description": "The number of shards groups. Each shard group contains one primary and N replicas.",
           "format": "int32",
@@ -3092,9 +3661,9 @@
           "type": "integer"
         },
         "users": {
-          "description": "Users, and ACL-related configuration; see valkeyacls_types.go",
+          "description": "Valkey users managed by the operator.\n\nDeprecated: use spec.acl.users. A new or changed value is rejected.\nRemoving it requires every user name on spec.acl.users in that update.",
           "items": {
-            "description": "An UserAclSpec contains user, authorization, and permissions-related configurations",
+            "description": "An UserAclSpec contains user, authorization, and permissions-related configurations.\nIt is the legacy spec.users entry, replaced by ACLUserSpec.\nAn unchanged stored user stays valid.",
             "properties": {
               "channels": {
                 "description": "Channel restrictions",
@@ -3102,6 +3671,7 @@
                   "patterns": {
                     "description": "Pub/Sub channel patterns - maps to Valkey: &pattern",
                     "items": {
+                      "pattern": "^[^\\s]+$",
                       "type": "string"
                     },
                     "type": "array"
@@ -3144,6 +3714,7 @@
                   "readOnly": {
                     "description": "Keys restricted to read-only; maps to Valkey: %R~pattern",
                     "items": {
+                      "pattern": "^[^\\s]+$",
                       "type": "string"
                     },
                     "type": "array"
@@ -3151,6 +3722,7 @@
                   "readWrite": {
                     "description": "Keys on which this user can read, and write; maps to Valkey: ~pattern",
                     "items": {
+                      "pattern": "^[^\\s]+$",
                       "type": "string"
                     },
                     "type": "array"
@@ -3158,6 +3730,7 @@
                   "writeOnly": {
                     "description": "Keys restricted to write-only; maps to Valkey: %W~pattern",
                     "items": {
+                      "pattern": "^[^\\s]+$",
                       "type": "string"
                     },
                     "type": "array"
@@ -3168,10 +3741,14 @@
               },
               "name": {
                 "description": "Username",
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[^\\s]+$",
                 "type": "string",
                 "x-kubernetes-validations": [
                   {
                     "message": "Username cannot start with '_'",
+                    "reason": "FieldValueForbidden",
                     "rule": "!self.startsWith('_')"
                   }
                 ]
@@ -3192,7 +3769,7 @@
                     "type": "array"
                   },
                   "name": {
-                    "description": "Name of the referencing Secret; Defaults to clustername-users",
+                    "description": "Name of the Secret, in the cluster's namespace, that holds the passwords.\nRequired for an enabled user that authenticates with Secret passwords.",
                     "type": "string"
                   }
                 },
@@ -3201,6 +3778,7 @@
               },
               "permissions": {
                 "description": "Raw ACL for (additional) permissions. Appended to anything generated.",
+                "pattern": "^[^\\r\\n]*\\n?$",
                 "type": "string"
               },
               "resetpass": {
@@ -3213,6 +3791,15 @@
               "name"
             ],
             "type": "object",
+            "x-kubernetes-validations": [
+              {
+                "fieldPath": ".passwordSecret.name",
+                "message": "passwordSecret.name is required for an enabled user without nopass or resetpass",
+                "optionalOldSelf": true,
+                "reason": "FieldValueRequired",
+                "rule": "(oldSelf.hasValue() && oldSelf.value() == self) || ((has(self.enabled) && !self.enabled) || (has(self.nopass) && self.nopass) || (has(self.resetpass) && self.resetpass) || (has(self.passwordSecret) && has(self.passwordSecret.name) && size(self.passwordSecret.name) > 0))"
+              }
+            ],
             "additionalProperties": false
           },
           "type": "array",
@@ -3232,6 +3819,7 @@
           "x-kubernetes-validations": [
             {
               "message": "workloadType is immutable",
+              "reason": "FieldValueForbidden",
               "rule": "self == oldSelf"
             }
           ]
@@ -3243,68 +3831,132 @@
       "type": "object",
       "x-kubernetes-validations": [
         {
+          "fieldPath": ".persistence",
           "message": "persistence requires workloadType StatefulSet",
+          "reason": "FieldValueForbidden",
           "rule": "!(has(self.persistence) && self.workloadType == 'Deployment')"
         },
         {
+          "fieldPath": ".acl.users",
+          "message": "spec.users is deprecated and cannot be combined with spec.acl.users: move every user to spec.acl.users",
+          "reason": "FieldValueForbidden",
+          "rule": "!(has(self.users) && size(self.users) > 0 && has(self.acl) && has(self.acl.users) && size(self.acl.users) > 0)"
+        },
+        {
+          "fieldPath": ".replicasPerShard",
+          "message": "spec.replicas is deprecated and cannot be combined with spec.replicasPerShard: remove spec.replicas (set it to null) in the same update",
+          "reason": "FieldValueForbidden",
+          "rule": "!(has(self.replicas) && has(self.replicasPerShard))"
+        },
+        {
+          "fieldPath": ".replicas",
+          "message": "spec.replicas is deprecated and cannot be added or changed: set spec.replicasPerShard to the stored spec.replicas and remove spec.replicas in the same update. An absent spec.replicasPerShard counts as 0",
+          "optionalOldSelf": true,
+          "reason": "FieldValueForbidden",
+          "rule": "(!has(self.replicas) && (!oldSelf.hasValue() || !has(oldSelf.value().replicas) || oldSelf.value().replicas == (has(self.replicasPerShard) ? self.replicasPerShard : 0))) || (has(self.replicas) && oldSelf.hasValue() && has(oldSelf.value().replicas) && self.replicas == oldSelf.value().replicas)"
+        },
+        {
+          "fieldPath": ".users",
+          "message": "spec.users is deprecated and cannot be added or changed: move every user name to spec.acl.users and remove spec.users in the same update",
+          "optionalOldSelf": true,
+          "reason": "FieldValueForbidden",
+          "rule": "((!has(self.users) || size(self.users) == 0) && (!oldSelf.hasValue() || !has(oldSelf.value().users) || size(oldSelf.value().users) == 0 || (has(self.acl) && has(self.acl.users) && oldSelf.value().users.all(u, self.acl.users.exists(a, a.name == u.name))))) || (oldSelf.hasValue() && has(oldSelf.value().users) && has(self.users) && self.users == oldSelf.value().users)"
+        },
+        {
+          "fieldPath": ".persistence",
           "message": "persistence cannot be removed once set",
+          "reason": "FieldValueForbidden",
           "rule": "!has(oldSelf.persistence) || has(self.persistence)"
         },
         {
+          "fieldPath": ".persistence",
           "message": "persistence cannot be added after creation",
+          "reason": "FieldValueForbidden",
           "rule": "has(oldSelf.persistence) || !has(self.persistence)"
         },
         {
+          "fieldPath": ".persistence.size",
           "message": "persistence.size may only be expanded",
+          "reason": "FieldValueForbidden",
           "rule": "!has(self.persistence) || !has(oldSelf.persistence) || quantity(self.persistence.size).compareTo(quantity(oldSelf.persistence.size)) >= 0"
         },
         {
+          "fieldPath": ".persistence.storageClassName",
           "message": "persistence.storageClassName is immutable",
+          "reason": "FieldValueForbidden",
           "rule": "!has(self.persistence) || !has(oldSelf.persistence) || ((!has(self.persistence.storageClassName) && !has(oldSelf.persistence.storageClassName)) || (has(self.persistence.storageClassName) && has(oldSelf.persistence.storageClassName) && self.persistence.storageClassName == oldSelf.persistence.storageClassName))"
         },
         {
+          "fieldPath": ".scheduling.node.spread",
           "message": "node.spread.primaries and node.spread.pods cannot both be Required: they render duplicate kubernetes.io/hostname DoNotSchedule topology spread constraints",
+          "reason": "FieldValueForbidden",
           "rule": "!has(self.scheduling) || !has(self.scheduling.node) || !has(self.scheduling.node.spread) || !( ((has(self.scheduling.node.spread.primaries) && has(self.scheduling.node.spread.primaries.mode)) ? self.scheduling.node.spread.primaries.mode : 'Disabled') == 'Required' && ((has(self.scheduling.node.spread.pods) && has(self.scheduling.node.spread.pods.mode)) ? self.scheduling.node.spread.pods.mode : 'Disabled') == 'Required' )"
         },
         {
+          "fieldPath": ".scheduling.node.spread",
           "message": "node.spread.primaries and node.spread.pods cannot both be Preferred: they render duplicate kubernetes.io/hostname ScheduleAnyway topology spread constraints (set one to Disabled or Required)",
+          "reason": "FieldValueForbidden",
           "rule": "!has(self.scheduling) || !has(self.scheduling.node) || !has(self.scheduling.node.spread) || !( ((has(self.scheduling.node.spread.primaries) && has(self.scheduling.node.spread.primaries.mode)) ? self.scheduling.node.spread.primaries.mode : 'Disabled') == 'Preferred' && ((has(self.scheduling.node.spread.pods) && has(self.scheduling.node.spread.pods.mode)) ? self.scheduling.node.spread.pods.mode : 'Disabled') == 'Preferred' )"
         },
         {
+          "fieldPath": ".scheduling.topologySpreadConstraints",
           "message": "a topologySpreadConstraints entry on kubernetes.io/hostname with whenUnsatisfiable DoNotSchedule collides with node.spread.primaries or node.spread.pods set to Required, which render the same hostname DoNotSchedule constraint: set that node.spread mode to Disabled, or remove the passthrough constraint",
+          "reason": "FieldValueForbidden",
           "rule": "!has(self.scheduling) || !has(self.scheduling.topologySpreadConstraints) || !self.scheduling.topologySpreadConstraints.exists(c, c.topologyKey == 'kubernetes.io/hostname' && c.whenUnsatisfiable == 'DoNotSchedule') || !has(self.scheduling.node) || !has(self.scheduling.node.spread) || !( ((has(self.scheduling.node.spread.primaries) && has(self.scheduling.node.spread.primaries.mode)) ? self.scheduling.node.spread.primaries.mode : 'Disabled') == 'Required' || ((has(self.scheduling.node.spread.pods) && has(self.scheduling.node.spread.pods.mode)) ? self.scheduling.node.spread.pods.mode : 'Disabled') == 'Required' )"
         },
         {
+          "fieldPath": ".scheduling.topologySpreadConstraints",
           "message": "a topologySpreadConstraints entry on kubernetes.io/hostname with whenUnsatisfiable ScheduleAnyway collides with node.spread.primaries or node.spread.pods set to Preferred, which render the same hostname ScheduleAnyway constraint: set that node.spread mode to Disabled or Required, or remove the passthrough constraint",
+          "reason": "FieldValueForbidden",
           "rule": "!has(self.scheduling) || !has(self.scheduling.topologySpreadConstraints) || !self.scheduling.topologySpreadConstraints.exists(c, c.topologyKey == 'kubernetes.io/hostname' && c.whenUnsatisfiable == 'ScheduleAnyway') || !has(self.scheduling.node) || !has(self.scheduling.node.spread) || !( ((has(self.scheduling.node.spread.primaries) && has(self.scheduling.node.spread.primaries.mode)) ? self.scheduling.node.spread.primaries.mode : 'Disabled') == 'Preferred' || ((has(self.scheduling.node.spread.pods) && has(self.scheduling.node.spread.pods.mode)) ? self.scheduling.node.spread.pods.mode : 'Disabled') == 'Preferred' )"
         },
         {
+          "fieldPath": ".scheduling.zone.spread",
           "message": "at most one of zone.spread.shard, zone.spread.primaries, zone.spread.pods may be Required: they render duplicate topology.kubernetes.io/zone DoNotSchedule topology spread constraints",
+          "reason": "FieldValueForbidden",
           "rule": "!has(self.scheduling) || !has(self.scheduling.zone) || !has(self.scheduling.zone.spread) || !( (((has(self.scheduling.zone.spread.shard) && has(self.scheduling.zone.spread.shard.mode)) ? self.scheduling.zone.spread.shard.mode : 'Disabled') == 'Required' && ((has(self.scheduling.zone.spread.primaries) && has(self.scheduling.zone.spread.primaries.mode)) ? self.scheduling.zone.spread.primaries.mode : 'Disabled') == 'Required') || (((has(self.scheduling.zone.spread.shard) && has(self.scheduling.zone.spread.shard.mode)) ? self.scheduling.zone.spread.shard.mode : 'Disabled') == 'Required' && ((has(self.scheduling.zone.spread.pods) && has(self.scheduling.zone.spread.pods.mode)) ? self.scheduling.zone.spread.pods.mode : 'Disabled') == 'Required') || (((has(self.scheduling.zone.spread.primaries) && has(self.scheduling.zone.spread.primaries.mode)) ? self.scheduling.zone.spread.primaries.mode : 'Disabled') == 'Required' && ((has(self.scheduling.zone.spread.pods) && has(self.scheduling.zone.spread.pods.mode)) ? self.scheduling.zone.spread.pods.mode : 'Disabled') == 'Required') )"
         },
         {
+          "fieldPath": ".scheduling.zone.spread",
           "message": "at most one of zone.spread.shard, zone.spread.primaries, zone.spread.pods may be Preferred: they render duplicate topology.kubernetes.io/zone ScheduleAnyway topology spread constraints (set one to Disabled or Required)",
+          "reason": "FieldValueForbidden",
           "rule": "!has(self.scheduling) || !has(self.scheduling.zone) || !has(self.scheduling.zone.spread) || !( (((has(self.scheduling.zone.spread.shard) && has(self.scheduling.zone.spread.shard.mode)) ? self.scheduling.zone.spread.shard.mode : 'Disabled') == 'Preferred' && ((has(self.scheduling.zone.spread.primaries) && has(self.scheduling.zone.spread.primaries.mode)) ? self.scheduling.zone.spread.primaries.mode : 'Disabled') == 'Preferred') || (((has(self.scheduling.zone.spread.shard) && has(self.scheduling.zone.spread.shard.mode)) ? self.scheduling.zone.spread.shard.mode : 'Disabled') == 'Preferred' && ((has(self.scheduling.zone.spread.pods) && has(self.scheduling.zone.spread.pods.mode)) ? self.scheduling.zone.spread.pods.mode : 'Disabled') == 'Preferred') || (((has(self.scheduling.zone.spread.primaries) && has(self.scheduling.zone.spread.primaries.mode)) ? self.scheduling.zone.spread.primaries.mode : 'Disabled') == 'Preferred' && ((has(self.scheduling.zone.spread.pods) && has(self.scheduling.zone.spread.pods.mode)) ? self.scheduling.zone.spread.pods.mode : 'Disabled') == 'Preferred') )"
         },
         {
+          "fieldPath": ".scheduling.topologySpreadConstraints",
           "message": "a topologySpreadConstraints entry on topology.kubernetes.io/zone with whenUnsatisfiable DoNotSchedule collides with zone.spread.shard, primaries, or pods set to Required, which render the same zone DoNotSchedule constraint: set that zone.spread mode to Disabled, or remove the passthrough constraint",
+          "reason": "FieldValueForbidden",
           "rule": "!has(self.scheduling) || !has(self.scheduling.topologySpreadConstraints) || !self.scheduling.topologySpreadConstraints.exists(c, c.topologyKey == 'topology.kubernetes.io/zone' && c.whenUnsatisfiable == 'DoNotSchedule') || !has(self.scheduling.zone) || !has(self.scheduling.zone.spread) || !( ((has(self.scheduling.zone.spread.shard) && has(self.scheduling.zone.spread.shard.mode)) ? self.scheduling.zone.spread.shard.mode : 'Disabled') == 'Required' || ((has(self.scheduling.zone.spread.primaries) && has(self.scheduling.zone.spread.primaries.mode)) ? self.scheduling.zone.spread.primaries.mode : 'Disabled') == 'Required' || ((has(self.scheduling.zone.spread.pods) && has(self.scheduling.zone.spread.pods.mode)) ? self.scheduling.zone.spread.pods.mode : 'Disabled') == 'Required' )"
         },
         {
+          "fieldPath": ".scheduling.topologySpreadConstraints",
           "message": "a topologySpreadConstraints entry on topology.kubernetes.io/zone with whenUnsatisfiable ScheduleAnyway collides with zone.spread.shard, primaries, or pods set to Preferred, which render the same zone ScheduleAnyway constraint: set that zone.spread mode to Disabled or Required, or remove the passthrough constraint",
+          "reason": "FieldValueForbidden",
           "rule": "!has(self.scheduling) || !has(self.scheduling.topologySpreadConstraints) || !self.scheduling.topologySpreadConstraints.exists(c, c.topologyKey == 'topology.kubernetes.io/zone' && c.whenUnsatisfiable == 'ScheduleAnyway') || !has(self.scheduling.zone) || !has(self.scheduling.zone.spread) || !( ((has(self.scheduling.zone.spread.shard) && has(self.scheduling.zone.spread.shard.mode)) ? self.scheduling.zone.spread.shard.mode : 'Disabled') == 'Preferred' || ((has(self.scheduling.zone.spread.primaries) && has(self.scheduling.zone.spread.primaries.mode)) ? self.scheduling.zone.spread.primaries.mode : 'Disabled') == 'Preferred' || ((has(self.scheduling.zone.spread.pods) && has(self.scheduling.zone.spread.pods.mode)) ? self.scheduling.zone.spread.pods.mode : 'Disabled') == 'Preferred' )"
         },
         {
+          "fieldPath": ".scheduling.zone.pinning",
           "message": "zone.pinning cannot be combined with a non-Disabled zone.spread.shard, primaries, or pods: pinning already assigns every pod a fixed zone, which a zone spread constraint can contradict",
+          "reason": "FieldValueForbidden",
           "rule": "!has(self.scheduling) || !has(self.scheduling.zone) || !has(self.scheduling.zone.pinning) || !has(self.scheduling.zone.spread) || ( ((has(self.scheduling.zone.spread.shard) && has(self.scheduling.zone.spread.shard.mode)) ? self.scheduling.zone.spread.shard.mode : 'Disabled') == 'Disabled' && ((has(self.scheduling.zone.spread.primaries) && has(self.scheduling.zone.spread.primaries.mode)) ? self.scheduling.zone.spread.primaries.mode : 'Disabled') == 'Disabled' && ((has(self.scheduling.zone.spread.pods) && has(self.scheduling.zone.spread.pods.mode)) ? self.scheduling.zone.spread.pods.mode : 'Disabled') == 'Disabled' )"
         },
         {
+          "fieldPath": ".scheduling.zone.pinning.zones",
           "message": "zone.pinning.zones is immutable while set: changing it reassigns nearly every pod. Remove zone.pinning, reconcile, then re-add it with the new list",
+          "reason": "FieldValueForbidden",
           "rule": "!has(oldSelf.scheduling) || !has(oldSelf.scheduling.zone) || !has(oldSelf.scheduling.zone.pinning) || !has(self.scheduling) || !has(self.scheduling.zone) || !has(self.scheduling.zone.pinning) || self.scheduling.zone.pinning.zones == oldSelf.scheduling.zone.pinning.zones"
         },
         {
+          "fieldPath": ".scheduling.nodeSelector",
           "message": "scheduling.nodeSelector cannot set topology.kubernetes.io/zone while zone.pinning is set: pinning renders that key itself, and the curated value would overwrite yours",
+          "reason": "FieldValueForbidden",
           "rule": "!has(self.scheduling) || !has(self.scheduling.zone) || !has(self.scheduling.zone.pinning) || !has(self.scheduling.nodeSelector) || !('topology.kubernetes.io/zone' in self.scheduling.nodeSelector)"
+        },
+        {
+          "fieldPath": ".networking.discovery.preferredEndpointType",
+          "message": "networking.discovery.preferredEndpointType Hostname requires workloadType StatefulSet (or omit workloadType for the StatefulSet default)",
+          "reason": "FieldValueForbidden",
+          "rule": "!has(self.networking) || !has(self.networking.discovery) || !has(self.networking.discovery.preferredEndpointType) || self.networking.discovery.preferredEndpointType != 'Hostname' || !has(self.workloadType) || self.workloadType == 'StatefulSet'"
         }
       ],
       "additionalProperties": false
@@ -3416,5 +4068,40 @@
   "required": [
     "spec"
   ],
-  "type": "object"
+  "type": "object",
+  "x-kubernetes-validations": [
+    {
+      "message": "metadata.name is too long: the StatefulSet name valkey-<name>-<shard>-<node> must stay within 52 characters, because Kubernetes appends an 11-character controller-revision-hash to it in a pod label limited to 63 characters",
+      "rule": "(has(self.spec.workloadType) && self.spec.workloadType == 'Deployment') || size(self.metadata.name) + size(string(self.spec.shards - 1)) + size(string(has(self.spec.replicasPerShard) ? self.spec.replicasPerShard : (has(self.spec.replicas) ? self.spec.replicas : 0))) <= 43"
+    },
+    {
+      "message": "metadata.name is too long: the headless Service name valkey-<name> must stay within 63 characters",
+      "rule": "!(has(self.spec.workloadType) && self.spec.workloadType == 'Deployment') || size(self.metadata.name) <= 56"
+    },
+    {
+      "message": "metadata.name is too long: the ValkeyNode name <name>-<shard>-<node> is the app.kubernetes.io/instance label value of its pod and must stay within 63 characters",
+      "rule": "!(has(self.spec.workloadType) && self.spec.workloadType == 'Deployment') || size(self.metadata.name) + size(string(self.spec.shards - 1)) + size(string(has(self.spec.replicasPerShard) ? self.spec.replicasPerShard : (has(self.spec.replicas) ? self.spec.replicas : 0))) <= 61"
+    },
+    {
+      "message": "metadata.name is too long: the per-node Service name valkey-<name>-<shard>-<node> must stay within 63 characters",
+      "rule": "!has(self.spec.networking) || !has(self.spec.networking.perNodeServices) || size(self.metadata.name) + 9 + size(string(self.spec.shards - 1)) + size(string(has(self.spec.replicasPerShard) ? self.spec.replicasPerShard : (has(self.spec.replicas) ? self.spec.replicas : 0))) <= 63"
+    },
+    {
+      "fieldPath": ".spec.networking.tls.clientAuth.ca",
+      "message": "clientAuth.ca cannot name valkey-<name>-tls-trust: it is the operator-managed trust bundle",
+      "reason": "FieldValueForbidden",
+      "rule": "!has(self.spec.networking) || !has(self.spec.networking.tls) || !has(self.spec.networking.tls.clientAuth) || !has(self.spec.networking.tls.clientAuth.ca) || self.spec.networking.tls.clientAuth.ca.all(s, !has(s.secretName) || s.secretName != 'valkey-%s-tls-trust'.format([self.metadata.name]))"
+    },
+    {
+      "message": "metadata.name must not contain '.', because the headless Service name valkey-<name> is derived from it",
+      "optionalOldSelf": true,
+      "rule": "oldSelf.hasValue() || !self.metadata.name.contains('.')"
+    },
+    {
+      "fieldPath": ".spec.networking.tls.certificates.server.secretName",
+      "message": "certificates.server.secretName cannot be valkey-<name>-tls-trust while clientAuth.ca is set: it is the operator-managed trust bundle",
+      "reason": "FieldValueForbidden",
+      "rule": "!has(self.spec.networking) || !has(self.spec.networking.tls) || !has(self.spec.networking.tls.clientAuth) || !has(self.spec.networking.tls.clientAuth.ca) || size(self.spec.networking.tls.clientAuth.ca) == 0 || self.spec.networking.tls.certificates.server.secretName != 'valkey-%s-tls-trust'.format([self.metadata.name])"
+    }
+  ]
 }
