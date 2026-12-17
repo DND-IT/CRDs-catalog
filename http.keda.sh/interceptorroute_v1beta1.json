@@ -62,9 +62,9 @@
               "additionalProperties": false
             },
             "maxPendingRequests": {
-              "description": "Maximum number of pending requests held while the backend is not\nready (e.g. during scale-from-zero). Requests arriving when the limit\nis reached are handled according to overflow. Unset: uses the\ninterceptor's KEDA_HTTP_COLD_START_MAX_PENDING_REQUESTS (default:\nunlimited). When set together with a placeholder and\noverflow: Placeholder, requests are held up to this limit instead of\nreceiving the placeholder immediately; only overflowing requests\nreceive it.\nThe limit applies per interceptor replica: the effective cluster-wide\ncapacity is maxPendingRequests multiplied by the number of\ninterceptor replicas.",
+              "description": "Maximum number of pending requests held while the backend is not\nready (e.g. during scale-from-zero). Requests arriving when the limit\nis reached are handled according to overflow. Unset: uses the\ninterceptor's KEDA_HTTP_COLD_START_MAX_PENDING_REQUESTS (default:\nunlimited). 0 means unlimited for this route. When set together with a\nplaceholder and overflow: Placeholder, requests are held up to this\nlimit instead of receiving the placeholder immediately; only\noverflowing requests receive it.\nThe limit applies per interceptor replica: the effective cluster-wide\ncapacity is maxPendingRequests multiplied by the number of\ninterceptor replicas.",
               "format": "int32",
-              "minimum": 1,
+              "minimum": 0,
               "type": "integer"
             },
             "overflow": {
@@ -177,6 +177,7 @@
                   "type": "object",
                   "additionalProperties": false
                 },
+                "maxItems": 16,
                 "type": "array",
                 "x-kubernetes-list-map-keys": [
                   "name"
@@ -186,8 +187,10 @@
               "hosts": {
                 "description": "Match any of these hostnames. Wildcard patterns (e.g. \"*.example.com\")\nare supported. A single \"*\" acts as a catch-all. Exact matches take\npriority over wildcards; more specific wildcards (e.g. \"*.bar.example.com\")\ntake priority over less specific ones.",
                 "items": {
+                  "maxLength": 253,
                   "type": "string"
                 },
+                "maxItems": 16,
                 "type": "array",
                 "x-kubernetes-list-type": "set"
               },
@@ -198,6 +201,7 @@
                   "properties": {
                     "value": {
                       "description": "Path prefix to match against. The longest matching prefix wins.",
+                      "maxLength": 1024,
                       "minLength": 1,
                       "type": "string"
                     }
@@ -208,6 +212,7 @@
                   "type": "object",
                   "additionalProperties": false
                 },
+                "maxItems": 64,
                 "type": "array",
                 "x-kubernetes-list-type": "atomic"
               }
@@ -215,6 +220,7 @@
             "type": "object",
             "additionalProperties": false
           },
+          "maxItems": 16,
           "type": "array",
           "x-kubernetes-list-type": "atomic"
         },
@@ -243,7 +249,13 @@
                 "granularity": {
                   "default": "1s",
                   "description": "Bucket size for rate calculation within the window.",
-                  "type": "string"
+                  "type": "string",
+                  "x-kubernetes-validations": [
+                    {
+                      "message": "must be a duration of at least 1s",
+                      "rule": "duration(self) >= duration('1s')"
+                    }
+                  ]
                 },
                 "targetValue": {
                   "description": "Target request rate per replica.",
@@ -254,7 +266,13 @@
                 "window": {
                   "default": "1m",
                   "description": "Sliding time window over which the request rate is calculated.",
-                  "type": "string"
+                  "type": "string",
+                  "x-kubernetes-validations": [
+                    {
+                      "message": "must be a duration between 0s and 24h",
+                      "rule": "duration(self) >= duration('0s') && duration(self) <= duration('24h')"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -364,6 +382,7 @@
                         "type": "object",
                         "additionalProperties": false
                       },
+                      "maxItems": 16,
                       "type": "array",
                       "x-kubernetes-list-map-keys": [
                         "name"
@@ -373,8 +392,10 @@
                     "hosts": {
                       "description": "Match any of these hostnames. Wildcard patterns (e.g. \"*.example.com\")\nare supported. A single \"*\" acts as a catch-all. Exact matches take\npriority over wildcards; more specific wildcards (e.g. \"*.bar.example.com\")\ntake priority over less specific ones.",
                       "items": {
+                        "maxLength": 253,
                         "type": "string"
                       },
+                      "maxItems": 16,
                       "type": "array",
                       "x-kubernetes-list-type": "set"
                     },
@@ -385,6 +406,7 @@
                         "properties": {
                           "value": {
                             "description": "Path prefix to match against. The longest matching prefix wins.",
+                            "maxLength": 1024,
                             "minLength": 1,
                             "type": "string"
                           }
@@ -395,6 +417,7 @@
                         "type": "object",
                         "additionalProperties": false
                       },
+                      "maxItems": 64,
                       "type": "array",
                       "x-kubernetes-list-type": "atomic"
                     }
@@ -402,6 +425,7 @@
                   "type": "object",
                   "additionalProperties": false
                 },
+                "maxItems": 16,
                 "minItems": 1,
                 "type": "array",
                 "x-kubernetes-list-type": "atomic"
@@ -414,6 +438,7 @@
             "type": "object",
             "additionalProperties": false
           },
+          "maxItems": 16,
           "type": "array",
           "x-kubernetes-list-type": "atomic"
         },
@@ -455,15 +480,33 @@
           "properties": {
             "readiness": {
               "description": "Time to wait for the backend to become ready (e.g. scale-from-zero).\nUnset: uses the global KEDA_HTTP_READINESS_TIMEOUT (default: disabled).\nSet to \"0s\" to disable the dedicated readiness deadline so the full\nrequest budget is available for cold starts. When a fallback service\nis configured and this is \"0s\", a 30s default is applied.",
-              "type": "string"
+              "type": "string",
+              "x-kubernetes-validations": [
+                {
+                  "message": "must be a non-negative duration",
+                  "rule": "duration(self) >= duration('0s')"
+                }
+              ]
             },
             "request": {
               "description": "Total time allowed for the entire request lifecycle.\nUnset: uses the global KEDA_HTTP_REQUEST_TIMEOUT (default: disabled).\nSet to \"0s\" to disable the request deadline.",
-              "type": "string"
+              "type": "string",
+              "x-kubernetes-validations": [
+                {
+                  "message": "must be a non-negative duration",
+                  "rule": "duration(self) >= duration('0s')"
+                }
+              ]
             },
             "responseHeader": {
               "description": "Max time to wait for the response headers from the backend after the\nrequest has been fully sent. Does not include cold-start wait time.\nUnset: uses the global KEDA_HTTP_RESPONSE_HEADER_TIMEOUT (default: 300s).\nSet to \"0s\" to disable the response header deadline.",
-              "type": "string"
+              "type": "string",
+              "x-kubernetes-validations": [
+                {
+                  "message": "must be a non-negative duration",
+                  "rule": "duration(self) >= duration('0s')"
+                }
+              ]
             }
           },
           "type": "object",
@@ -546,7 +589,6 @@
     }
   },
   "required": [
-    "metadata",
     "spec"
   ],
   "type": "object"

@@ -2,10 +2,10 @@
 # then .github/workflows/crd-regenerate.yaml rebuilds the schemas on the Renovate branch.
 # A path ending in / takes every .yaml file in that directory, so new CRDs are picked up.
 - repo: agentgateway/agentgateway
-  version: v1.6.0
+  version: v1.8.1
   paths:
-    - controller/install/helm/agentgateway-crds/templates/
+    - controller/install/helm/agentgateway-crds/files/crds/
 - repo: kedacore/http-add-on
-  version: v0.16.0
+  version: v0.16.1
   paths:
     - config/crd/bases/http.keda.sh_interceptorroutes.yaml
