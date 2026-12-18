@@ -207,6 +207,16 @@ agentgateway.dev:
     filename: agentgateway.dev/agentgatewaymodel_v1alpha1.json
     kind: agentgatewaymodel
     name: agentgatewaymodel_v1alpha1
+agentregistry.cnrm.cloud.google.com:
+  - apiVersion: agentregistry.cnrm.cloud.google.com/v1alpha1
+    filename: agentregistry.cnrm.cloud.google.com/agentregistrybinding_v1alpha1.json
+    kind: AgentRegistryBinding
+    name: agentregistrybinding_v1alpha1
+agents.x-k8s.io:
+  - apiVersion: agents.x-k8s.io/v1beta1
+    filename: agents.x-k8s.io/sandbox_v1beta1.json
+    kind: sandbox
+    name: sandbox_v1beta1
 aigateway.envoyproxy.io:
   - apiVersion: aigateway.envoyproxy.io/v1beta1
     filename: aigateway.envoyproxy.io/gatewayconfig_v1beta1.json
@@ -252,6 +262,71 @@ aigateway.envoyproxy.io:
     filename: aigateway.envoyproxy.io/aigatewayroute_v1alpha1.json
     kind: AIGatewayRoute
     name: aigatewayroute_v1alpha1
+aiplatform.cnrm.cloud.google.com:
+  - apiVersion: aiplatform.cnrm.cloud.google.com/v1alpha1
+    filename: aiplatform.cnrm.cloud.google.com/aiplatformspecialistpool_v1alpha1.json
+    kind: AIPlatformSpecialistPool
+    name: aiplatformspecialistpool_v1alpha1
+  - apiVersion: aiplatform.cnrm.cloud.google.com/v1alpha1
+    filename: aiplatform.cnrm.cloud.google.com/vertexaifeatureonlinestore_v1alpha1.json
+    kind: VertexAIFeatureOnlineStore
+    name: vertexaifeatureonlinestore_v1alpha1
+  - apiVersion: aiplatform.cnrm.cloud.google.com/v1alpha1
+    filename: aiplatform.cnrm.cloud.google.com/aiplatformpersistentresource_v1alpha1.json
+    kind: AIPlatformPersistentResource
+    name: aiplatformpersistentresource_v1alpha1
+  - apiVersion: aiplatform.cnrm.cloud.google.com/v1alpha1
+    filename: aiplatform.cnrm.cloud.google.com/aiplatformhyperparametertuningjob_v1alpha1.json
+    kind: AIPlatformHyperparameterTuningJob
+    name: aiplatformhyperparametertuningjob_v1alpha1
+  - apiVersion: aiplatform.cnrm.cloud.google.com/v1alpha1
+    filename: aiplatform.cnrm.cloud.google.com/aiplatformmodelmonitor_v1alpha1.json
+    kind: AIPlatformModelMonitor
+    name: aiplatformmodelmonitor_v1alpha1
+  - apiVersion: aiplatform.cnrm.cloud.google.com/v1alpha1
+    filename: aiplatform.cnrm.cloud.google.com/aiplatformfeatureview_v1alpha1.json
+    kind: AIPlatformFeatureView
+    name: aiplatformfeatureview_v1alpha1
+  - apiVersion: aiplatform.cnrm.cloud.google.com/v1alpha1
+    filename: aiplatform.cnrm.cloud.google.com/aiplatformcustomjob_v1alpha1.json
+    kind: AIPlatformCustomJob
+    name: aiplatformcustomjob_v1alpha1
+  - apiVersion: aiplatform.cnrm.cloud.google.com/v1alpha1
+    filename: aiplatform.cnrm.cloud.google.com/aiplatformonlineevaluator_v1alpha1.json
+    kind: AIPlatformOnlineEvaluator
+    name: aiplatformonlineevaluator_v1alpha1
+  - apiVersion: aiplatform.cnrm.cloud.google.com/v1alpha1
+    filename: aiplatform.cnrm.cloud.google.com/aiplatformschedule_v1alpha1.json
+    kind: AIPlatformSchedule
+    name: aiplatformschedule_v1alpha1
+  - apiVersion: aiplatform.cnrm.cloud.google.com/v1alpha1
+    filename: aiplatform.cnrm.cloud.google.com/vertexaistudy_v1alpha1.json
+    kind: VertexAIStudy
+    name: vertexaistudy_v1alpha1
+  - apiVersion: aiplatform.cnrm.cloud.google.com/v1alpha1
+    filename: aiplatform.cnrm.cloud.google.com/vertexaipipelinejob_v1alpha1.json
+    kind: VertexAIPipelineJob
+    name: vertexaipipelinejob_v1alpha1
+  - apiVersion: aiplatform.cnrm.cloud.google.com/v1alpha1
+    filename: aiplatform.cnrm.cloud.google.com/aiplatformreasoningengine_v1alpha1.json
+    kind: AIPlatformReasoningEngine
+    name: aiplatformreasoningengine_v1alpha1
+  - apiVersion: aiplatform.cnrm.cloud.google.com/v1alpha1
+    filename: aiplatform.cnrm.cloud.google.com/vertexaituningjob_v1alpha1.json
+    kind: VertexAITuningJob
+    name: vertexaituningjob_v1alpha1
+  - apiVersion: aiplatform.cnrm.cloud.google.com/v1alpha1
+    filename: aiplatform.cnrm.cloud.google.com/vertexaitrainingpipeline_v1alpha1.json
+    kind: VertexAITrainingPipeline
+    name: vertexaitrainingpipeline_v1alpha1
+  - apiVersion: aiplatform.cnrm.cloud.google.com/v1alpha1
+    filename: aiplatform.cnrm.cloud.google.com/aiplatformnotebookruntimetemplate_v1alpha1.json
+    kind: AIPlatformNotebookRuntimeTemplate
+    name: aiplatformnotebookruntimetemplate_v1alpha1
+  - apiVersion: aiplatform.cnrm.cloud.google.com/v1alpha1
+    filename: aiplatform.cnrm.cloud.google.com/aiplatformmodel_v1alpha1.json
+    kind: AIPlatformModel
+    name: aiplatformmodel_v1alpha1
 ais.nvidia.com:
   - apiVersion: ais.nvidia.com/v1beta1
     filename: ais.nvidia.com/aistore_v1beta1.json
@@ -508,6 +583,11 @@ alloydb.cnrm.cloud.google.com:
     filename: alloydb.cnrm.cloud.google.com/alloydbinstance_v1beta1.json
     kind: alloydbinstance
     name: alloydbinstance_v1beta1
+analytics.cnrm.cloud.google.com:
+  - apiVersion: analytics.cnrm.cloud.google.com/v1alpha1
+    filename: analytics.cnrm.cloud.google.com/analyticsaccount_v1alpha1.json
+    kind: AnalyticsAccount
+    name: analyticsaccount_v1alpha1
 anywhere.eks.amazonaws.com:
   - apiVersion: anywhere.eks.amazonaws.com/v1alpha1
     filename: anywhere.eks.amazonaws.com/dockerdatacenterconfig_v1alpha1.json
@@ -849,6 +929,80 @@ apigee.cnrm.cloud.google.com:
     filename: apigee.cnrm.cloud.google.com/apigeeinstanceattachment_v1beta1.json
     kind: ApigeeInstanceAttachment
     name: apigeeinstanceattachment_v1beta1
+  - apiVersion: apigee.cnrm.cloud.google.com/v1alpha1
+    filename: apigee.cnrm.cloud.google.com/apigeeapiproduct_v1alpha1.json
+    kind: ApigeeAPIProduct
+    name: apigeeapiproduct_v1alpha1
+apigeeregistry.cnrm.cloud.google.com:
+  - apiVersion: apigeeregistry.cnrm.cloud.google.com/v1alpha1
+    filename: apigeeregistry.cnrm.cloud.google.com/apigeeregistryapi_v1alpha1.json
+    kind: ApigeeRegistryAPI
+    name: apigeeregistryapi_v1alpha1
+  - apiVersion: apigeeregistry.cnrm.cloud.google.com/v1alpha1
+    filename: apigeeregistry.cnrm.cloud.google.com/apigeeregistryinstance_v1alpha1.json
+    kind: ApigeeRegistryInstance
+    name: apigeeregistryinstance_v1alpha1
+  - apiVersion: apigeeregistry.cnrm.cloud.google.com/v1alpha1
+    filename: apigeeregistry.cnrm.cloud.google.com/apigeeregistryapideployment_v1alpha1.json
+    kind: ApigeeregistryAPIDeployment
+    name: apigeeregistryapideployment_v1alpha1
+  - apiVersion: apigeeregistry.cnrm.cloud.google.com/v1alpha1
+    filename: apigeeregistry.cnrm.cloud.google.com/apigeeregistryartifact_v1alpha1.json
+    kind: ApigeeRegistryArtifact
+    name: apigeeregistryartifact_v1alpha1
+  - apiVersion: apigeeregistry.cnrm.cloud.google.com/v1alpha1
+    filename: apigeeregistry.cnrm.cloud.google.com/apigeeregistryapispec_v1alpha1.json
+    kind: ApigeeregistryAPISpec
+    name: apigeeregistryapispec_v1alpha1
+apihub.cnrm.cloud.google.com:
+  - apiVersion: apihub.cnrm.cloud.google.com/v1alpha1
+    filename: apihub.cnrm.cloud.google.com/apihubversion_v1alpha1.json
+    kind: APIHubVersion
+    name: apihubversion_v1alpha1
+  - apiVersion: apihub.cnrm.cloud.google.com/v1alpha1
+    filename: apihub.cnrm.cloud.google.com/apihubspec_v1alpha1.json
+    kind: ApihubSpec
+    name: apihubspec_v1alpha1
+  - apiVersion: apihub.cnrm.cloud.google.com/v1alpha1
+    filename: apihub.cnrm.cloud.google.com/apihubdeployment_v1alpha1.json
+    kind: APIHubDeployment
+    name: apihubdeployment_v1alpha1
+  - apiVersion: apihub.cnrm.cloud.google.com/v1alpha1
+    filename: apihub.cnrm.cloud.google.com/apihubinstance_v1alpha1.json
+    kind: APIHubInstance
+    name: apihubinstance_v1alpha1
+  - apiVersion: apihub.cnrm.cloud.google.com/v1alpha1
+    filename: apihub.cnrm.cloud.google.com/apihubapi_v1alpha1.json
+    kind: APIHubAPI
+    name: apihubapi_v1alpha1
+  - apiVersion: apihub.cnrm.cloud.google.com/v1alpha1
+    filename: apihub.cnrm.cloud.google.com/apihubdependency_v1alpha1.json
+    kind: APIHubDependency
+    name: apihubdependency_v1alpha1
+  - apiVersion: apihub.cnrm.cloud.google.com/v1alpha1
+    filename: apihub.cnrm.cloud.google.com/apihubplugin_v1alpha1.json
+    kind: APIHubPlugin
+    name: apihubplugin_v1alpha1
+  - apiVersion: apihub.cnrm.cloud.google.com/v1alpha1
+    filename: apihub.cnrm.cloud.google.com/apihubexternalapi_v1alpha1.json
+    kind: APIHubExternalAPI
+    name: apihubexternalapi_v1alpha1
+  - apiVersion: apihub.cnrm.cloud.google.com/v1alpha1
+    filename: apihub.cnrm.cloud.google.com/apihubcuration_v1alpha1.json
+    kind: APIHubCuration
+    name: apihubcuration_v1alpha1
+  - apiVersion: apihub.cnrm.cloud.google.com/v1alpha1
+    filename: apihub.cnrm.cloud.google.com/apihubattribute_v1alpha1.json
+    kind: APIHubAttribute
+    name: apihubattribute_v1alpha1
+  - apiVersion: apihub.cnrm.cloud.google.com/v1alpha1
+    filename: apihub.cnrm.cloud.google.com/apihubruntimeprojectattachment_v1alpha1.json
+    kind: APIHubRuntimeProjectAttachment
+    name: apihubruntimeprojectattachment_v1alpha1
+  - apiVersion: apihub.cnrm.cloud.google.com/v1alpha1
+    filename: apihub.cnrm.cloud.google.com/apihubplugininstance_v1alpha1.json
+    kind: APIHubPluginInstance
+    name: apihubplugininstance_v1alpha1
 apikeys.cnrm.cloud.google.com:
   - apiVersion: apikeys.cnrm.cloud.google.com/v1alpha1
     filename: apikeys.cnrm.cloud.google.com/apikeyskey_v1alpha1.json
@@ -1174,6 +1328,26 @@ apphub.cnrm.cloud.google.com:
     filename: apphub.cnrm.cloud.google.com/apphubapplication_v1alpha1.json
     kind: AppHubApplication
     name: apphubapplication_v1alpha1
+  - apiVersion: apphub.cnrm.cloud.google.com/v1alpha1
+    filename: apphub.cnrm.cloud.google.com/apphubserviceprojectattachment_v1alpha1.json
+    kind: AppHubServiceProjectAttachment
+    name: apphubserviceprojectattachment_v1alpha1
+  - apiVersion: apphub.cnrm.cloud.google.com/v1alpha1
+    filename: apphub.cnrm.cloud.google.com/apphubdiscoveredworkload_v1alpha1.json
+    kind: AppHubDiscoveredWorkload
+    name: apphubdiscoveredworkload_v1alpha1
+  - apiVersion: apphub.cnrm.cloud.google.com/v1alpha1
+    filename: apphub.cnrm.cloud.google.com/apphubservice_v1alpha1.json
+    kind: AppHubService
+    name: apphubservice_v1alpha1
+  - apiVersion: apphub.cnrm.cloud.google.com/v1alpha1
+    filename: apphub.cnrm.cloud.google.com/apphubworkload_v1alpha1.json
+    kind: AppHubWorkload
+    name: apphubworkload_v1alpha1
+  - apiVersion: apphub.cnrm.cloud.google.com/v1alpha1
+    filename: apphub.cnrm.cloud.google.com/apphubdiscoveredservice_v1alpha1.json
+    kind: AppHubDiscoveredService
+    name: apphubdiscoveredservice_v1alpha1
 application-networking.k8s.aws:
   - apiVersion: application-networking.k8s.aws/v1alpha1
     filename: application-networking.k8s.aws/vpcassociationpolicy_v1alpha1.json
@@ -1204,6 +1378,11 @@ applicationautoscaling.services.k8s.aws:
     filename: applicationautoscaling.services.k8s.aws/scalingpolicy_v1alpha1.json
     kind: ScalingPolicy
     name: scalingpolicy_v1alpha1
+appoptimize.cnrm.cloud.google.com:
+  - apiVersion: appoptimize.cnrm.cloud.google.com/v1alpha1
+    filename: appoptimize.cnrm.cloud.google.com/appoptimizereport_v1alpha1.json
+    kind: AppOptimizeReport
+    name: appoptimizereport_v1alpha1
 appprotect.f5.com:
   - apiVersion: appprotect.f5.com/v1beta1
     filename: appprotect.f5.com/aplogconf_v1beta1.json
@@ -1425,11 +1604,36 @@ argoproj.io:
     filename: argoproj.io/workflowtaskset_v1alpha1.json
     kind: workflowtaskset
     name: workflowtaskset_v1alpha1
+artifact.falcosecurity.dev:
+  - apiVersion: artifact.falcosecurity.dev/v1alpha1
+    filename: artifact.falcosecurity.dev/config_v1alpha1.json
+    kind: Config
+    name: config_v1alpha1
+  - apiVersion: artifact.falcosecurity.dev/v1alpha1
+    filename: artifact.falcosecurity.dev/plugin_v1alpha1.json
+    kind: Plugin
+    name: plugin_v1alpha1
+  - apiVersion: artifact.falcosecurity.dev/v1alpha1
+    filename: artifact.falcosecurity.dev/rulesfile_v1alpha1.json
+    kind: Rulesfile
+    name: rulesfile_v1alpha1
 artifactregistry.cnrm.cloud.google.com:
   - apiVersion: artifactregistry.cnrm.cloud.google.com/v1beta1
     filename: artifactregistry.cnrm.cloud.google.com/artifactregistryrepository_v1beta1.json
     kind: artifactregistryrepository
     name: artifactregistryrepository_v1beta1
+  - apiVersion: artifactregistry.cnrm.cloud.google.com/v1alpha1
+    filename: artifactregistry.cnrm.cloud.google.com/artifactregistryattachment_v1alpha1.json
+    kind: ArtifactRegistryAttachment
+    name: artifactregistryattachment_v1alpha1
+  - apiVersion: artifactregistry.cnrm.cloud.google.com/v1alpha1
+    filename: artifactregistry.cnrm.cloud.google.com/artifactregistryrule_v1alpha1.json
+    kind: ArtifactRegistryRule
+    name: artifactregistryrule_v1alpha1
+  - apiVersion: artifactregistry.cnrm.cloud.google.com/v1alpha1
+    filename: artifactregistry.cnrm.cloud.google.com/artifactregistryvpcscconfig_v1alpha1.json
+    kind: ArtifactRegistryVPCSCConfig
+    name: artifactregistryvpcscconfig_v1alpha1
 asserts.grafana.crossplane.io:
   - apiVersion: asserts.grafana.crossplane.io/v1alpha1
     filename: asserts.grafana.crossplane.io/stack_v1alpha1.json
@@ -1521,6 +1725,11 @@ asset.cnrm.cloud.google.com:
     filename: asset.cnrm.cloud.google.com/assetfeed_v1alpha1.json
     kind: AssetFeed
     name: assetfeed_v1alpha1
+assuredworkloads.cnrm.cloud.google.com:
+  - apiVersion: assuredworkloads.cnrm.cloud.google.com/v1alpha1
+    filename: assuredworkloads.cnrm.cloud.google.com/assuredworkloadsworkload_v1alpha1.json
+    kind: AssuredWorkloadsWorkload
+    name: assuredworkloadsworkload_v1alpha1
 atlas.generated.mongodb.com:
   - apiVersion: atlas.generated.mongodb.com/v1
     filename: atlas.generated.mongodb.com/group_v1.json
@@ -1656,6 +1865,16 @@ authzed.com:
     filename: authzed.com/spicedbcluster_v1alpha1.json
     kind: SpiceDBCluster
     name: spicedbcluster_v1alpha1
+automl.cnrm.cloud.google.com:
+  - apiVersion: automl.cnrm.cloud.google.com/v1alpha1
+    filename: automl.cnrm.cloud.google.com/automldataset_v1alpha1.json
+    kind: AutoMLDataset
+    name: automldataset_v1alpha1
+autoops.k8s.elastic.co:
+  - apiVersion: autoops.k8s.elastic.co/v1alpha1
+    filename: autoops.k8s.elastic.co/autoopsagentpolicy_v1alpha1.json
+    kind: AutoOpsAgentPolicy
+    name: autoopsagentpolicy_v1alpha1
 autopilot.k0sproject.io:
   - apiVersion: autopilot.k0sproject.io/v1beta2
     filename: autopilot.k0sproject.io/updateconfig_v1beta2.json
@@ -1705,6 +1924,11 @@ autoscaling.k8s.io:
     filename: autoscaling.k8s.io/verticalpodautoscalercheckpoint_v1.json
     kind: VerticalPodAutoscalerCheckpoint
     name: verticalpodautoscalercheckpoint_v1
+autoscaling.x-k8s.io:
+  - apiVersion: autoscaling.x-k8s.io/v1beta1
+    filename: autoscaling.x-k8s.io/capacitybuffer_v1beta1.json
+    kind: CapacityBuffer
+    name: capacitybuffer_v1beta1
 aws.m.upbound.io:
   - apiVersion: aws.m.upbound.io/v1beta1
     filename: aws.m.upbound.io/providerconfig_v1beta1.json
@@ -1770,6 +1994,11 @@ awx.ansible.com:
     filename: awx.ansible.com/awxbackup_v1beta1.json
     kind: AWXBackup
     name: awxbackup_v1beta1
+azapi.upbound.io:
+  - apiVersion: azapi.upbound.io/v1beta1
+    filename: azapi.upbound.io/providerconfig_v1beta1.json
+    kind: ProviderConfig
+    name: providerconfig_v1beta1
 azmonitoring.coreos.com:
   - apiVersion: azmonitoring.coreos.com/v1
     filename: azmonitoring.coreos.com/servicemonitor_v1.json
@@ -1826,6 +2055,10 @@ backupdr.cnrm.cloud.google.com:
     filename: backupdr.cnrm.cloud.google.com/backupdrbackupplanassociation_v1beta1.json
     kind: BackupDRBackupPlanAssociation
     name: backupdrbackupplanassociation_v1beta1
+  - apiVersion: backupdr.cnrm.cloud.google.com/v1alpha1
+    filename: backupdr.cnrm.cloud.google.com/backupdrmanagementserver_v1alpha1.json
+    kind: BackupDRManagementServer
+    name: backupdrmanagementserver_v1alpha1
 ballast.tightlinesoftware.com:
   - apiVersion: ballast.tightlinesoftware.com/v1
     filename: ballast.tightlinesoftware.com/metricssource_v1.json
@@ -1857,6 +2090,19 @@ batch.azure.com:
     filename: batch.azure.com/batchaccount_v1api20210101.json
     kind: batchAccount
     name: batchaccount_v1api20210101
+batch.cnrm.cloud.google.com:
+  - apiVersion: batch.cnrm.cloud.google.com/v1alpha1
+    filename: batch.cnrm.cloud.google.com/batchjob_v1alpha1.json
+    kind: BatchJob
+    name: batchjob_v1alpha1
+  - apiVersion: batch.cnrm.cloud.google.com/v1alpha1
+    filename: batch.cnrm.cloud.google.com/cloudbatchresourceallowance_v1alpha1.json
+    kind: CloudBatchResourceAllowance
+    name: cloudbatchresourceallowance_v1alpha1
+  - apiVersion: batch.cnrm.cloud.google.com/v1alpha1
+    filename: batch.cnrm.cloud.google.com/batchtask_v1alpha1.json
+    kind: BatchTask
+    name: batchtask_v1alpha1
 beat.k8s.elastic.co:
   - apiVersion: beat.k8s.elastic.co/v1beta1
     filename: beat.k8s.elastic.co/beat_v1beta1.json
@@ -1875,6 +2121,10 @@ beyondcorp.cnrm.cloud.google.com:
     filename: beyondcorp.cnrm.cloud.google.com/beyondcorpappconnector_v1alpha1.json
     kind: beyondcorpappconnector
     name: beyondcorpappconnector_v1alpha1
+  - apiVersion: beyondcorp.cnrm.cloud.google.com/v1alpha1
+    filename: beyondcorp.cnrm.cloud.google.com/beyondcorpclientconnectorservice_v1alpha1.json
+    kind: BeyondCorpClientConnectorService
+    name: beyondcorpclientconnectorservice_v1alpha1
 bigquery.cnrm.cloud.google.com:
   - apiVersion: bigquery.cnrm.cloud.google.com/v1beta1
     filename: bigquery.cnrm.cloud.google.com/bigquerytable_v1beta1.json
@@ -1913,6 +2163,10 @@ bigqueryanalyticshub.cnrm.cloud.google.com:
     filename: bigqueryanalyticshub.cnrm.cloud.google.com/bigqueryanalyticshublisting_v1beta1.json
     kind: BigQueryAnalyticsHubListing
     name: bigqueryanalyticshublisting_v1beta1
+  - apiVersion: bigqueryanalyticshub.cnrm.cloud.google.com/v1alpha1
+    filename: bigqueryanalyticshub.cnrm.cloud.google.com/bigqueryanalyticshubquerytemplate_v1alpha1.json
+    kind: BigQueryAnalyticsHubQueryTemplate
+    name: bigqueryanalyticshubquerytemplate_v1alpha1
 bigquerybiglake.cnrm.cloud.google.com:
   - apiVersion: bigquerybiglake.cnrm.cloud.google.com/v1alpha1
     filename: bigquerybiglake.cnrm.cloud.google.com/biglaketable_v1alpha1.json
@@ -1922,6 +2176,14 @@ bigquerybiglake.cnrm.cloud.google.com:
     filename: bigquerybiglake.cnrm.cloud.google.com/biglaketable_v1beta1.json
     kind: BigLakeTable
     name: biglaketable_v1beta1
+  - apiVersion: bigquerybiglake.cnrm.cloud.google.com/v1alpha1
+    filename: bigquerybiglake.cnrm.cloud.google.com/biglakecatalog_v1alpha1.json
+    kind: BigLakeCatalog
+    name: biglakecatalog_v1alpha1
+  - apiVersion: bigquerybiglake.cnrm.cloud.google.com/v1alpha1
+    filename: bigquerybiglake.cnrm.cloud.google.com/biglakedatabase_v1alpha1.json
+    kind: BigLakeDatabase
+    name: biglakedatabase_v1alpha1
 bigqueryconnection.cnrm.cloud.google.com:
   - apiVersion: bigqueryconnection.cnrm.cloud.google.com/v1alpha1
     filename: bigqueryconnection.cnrm.cloud.google.com/bigqueryconnectionconnection_v1alpha1.json
@@ -1936,6 +2198,10 @@ bigquerydatapolicy.cnrm.cloud.google.com:
     filename: bigquerydatapolicy.cnrm.cloud.google.com/bigquerydatapolicydatapolicy_v1alpha1.json
     kind: bigquerydatapolicydatapolicy
     name: bigquerydatapolicydatapolicy_v1alpha1
+  - apiVersion: bigquerydatapolicy.cnrm.cloud.google.com/v1alpha1
+    filename: bigquerydatapolicy.cnrm.cloud.google.com/bigquerydatapolicy_v1alpha1.json
+    kind: BigQueryDataPolicy
+    name: bigquerydatapolicy_v1alpha1
 bigquerydatatransfer.cnrm.cloud.google.com:
   - apiVersion: bigquerydatatransfer.cnrm.cloud.google.com/v1alpha1
     filename: bigquerydatatransfer.cnrm.cloud.google.com/bigquerydatatransferconfig_v1alpha1.json
@@ -1945,6 +2211,11 @@ bigquerydatatransfer.cnrm.cloud.google.com:
     filename: bigquerydatatransfer.cnrm.cloud.google.com/bigquerydatatransferconfig_v1beta1.json
     kind: BigQueryDataTransferConfig
     name: bigquerydatatransferconfig_v1beta1
+bigquerymigration.cnrm.cloud.google.com:
+  - apiVersion: bigquerymigration.cnrm.cloud.google.com/v1alpha1
+    filename: bigquerymigration.cnrm.cloud.google.com/bigquerymigrationmigrationworkflow_v1alpha1.json
+    kind: BigQueryMigrationMigrationWorkflow
+    name: bigquerymigrationmigrationworkflow_v1alpha1
 bigqueryreservation.cnrm.cloud.google.com:
   - apiVersion: bigqueryreservation.cnrm.cloud.google.com/v1alpha1
     filename: bigqueryreservation.cnrm.cloud.google.com/bigqueryreservationreservation_v1alpha1.json
@@ -1966,6 +2237,10 @@ bigqueryreservation.cnrm.cloud.google.com:
     filename: bigqueryreservation.cnrm.cloud.google.com/bigqueryreservationassignment_v1alpha1.json
     kind: BigQueryReservationAssignment
     name: bigqueryreservationassignment_v1alpha1
+  - apiVersion: bigqueryreservation.cnrm.cloud.google.com/v1alpha1
+    filename: bigqueryreservation.cnrm.cloud.google.com/bigqueryreservationreservationgroup_v1alpha1.json
+    kind: BigQueryReservationReservationGroup
+    name: bigqueryreservationreservationgroup_v1alpha1
 bigtable.cnrm.cloud.google.com:
   - apiVersion: bigtable.cnrm.cloud.google.com/v1beta1
     filename: bigtable.cnrm.cloud.google.com/bigtableinstance_v1beta1.json
@@ -1983,6 +2258,39 @@ bigtable.cnrm.cloud.google.com:
     filename: bigtable.cnrm.cloud.google.com/bigtabletable_v1beta1.json
     kind: bigtabletable
     name: bigtabletable_v1beta1
+  - apiVersion: bigtable.cnrm.cloud.google.com/v1alpha1
+    filename: bigtable.cnrm.cloud.google.com/bigtableschemabundle_v1alpha1.json
+    kind: BigtableSchemaBundle
+    name: bigtableschemabundle_v1alpha1
+  - apiVersion: bigtable.cnrm.cloud.google.com/v1alpha1
+    filename: bigtable.cnrm.cloud.google.com/bigtablecluster_v1alpha1.json
+    kind: BigtableCluster
+    name: bigtablecluster_v1alpha1
+  - apiVersion: bigtable.cnrm.cloud.google.com/v1alpha1
+    filename: bigtable.cnrm.cloud.google.com/bigtablematerializedview_v1alpha1.json
+    kind: BigtableMaterializedView
+    name: bigtablematerializedview_v1alpha1
+  - apiVersion: bigtable.cnrm.cloud.google.com/v1alpha1
+    filename: bigtable.cnrm.cloud.google.com/bigtableauthorizedview_v1alpha1.json
+    kind: BigtableAuthorizedView
+    name: bigtableauthorizedview_v1alpha1
+  - apiVersion: bigtable.cnrm.cloud.google.com/v1alpha1
+    filename: bigtable.cnrm.cloud.google.com/bigtablememorylayer_v1alpha1.json
+    kind: BigtableMemoryLayer
+    name: bigtablememorylayer_v1alpha1
+  - apiVersion: bigtable.cnrm.cloud.google.com/v1alpha1
+    filename: bigtable.cnrm.cloud.google.com/bigtablelogicalview_v1alpha1.json
+    kind: BigtableLogicalView
+    name: bigtablelogicalview_v1alpha1
+  - apiVersion: bigtable.cnrm.cloud.google.com/v1alpha1
+    filename: bigtable.cnrm.cloud.google.com/bigtablebackup_v1alpha1.json
+    kind: BigtableBackup
+    name: bigtablebackup_v1alpha1
+billing.cnrm.cloud.google.com:
+  - apiVersion: billing.cnrm.cloud.google.com/v1alpha1
+    filename: billing.cnrm.cloud.google.com/billingaccount_v1alpha1.json
+    kind: BillingAccount
+    name: billingaccount_v1alpha1
 billingbudgets.cnrm.cloud.google.com:
   - apiVersion: billingbudgets.cnrm.cloud.google.com/v1beta1
     filename: billingbudgets.cnrm.cloud.google.com/billingbudgetsbudget_v1beta1.json
@@ -1997,11 +2305,20 @@ binaryauthorization.cnrm.cloud.google.com:
     filename: binaryauthorization.cnrm.cloud.google.com/binaryauthorizationattestor_v1beta1.json
     kind: binaryauthorizationattestor
     name: binaryauthorizationattestor_v1beta1
+  - apiVersion: binaryauthorization.cnrm.cloud.google.com/v1alpha1
+    filename: binaryauthorization.cnrm.cloud.google.com/binaryauthorizationplatformpolicy_v1alpha1.json
+    kind: BinaryAuthorizationPlatformPolicy
+    name: binaryauthorizationplatformpolicy_v1alpha1
 bitnami.com:
   - apiVersion: bitnami.com/v1alpha1
     filename: bitnami.com/sealedsecret_v1alpha1.json
     kind: SealedSecret
     name: sealedsecret_v1alpha1
+blockchainnodeengine.cnrm.cloud.google.com:
+  - apiVersion: blockchainnodeengine.cnrm.cloud.google.com/v1alpha1
+    filename: blockchainnodeengine.cnrm.cloud.google.com/blockchainnodeengineblockchainnode_v1alpha1.json
+    kind: BlockchainNodeEngineBlockchainNode
+    name: blockchainnodeengineblockchainnode_v1alpha1
 bmc.tinkerbell.org:
   - apiVersion: bmc.tinkerbell.org/v1alpha1
     filename: bmc.tinkerbell.org/task_v1alpha1.json
@@ -2471,6 +2788,14 @@ certificatemanager.cnrm.cloud.google.com:
     filename: certificatemanager.cnrm.cloud.google.com/certificatemanagercertificatemap_v1beta1.json
     kind: certificatemanagercertificatemap
     name: certificatemanagercertificatemap_v1beta1
+  - apiVersion: certificatemanager.cnrm.cloud.google.com/v1alpha1
+    filename: certificatemanager.cnrm.cloud.google.com/certificatemanagertrustconfig_v1alpha1.json
+    kind: CertificateManagerTrustConfig
+    name: certificatemanagertrustconfig_v1alpha1
+  - apiVersion: certificatemanager.cnrm.cloud.google.com/v1alpha1
+    filename: certificatemanager.cnrm.cloud.google.com/certificatemanagercertificateissuanceconfig_v1alpha1.json
+    kind: CertificateManagerCertificateIssuanceConfig
+    name: certificatemanagercertificateissuanceconfig_v1alpha1
 certmanager.step.sm:
   - apiVersion: certmanager.step.sm/v1beta1
     filename: certmanager.step.sm/stepclusterissuer_v1beta1.json
@@ -2480,6 +2805,15 @@ certmanager.step.sm:
     filename: certmanager.step.sm/stepissuer_v1beta1.json
     kind: StepIssuer
     name: stepissuer_v1beta1
+ces.cnrm.cloud.google.com:
+  - apiVersion: ces.cnrm.cloud.google.com/v1alpha1
+    filename: ces.cnrm.cloud.google.com/cesapp_v1alpha1.json
+    kind: CESApp
+    name: cesapp_v1alpha1
+  - apiVersion: ces.cnrm.cloud.google.com/v1alpha1
+    filename: ces.cnrm.cloud.google.com/cesagent_v1alpha1.json
+    kind: CesAgent
+    name: cesagent_v1alpha1
 chisel-operator.io:
   - apiVersion: chisel-operator.io/v1
     filename: chisel-operator.io/exitnodeprovisioner_v1.json
@@ -2489,6 +2823,39 @@ chisel-operator.io:
     filename: chisel-operator.io/exitnode_v1.json
     kind: ExitNode
     name: exitnode_v1
+chronicle.cnrm.cloud.google.com:
+  - apiVersion: chronicle.cnrm.cloud.google.com/v1alpha1
+    filename: chronicle.cnrm.cloud.google.com/chroniclewatchlist_v1alpha1.json
+    kind: ChronicleWatchlist
+    name: chroniclewatchlist_v1alpha1
+  - apiVersion: chronicle.cnrm.cloud.google.com/v1alpha1
+    filename: chronicle.cnrm.cloud.google.com/chronicledataaccessscope_v1alpha1.json
+    kind: ChronicleDataAccessScope
+    name: chronicledataaccessscope_v1alpha1
+  - apiVersion: chronicle.cnrm.cloud.google.com/v1alpha1
+    filename: chronicle.cnrm.cloud.google.com/chroniclenativedashboard_v1alpha1.json
+    kind: ChronicleNativeDashboard
+    name: chroniclenativedashboard_v1alpha1
+  - apiVersion: chronicle.cnrm.cloud.google.com/v1alpha1
+    filename: chronicle.cnrm.cloud.google.com/chroniclereferencelist_v1alpha1.json
+    kind: ChronicleReferenceList
+    name: chroniclereferencelist_v1alpha1
+  - apiVersion: chronicle.cnrm.cloud.google.com/v1alpha1
+    filename: chronicle.cnrm.cloud.google.com/chronicledatatable_v1alpha1.json
+    kind: ChronicleDataTable
+    name: chronicledatatable_v1alpha1
+  - apiVersion: chronicle.cnrm.cloud.google.com/v1alpha1
+    filename: chronicle.cnrm.cloud.google.com/chroniclerule_v1alpha1.json
+    kind: ChronicleRule
+    name: chroniclerule_v1alpha1
+  - apiVersion: chronicle.cnrm.cloud.google.com/v1alpha1
+    filename: chronicle.cnrm.cloud.google.com/chroniclefindingsrefinement_v1alpha1.json
+    kind: ChronicleFindingsRefinement
+    name: chroniclefindingsrefinement_v1alpha1
+  - apiVersion: chronicle.cnrm.cloud.google.com/v1alpha1
+    filename: chronicle.cnrm.cloud.google.com/chronicledataaccesslabel_v1alpha1.json
+    kind: ChronicleDataAccessLabel
+    name: chronicledataaccesslabel_v1alpha1
 cilium.io:
   - apiVersion: cilium.io/v2
     filename: cilium.io/ciliumnetworkpolicy_v2.json
@@ -2610,6 +2977,14 @@ cilium.io:
     filename: cilium.io/ciliumbgpclusterconfig_v2.json
     kind: CiliumBGPClusterConfig
     name: ciliumbgpclusterconfig_v2
+  - apiVersion: cilium.io/v2alpha1
+    filename: cilium.io/ciliumgatewayclassconfig_v2alpha1.json
+    kind: CiliumGatewayClassConfig
+    name: ciliumgatewayclassconfig_v2alpha1
+  - apiVersion: cilium.io/v2alpha1
+    filename: cilium.io/ciliumdatapathplugin_v2alpha1.json
+    kind: CiliumDatapathPlugin
+    name: ciliumdatapathplugin_v2alpha1
 clickhouse-keeper.altinity.com:
   - apiVersion: clickhouse-keeper.altinity.com/v1
     filename: clickhouse-keeper.altinity.com/clickhousekeeperinstallation_v1.json
@@ -2824,6 +3199,32 @@ cloudbuild.cnrm.cloud.google.com:
     filename: cloudbuild.cnrm.cloud.google.com/cloudbuildworkerpool_v1beta1.json
     kind: CloudBuildWorkerPool
     name: cloudbuildworkerpool_v1beta1
+  - apiVersion: cloudbuild.cnrm.cloud.google.com/v1alpha1
+    filename: cloudbuild.cnrm.cloud.google.com/cloudbuildconnection_v1alpha1.json
+    kind: CloudBuildConnection
+    name: cloudbuildconnection_v1alpha1
+cloudchannel.cnrm.cloud.google.com:
+  - apiVersion: cloudchannel.cnrm.cloud.google.com/v1alpha1
+    filename: cloudchannel.cnrm.cloud.google.com/cloudchannelchannelpartnerrepricingconfig_v1alpha1.json
+    kind: CloudchannelChannelPartnerRepricingConfig
+    name: cloudchannelchannelpartnerrepricingconfig_v1alpha1
+  - apiVersion: cloudchannel.cnrm.cloud.google.com/v1alpha1
+    filename: cloudchannel.cnrm.cloud.google.com/cloudchannelcustomerrepricingconfig_v1alpha1.json
+    kind: CloudchannelCustomerRepricingConfig
+    name: cloudchannelcustomerrepricingconfig_v1alpha1
+  - apiVersion: cloudchannel.cnrm.cloud.google.com/v1alpha1
+    filename: cloudchannel.cnrm.cloud.google.com/cloudchannelcustomer_v1alpha1.json
+    kind: CloudchannelCustomer
+    name: cloudchannelcustomer_v1alpha1
+  - apiVersion: cloudchannel.cnrm.cloud.google.com/v1alpha1
+    filename: cloudchannel.cnrm.cloud.google.com/cloudchannelchannelpartnerlink_v1alpha1.json
+    kind: CloudchannelChannelPartnerLink
+    name: cloudchannelchannelpartnerlink_v1alpha1
+cloudcontrolspartner.cnrm.cloud.google.com:
+  - apiVersion: cloudcontrolspartner.cnrm.cloud.google.com/v1alpha1
+    filename: cloudcontrolspartner.cnrm.cloud.google.com/cloudcontrolspartnercustomer_v1alpha1.json
+    kind: CloudcontrolspartnerCustomer
+    name: cloudcontrolspartnercustomer_v1alpha1
 clouddeploy.cnrm.cloud.google.com:
   - apiVersion: clouddeploy.cnrm.cloud.google.com/v1alpha1
     filename: clouddeploy.cnrm.cloud.google.com/clouddeploydeliverypipeline_v1alpha1.json
@@ -2833,6 +3234,35 @@ clouddeploy.cnrm.cloud.google.com:
     filename: clouddeploy.cnrm.cloud.google.com/clouddeploydeliverypipeline_v1beta1.json
     kind: CloudDeployDeliveryPipeline
     name: clouddeploydeliverypipeline_v1beta1
+  - apiVersion: clouddeploy.cnrm.cloud.google.com/v1alpha1
+    filename: clouddeploy.cnrm.cloud.google.com/clouddeploytarget_v1alpha1.json
+    kind: CloudDeployTarget
+    name: clouddeploytarget_v1alpha1
+  - apiVersion: clouddeploy.cnrm.cloud.google.com/v1alpha1
+    filename: clouddeploy.cnrm.cloud.google.com/clouddeployautomation_v1alpha1.json
+    kind: CloudDeployAutomation
+    name: clouddeployautomation_v1alpha1
+  - apiVersion: clouddeploy.cnrm.cloud.google.com/v1alpha1
+    filename: clouddeploy.cnrm.cloud.google.com/clouddeploycustomtargettype_v1alpha1.json
+    kind: CloudDeployCustomTargetType
+    name: clouddeploycustomtargettype_v1alpha1
+  - apiVersion: clouddeploy.cnrm.cloud.google.com/v1alpha1
+    filename: clouddeploy.cnrm.cloud.google.com/clouddeploydeploypolicy_v1alpha1.json
+    kind: CloudDeployDeployPolicy
+    name: clouddeploydeploypolicy_v1alpha1
+clouddms.cnrm.cloud.google.com:
+  - apiVersion: clouddms.cnrm.cloud.google.com/v1alpha1
+    filename: clouddms.cnrm.cloud.google.com/clouddmsprivateconnection_v1alpha1.json
+    kind: CloudDMSPrivateConnection
+    name: clouddmsprivateconnection_v1alpha1
+  - apiVersion: clouddms.cnrm.cloud.google.com/v1alpha1
+    filename: clouddms.cnrm.cloud.google.com/clouddmsconversionworkspace_v1alpha1.json
+    kind: CloudDMSConversionWorkspace
+    name: clouddmsconversionworkspace_v1alpha1
+  - apiVersion: clouddms.cnrm.cloud.google.com/v1alpha1
+    filename: clouddms.cnrm.cloud.google.com/clouddmsmigrationjob_v1alpha1.json
+    kind: CloudDMSMigrationJob
+    name: clouddmsmigrationjob_v1alpha1
 cloudflare-operator.io:
   - apiVersion: cloudflare-operator.io/v1
     filename: cloudflare-operator.io/ip_v1.json
@@ -2902,6 +3332,15 @@ cloudiot.cnrm.cloud.google.com:
     filename: cloudiot.cnrm.cloud.google.com/cloudiotdevice_v1alpha1.json
     kind: cloudiotdevice
     name: cloudiotdevice_v1alpha1
+cloudnumberregistry.cnrm.cloud.google.com:
+  - apiVersion: cloudnumberregistry.cnrm.cloud.google.com/v1alpha1
+    filename: cloudnumberregistry.cnrm.cloud.google.com/cloudnumberregistryipamadminscope_v1alpha1.json
+    kind: CloudNumberRegistryIpamAdminScope
+    name: cloudnumberregistryipamadminscope_v1alpha1
+  - apiVersion: cloudnumberregistry.cnrm.cloud.google.com/v1alpha1
+    filename: cloudnumberregistry.cnrm.cloud.google.com/cloudnumberregistryregistrybook_v1alpha1.json
+    kind: CloudNumberRegistryRegistryBook
+    name: cloudnumberregistryregistrybook_v1alpha1
 cloudprovider.grafana.crossplane.io:
   - apiVersion: cloudprovider.grafana.crossplane.io/v1alpha1
     filename: cloudprovider.grafana.crossplane.io/azurecredential_v1alpha1.json
@@ -2971,16 +3410,47 @@ cloudscheduler.cnrm.cloud.google.com:
     filename: cloudscheduler.cnrm.cloud.google.com/cloudschedulerjob_v1beta1.json
     kind: cloudschedulerjob
     name: cloudschedulerjob_v1beta1
+cloudsecuritycompliance.cnrm.cloud.google.com:
+  - apiVersion: cloudsecuritycompliance.cnrm.cloud.google.com/v1alpha1
+    filename: cloudsecuritycompliance.cnrm.cloud.google.com/cloudsecuritycompliancecloudcontrol_v1alpha1.json
+    kind: CloudSecurityComplianceCloudControl
+    name: cloudsecuritycompliancecloudcontrol_v1alpha1
+  - apiVersion: cloudsecuritycompliance.cnrm.cloud.google.com/v1alpha1
+    filename: cloudsecuritycompliance.cnrm.cloud.google.com/cloudsecuritycomplianceframework_v1alpha1.json
+    kind: CloudSecurityComplianceFramework
+    name: cloudsecuritycomplianceframework_v1alpha1
+  - apiVersion: cloudsecuritycompliance.cnrm.cloud.google.com/v1alpha1
+    filename: cloudsecuritycompliance.cnrm.cloud.google.com/cloudsecuritycomplianceframeworkdeployment_v1alpha1.json
+    kind: CloudSecurityComplianceFrameworkDeployment
+    name: cloudsecuritycomplianceframeworkdeployment_v1alpha1
 cloudsql.cloud.google.com:
   - apiVersion: cloudsql.cloud.google.com/v1
     filename: cloudsql.cloud.google.com/authproxyworkload_v1.json
     kind: AuthProxyWorkload
     name: authproxyworkload_v1
+cloudsupport.cnrm.cloud.google.com:
+  - apiVersion: cloudsupport.cnrm.cloud.google.com/v1alpha1
+    filename: cloudsupport.cnrm.cloud.google.com/cloudsupportsupporteventsubscription_v1alpha1.json
+    kind: CloudSupportSupportEventSubscription
+    name: cloudsupportsupporteventsubscription_v1alpha1
+cloudtalentsolution.cnrm.cloud.google.com:
+  - apiVersion: cloudtalentsolution.cnrm.cloud.google.com/v1alpha1
+    filename: cloudtalentsolution.cnrm.cloud.google.com/cloudtalentsolutiontenant_v1alpha1.json
+    kind: CloudTalentSolutionTenant
+    name: cloudtalentsolutiontenant_v1alpha1
+  - apiVersion: cloudtalentsolution.cnrm.cloud.google.com/v1alpha1
+    filename: cloudtalentsolution.cnrm.cloud.google.com/cloudtalentsolutioncompany_v1alpha1.json
+    kind: CloudTalentSolutionCompany
+    name: cloudtalentsolutioncompany_v1alpha1
 cloudtasks.cnrm.cloud.google.com:
   - apiVersion: cloudtasks.cnrm.cloud.google.com/v1alpha1
     filename: cloudtasks.cnrm.cloud.google.com/cloudtasksqueue_v1alpha1.json
     kind: cloudtasksqueue
     name: cloudtasksqueue_v1alpha1
+  - apiVersion: cloudtasks.cnrm.cloud.google.com/v1alpha1
+    filename: cloudtasks.cnrm.cloud.google.com/tasksqueue_v1alpha1.json
+    kind: TasksQueue
+    name: tasksqueue_v1alpha1
 cloudtrail.services.k8s.aws:
   - apiVersion: cloudtrail.services.k8s.aws/v1alpha1
     filename: cloudtrail.services.k8s.aws/trail_v1alpha1.json
@@ -3300,11 +3770,25 @@ cognitoidentityprovider.services.k8s.aws:
     filename: cognitoidentityprovider.services.k8s.aws/userpool_v1alpha1.json
     kind: UserPool
     name: userpool_v1alpha1
+colab.cnrm.cloud.google.com:
+  - apiVersion: colab.cnrm.cloud.google.com/v1alpha1
+    filename: colab.cnrm.cloud.google.com/colabruntimetemplate_v1alpha1.json
+    kind: ColabRuntimeTemplate
+    name: colabruntimetemplate_v1alpha1
+  - apiVersion: colab.cnrm.cloud.google.com/v1alpha1
+    filename: colab.cnrm.cloud.google.com/colabruntime_v1alpha1.json
+    kind: ColabRuntime
+    name: colabruntime_v1alpha1
 collectors.grafana.com:
   - apiVersion: collectors.grafana.com/v1alpha1
     filename: collectors.grafana.com/alloy_v1alpha1.json
     kind: Alloy
     name: alloy_v1alpha1
+commerceproducer.cnrm.cloud.google.com:
+  - apiVersion: commerceproducer.cnrm.cloud.google.com/v1alpha1
+    filename: commerceproducer.cnrm.cloud.google.com/commerceproducerprivateoffer_v1alpha1.json
+    kind: CommerceProducerPrivateOffer
+    name: commerceproducerprivateoffer_v1alpha1
 composer.cnrm.cloud.google.com:
   - apiVersion: composer.cnrm.cloud.google.com/v1beta1
     filename: composer.cnrm.cloud.google.com/composerenvironment_v1beta1.json
@@ -3314,6 +3798,14 @@ composer.cnrm.cloud.google.com:
     filename: composer.cnrm.cloud.google.com/composerenvironment_v1alpha1.json
     kind: ComposerEnvironment
     name: composerenvironment_v1alpha1
+  - apiVersion: composer.cnrm.cloud.google.com/v1alpha1
+    filename: composer.cnrm.cloud.google.com/composeruserworkloadssecret_v1alpha1.json
+    kind: ComposerUserWorkloadsSecret
+    name: composeruserworkloadssecret_v1alpha1
+  - apiVersion: composer.cnrm.cloud.google.com/v1alpha1
+    filename: composer.cnrm.cloud.google.com/composeruserworkloadsconfigmap_v1alpha1.json
+    kind: ComposerUserWorkloadsConfigMap
+    name: composeruserworkloadsconfigmap_v1alpha1
 compute.azure.com:
   - apiVersion: compute.azure.com/v1api20200930
     filename: compute.azure.com/snapshot_v1api20200930.json
@@ -3692,6 +4184,22 @@ compute.cnrm.cloud.google.com:
     filename: compute.cnrm.cloud.google.com/computeclass_v1.json
     kind: ComputeClass
     name: computeclass_v1
+  - apiVersion: compute.cnrm.cloud.google.com/v1alpha1
+    filename: compute.cnrm.cloud.google.com/computeinterconnect_v1alpha1.json
+    kind: ComputeInterconnect
+    name: computeinterconnect_v1alpha1
+  - apiVersion: compute.cnrm.cloud.google.com/v1alpha1
+    filename: compute.cnrm.cloud.google.com/computenetworkattachment_v1alpha1.json
+    kind: ComputeNetworkAttachment
+    name: computenetworkattachment_v1alpha1
+  - apiVersion: compute.cnrm.cloud.google.com/v1alpha1
+    filename: compute.cnrm.cloud.google.com/computefuturereservation_v1alpha1.json
+    kind: ComputeFutureReservation
+    name: computefuturereservation_v1alpha1
+  - apiVersion: compute.cnrm.cloud.google.com/v1alpha1
+    filename: compute.cnrm.cloud.google.com/computenetworkedgesecurityservice_v1alpha1.json
+    kind: ComputeNetworkEdgeSecurityService
+    name: computenetworkedgesecurityservice_v1alpha1
 compute.coreweave.com:
   - apiVersion: compute.coreweave.com/v1alpha1
     filename: compute.coreweave.com/nodepool_v1alpha1.json
@@ -3746,6 +4254,28 @@ configcontroller.cnrm.cloud.google.com:
     filename: configcontroller.cnrm.cloud.google.com/configcontrollerinstance_v1beta1.json
     kind: configcontrollerinstance
     name: configcontrollerinstance_v1beta1
+configdelivery.cnrm.cloud.google.com:
+  - apiVersion: configdelivery.cnrm.cloud.google.com/v1alpha1
+    filename: configdelivery.cnrm.cloud.google.com/configdeliveryresourcebundle_v1alpha1.json
+    kind: ConfigDeliveryResourceBundle
+    name: configdeliveryresourcebundle_v1alpha1
+  - apiVersion: configdelivery.cnrm.cloud.google.com/v1alpha1
+    filename: configdelivery.cnrm.cloud.google.com/configdeliveryrelease_v1alpha1.json
+    kind: ConfigDeliveryRelease
+    name: configdeliveryrelease_v1alpha1
+  - apiVersion: configdelivery.cnrm.cloud.google.com/v1alpha1
+    filename: configdelivery.cnrm.cloud.google.com/configdeliveryvariant_v1alpha1.json
+    kind: ConfigdeliveryVariant
+    name: configdeliveryvariant_v1alpha1
+  - apiVersion: configdelivery.cnrm.cloud.google.com/v1alpha1
+    filename: configdelivery.cnrm.cloud.google.com/configdeliveryfleetpackage_v1alpha1.json
+    kind: ConfigDeliveryFleetPackage
+    name: configdeliveryfleetpackage_v1alpha1
+configdeployment.cnrm.cloud.google.com:
+  - apiVersion: configdeployment.cnrm.cloud.google.com/v1alpha1
+    filename: configdeployment.cnrm.cloud.google.com/configdeploymentgroup_v1alpha1.json
+    kind: ConfigDeploymentGroup
+    name: configdeploymentgroup_v1alpha1
 configuration.konghq.com:
   - apiVersion: configuration.konghq.com/v1
     filename: configuration.konghq.com/kongclusterplugin_v1.json
@@ -3874,6 +4404,40 @@ connections.grafana.o.crossplane.io:
     filename: connections.grafana.o.crossplane.io/metricsendpointscrapejob_v1alpha1.json
     kind: MetricsEndpointScrapeJob
     name: metricsendpointscrapejob_v1alpha1
+connectors.cnrm.cloud.google.com:
+  - apiVersion: connectors.cnrm.cloud.google.com/v1alpha1
+    filename: connectors.cnrm.cloud.google.com/connectorsconnection_v1alpha1.json
+    kind: ConnectorsConnection
+    name: connectorsconnection_v1alpha1
+contactcenterinsights.cnrm.cloud.google.com:
+  - apiVersion: contactcenterinsights.cnrm.cloud.google.com/v1alpha1
+    filename: contactcenterinsights.cnrm.cloud.google.com/ccinsightsqascorecard_v1alpha1.json
+    kind: CCInsightsQAScorecard
+    name: ccinsightsqascorecard_v1alpha1
+  - apiVersion: contactcenterinsights.cnrm.cloud.google.com/v1alpha1
+    filename: contactcenterinsights.cnrm.cloud.google.com/ccinsightsqaquestion_v1alpha1.json
+    kind: CCInsightsQaQuestion
+    name: ccinsightsqaquestion_v1alpha1
+  - apiVersion: contactcenterinsights.cnrm.cloud.google.com/v1alpha1
+    filename: contactcenterinsights.cnrm.cloud.google.com/ccinsightsphrasematcher_v1alpha1.json
+    kind: CCInsightsPhraseMatcher
+    name: ccinsightsphrasematcher_v1alpha1
+  - apiVersion: contactcenterinsights.cnrm.cloud.google.com/v1alpha1
+    filename: contactcenterinsights.cnrm.cloud.google.com/ccinsightsanalysisrule_v1alpha1.json
+    kind: CCInsightsAnalysisRule
+    name: ccinsightsanalysisrule_v1alpha1
+  - apiVersion: contactcenterinsights.cnrm.cloud.google.com/v1alpha1
+    filename: contactcenterinsights.cnrm.cloud.google.com/ccinsightsissuemodel_v1alpha1.json
+    kind: CCInsightsIssueModel
+    name: ccinsightsissuemodel_v1alpha1
+  - apiVersion: contactcenterinsights.cnrm.cloud.google.com/v1alpha1
+    filename: contactcenterinsights.cnrm.cloud.google.com/ccinsightsview_v1alpha1.json
+    kind: CCInsightsView
+    name: ccinsightsview_v1alpha1
+  - apiVersion: contactcenterinsights.cnrm.cloud.google.com/v1alpha1
+    filename: contactcenterinsights.cnrm.cloud.google.com/ccinsightsconversation_v1alpha1.json
+    kind: CCInsightsConversation
+    name: ccinsightsconversation_v1alpha1
 container.cnrm.cloud.google.com:
   - apiVersion: container.cnrm.cloud.google.com/v1beta1
     filename: container.cnrm.cloud.google.com/containernodepool_v1beta1.json
@@ -3992,6 +4556,19 @@ containerservice.azure.com:
     filename: containerservice.azure.com/fleet_v1api20230315preview.json
     kind: fleet
     name: fleet_v1api20230315preview
+contentwarehouse.cnrm.cloud.google.com:
+  - apiVersion: contentwarehouse.cnrm.cloud.google.com/v1alpha1
+    filename: contentwarehouse.cnrm.cloud.google.com/contentwarehouseruleset_v1alpha1.json
+    kind: ContentWarehouseRuleSet
+    name: contentwarehouseruleset_v1alpha1
+  - apiVersion: contentwarehouse.cnrm.cloud.google.com/v1alpha1
+    filename: contentwarehouse.cnrm.cloud.google.com/contentwarehousedocument_v1alpha1.json
+    kind: ContentWarehouseDocument
+    name: contentwarehousedocument_v1alpha1
+  - apiVersion: contentwarehouse.cnrm.cloud.google.com/v1alpha1
+    filename: contentwarehouse.cnrm.cloud.google.com/contentwarehousesynonymset_v1alpha1.json
+    kind: ContentWarehouseSynonymSet
+    name: contentwarehousesynonymset_v1alpha1
 controlplane.cluster.x-k8s.io:
   - apiVersion: controlplane.cluster.x-k8s.io/v1beta2
     filename: controlplane.cluster.x-k8s.io/awsmanagedcontrolplane_v1beta2.json
@@ -4199,6 +4776,11 @@ core.cnrm.cloud.google.com:
     filename: core.cnrm.cloud.google.com/configconnectorcontext_v1beta1.json
     kind: ConfigConnectorContext
     name: configconnectorcontext_v1beta1
+core.libopenstorage.org:
+  - apiVersion: core.libopenstorage.org/v1
+    filename: core.libopenstorage.org/storagecluster_v1.json
+    kind: storagecluster
+    name: storagecluster_v1
 core.openfeature.dev:
   - apiVersion: core.openfeature.dev/v1beta1
     filename: core.openfeature.dev/featureflag_v1beta1.json
@@ -4221,6 +4803,10 @@ core.strimzi.io:
     filename: core.strimzi.io/strimzipodset_v1beta2.json
     kind: strimzipodset
     name: strimzipodset_v1beta2
+  - apiVersion: core.strimzi.io/v1
+    filename: core.strimzi.io/strimzipodset_v1.json
+    kind: strimzipodset
+    name: strimzipodset_v1
 coroot.com:
   - apiVersion: coroot.com/v1
     filename: coroot.com/coroot_v1.json
@@ -4456,11 +5042,167 @@ dataform.cnrm.cloud.google.com:
     filename: dataform.cnrm.cloud.google.com/dataformrepository_v1alpha1.json
     kind: DataformRepository
     name: dataformrepository_v1alpha1
+  - apiVersion: dataform.cnrm.cloud.google.com/v1alpha1
+    filename: dataform.cnrm.cloud.google.com/dataformfolder_v1alpha1.json
+    kind: DataformFolder
+    name: dataformfolder_v1alpha1
+  - apiVersion: dataform.cnrm.cloud.google.com/v1alpha1
+    filename: dataform.cnrm.cloud.google.com/dataformreleaseconfig_v1alpha1.json
+    kind: DataformReleaseConfig
+    name: dataformreleaseconfig_v1alpha1
+  - apiVersion: dataform.cnrm.cloud.google.com/v1alpha1
+    filename: dataform.cnrm.cloud.google.com/dataformworkflowconfig_v1alpha1.json
+    kind: DataformWorkflowConfig
+    name: dataformworkflowconfig_v1alpha1
+  - apiVersion: dataform.cnrm.cloud.google.com/v1alpha1
+    filename: dataform.cnrm.cloud.google.com/dataformteamfolder_v1alpha1.json
+    kind: DataformTeamFolder
+    name: dataformteamfolder_v1alpha1
+  - apiVersion: dataform.cnrm.cloud.google.com/v1alpha1
+    filename: dataform.cnrm.cloud.google.com/dataformworkspace_v1alpha1.json
+    kind: DataformWorkspace
+    name: dataformworkspace_v1alpha1
 datafusion.cnrm.cloud.google.com:
   - apiVersion: datafusion.cnrm.cloud.google.com/v1beta1
     filename: datafusion.cnrm.cloud.google.com/datafusioninstance_v1beta1.json
     kind: datafusioninstance
     name: datafusioninstance_v1beta1
+datalabeling.cnrm.cloud.google.com:
+  - apiVersion: datalabeling.cnrm.cloud.google.com/v1alpha1
+    filename: datalabeling.cnrm.cloud.google.com/datalabelingannotationspecset_v1alpha1.json
+    kind: DataLabelingAnnotationSpecSet
+    name: datalabelingannotationspecset_v1alpha1
+  - apiVersion: datalabeling.cnrm.cloud.google.com/v1alpha1
+    filename: datalabeling.cnrm.cloud.google.com/datalabelingevaluationjob_v1alpha1.json
+    kind: DataLabelingEvaluationJob
+    name: datalabelingevaluationjob_v1alpha1
+  - apiVersion: datalabeling.cnrm.cloud.google.com/v1alpha1
+    filename: datalabeling.cnrm.cloud.google.com/datalabelinginstruction_v1alpha1.json
+    kind: DataLabelingInstruction
+    name: datalabelinginstruction_v1alpha1
+datalineage.cnrm.cloud.google.com:
+  - apiVersion: datalineage.cnrm.cloud.google.com/v1alpha1
+    filename: datalineage.cnrm.cloud.google.com/datalineageprocess_v1alpha1.json
+    kind: DataLineageProcess
+    name: datalineageprocess_v1alpha1
+datamigration.cnrm.cloud.google.com:
+  - apiVersion: datamigration.cnrm.cloud.google.com/v1alpha1
+    filename: datamigration.cnrm.cloud.google.com/databasemigrationconversionworkspace_v1alpha1.json
+    kind: DatabaseMigrationConversionWorkspace
+    name: databasemigrationconversionworkspace_v1alpha1
+  - apiVersion: datamigration.cnrm.cloud.google.com/v1alpha1
+    filename: datamigration.cnrm.cloud.google.com/databasemigrationmigrationjob_v1alpha1.json
+    kind: DatabaseMigrationMigrationJob
+    name: databasemigrationmigrationjob_v1alpha1
+  - apiVersion: datamigration.cnrm.cloud.google.com/v1alpha1
+    filename: datamigration.cnrm.cloud.google.com/databasemigrationprivateconnection_v1alpha1.json
+    kind: DatabaseMigrationPrivateConnection
+    name: databasemigrationprivateconnection_v1alpha1
+  - apiVersion: datamigration.cnrm.cloud.google.com/v1alpha1
+    filename: datamigration.cnrm.cloud.google.com/datamigrationconnectionprofile_v1alpha1.json
+    kind: DatamigrationConnectionProfile
+    name: datamigrationconnectionprofile_v1alpha1
+  - apiVersion: datamigration.cnrm.cloud.google.com/v1alpha1
+    filename: datamigration.cnrm.cloud.google.com/datamigrationmappingrule_v1alpha1.json
+    kind: DataMigrationMappingRule
+    name: datamigrationmappingrule_v1alpha1
+dataplex.cnrm.cloud.google.com:
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexzone_v1alpha1.json
+    kind: DataplexZone
+    name: dataplexzone_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexenvironment_v1alpha1.json
+    kind: DataplexEnvironment
+    name: dataplexenvironment_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexdataattribute_v1alpha1.json
+    kind: DataplexDataAttribute
+    name: dataplexdataattribute_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexasset_v1alpha1.json
+    kind: DataplexAsset
+    name: dataplexasset_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexdatataxonomy_v1alpha1.json
+    kind: DataplexDataTaxonomy
+    name: dataplexdatataxonomy_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexdataproduct_v1alpha1.json
+    kind: DataplexDataProduct
+    name: dataplexdataproduct_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexglossaryterm_v1alpha1.json
+    kind: DataplexGlossaryTerm
+    name: dataplexglossaryterm_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexcontent_v1alpha1.json
+    kind: DataplexContent
+    name: dataplexcontent_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexmetadatajob_v1alpha1.json
+    kind: DataplexMetadataJob
+    name: dataplexmetadatajob_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexdatascan_v1alpha1.json
+    kind: DataplexDataScan
+    name: dataplexdatascan_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexentrytype_v1alpha1.json
+    kind: DataplexEntryType
+    name: dataplexentrytype_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexlake_v1alpha1.json
+    kind: DataplexLake
+    name: dataplexlake_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexentity_v1alpha1.json
+    kind: DataplexEntity
+    name: dataplexentity_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexentrylink_v1alpha1.json
+    kind: DataplexEntryLink
+    name: dataplexentrylink_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexentry_v1alpha1.json
+    kind: DataplexEntry
+    name: dataplexentry_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexglossarycategory_v1alpha1.json
+    kind: DataplexGlossaryCategory
+    name: dataplexglossarycategory_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexglossary_v1alpha1.json
+    kind: DataplexGlossary
+    name: dataplexglossary_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexentrygroup_v1alpha1.json
+    kind: DataplexEntryGroup
+    name: dataplexentrygroup_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexencryptionconfig_v1alpha1.json
+    kind: DataplexEncryptionConfig
+    name: dataplexencryptionconfig_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexdataasset_v1alpha1.json
+    kind: DataplexDataAsset
+    name: dataplexdataasset_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexdataattributebinding_v1alpha1.json
+    kind: DataplexDataAttributeBinding
+    name: dataplexdataattributebinding_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplextask_v1alpha1.json
+    kind: DataplexTask
+    name: dataplextask_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexaspecttype_v1alpha1.json
+    kind: DataplexAspectType
+    name: dataplexaspecttype_v1alpha1
+  - apiVersion: dataplex.cnrm.cloud.google.com/v1alpha1
+    filename: dataplex.cnrm.cloud.google.com/dataplexmetadatafeed_v1alpha1.json
+    kind: DataplexMetadataFeed
+    name: dataplexmetadatafeed_v1alpha1
 dataproc.cnrm.cloud.google.com:
   - apiVersion: dataproc.cnrm.cloud.google.com/v1beta1
     filename: dataproc.cnrm.cloud.google.com/dataproccluster_v1beta1.json
@@ -4474,6 +5216,26 @@ dataproc.cnrm.cloud.google.com:
     filename: dataproc.cnrm.cloud.google.com/dataprocautoscalingpolicy_v1beta1.json
     kind: dataprocautoscalingpolicy
     name: dataprocautoscalingpolicy_v1beta1
+  - apiVersion: dataproc.cnrm.cloud.google.com/v1alpha1
+    filename: dataproc.cnrm.cloud.google.com/dataprocnodegroup_v1alpha1.json
+    kind: DataprocNodeGroup
+    name: dataprocnodegroup_v1alpha1
+  - apiVersion: dataproc.cnrm.cloud.google.com/v1alpha1
+    filename: dataproc.cnrm.cloud.google.com/dataprocbatch_v1alpha1.json
+    kind: DataprocBatch
+    name: dataprocbatch_v1alpha1
+  - apiVersion: dataproc.cnrm.cloud.google.com/v1alpha1
+    filename: dataproc.cnrm.cloud.google.com/dataprocsessiontemplate_v1alpha1.json
+    kind: DataprocSessionTemplate
+    name: dataprocsessiontemplate_v1alpha1
+  - apiVersion: dataproc.cnrm.cloud.google.com/v1alpha1
+    filename: dataproc.cnrm.cloud.google.com/dataprocjob_v1alpha1.json
+    kind: DataprocJob
+    name: dataprocjob_v1alpha1
+  - apiVersion: dataproc.cnrm.cloud.google.com/v1alpha1
+    filename: dataproc.cnrm.cloud.google.com/dataprocsession_v1alpha1.json
+    kind: DataprocSession
+    name: dataprocsession_v1alpha1
 dataprotection.azure.com:
   - apiVersion: dataprotection.azure.com/v1api20231101
     filename: dataprotection.azure.com/backupvault_v1api20231101.json
@@ -4513,6 +5275,10 @@ datastream.cnrm.cloud.google.com:
     filename: datastream.cnrm.cloud.google.com/datastreamconnectionprofile_v1alpha1.json
     kind: datastreamconnectionprofile
     name: datastreamconnectionprofile_v1alpha1
+  - apiVersion: datastream.cnrm.cloud.google.com/v1alpha1
+    filename: datastream.cnrm.cloud.google.com/datastreamroute_v1alpha1.json
+    kind: DatastreamRoute
+    name: datastreamroute_v1alpha1
 db.atlasgo.io:
   - apiVersion: db.atlasgo.io/v1alpha1
     filename: db.atlasgo.io/atlasschema_v1alpha1.json
@@ -4715,11 +5481,33 @@ deploymentmanager.cnrm.cloud.google.com:
     filename: deploymentmanager.cnrm.cloud.google.com/deploymentmanagerdeployment_v1alpha1.json
     kind: deploymentmanagerdeployment
     name: deploymentmanagerdeployment_v1alpha1
+developerconnect.cnrm.cloud.google.com:
+  - apiVersion: developerconnect.cnrm.cloud.google.com/v1alpha1
+    filename: developerconnect.cnrm.cloud.google.com/devconnectconnection_v1alpha1.json
+    kind: DevConnectConnection
+    name: devconnectconnection_v1alpha1
+  - apiVersion: developerconnect.cnrm.cloud.google.com/v1alpha1
+    filename: developerconnect.cnrm.cloud.google.com/devconnectinsightsconfig_v1alpha1.json
+    kind: DevConnectInsightsConfig
+    name: devconnectinsightsconfig_v1alpha1
+  - apiVersion: developerconnect.cnrm.cloud.google.com/v1alpha1
+    filename: developerconnect.cnrm.cloud.google.com/developerconnectgitrepositorylink_v1alpha1.json
+    kind: DeveloperConnectGitRepositoryLink
+    name: developerconnectgitrepositorylink_v1alpha1
+  - apiVersion: developerconnect.cnrm.cloud.google.com/v1alpha1
+    filename: developerconnect.cnrm.cloud.google.com/devconnectaccountconnector_v1alpha1.json
+    kind: DevConnectAccountConnector
+    name: devconnectaccountconnector_v1alpha1
 devices.azure.com:
   - apiVersion: devices.azure.com/v1api20210702
     filename: devices.azure.com/iothub_v1api20210702.json
     kind: iothub
     name: iothub_v1api20210702
+devicestreaming.cnrm.cloud.google.com:
+  - apiVersion: devicestreaming.cnrm.cloud.google.com/v1alpha1
+    filename: devicestreaming.cnrm.cloud.google.com/devicestreamingsession_v1alpha1.json
+    kind: DeviceStreamingSession
+    name: devicestreamingsession_v1alpha1
 dex.coreos.com:
   - apiVersion: dex.coreos.com/v1
     filename: dex.coreos.com/oauth2client_v1.json
@@ -4778,6 +5566,54 @@ dialogflow.cnrm.cloud.google.com:
     filename: dialogflow.cnrm.cloud.google.com/dialogflowintent_v1alpha1.json
     kind: dialogflowintent
     name: dialogflowintent_v1alpha1
+  - apiVersion: dialogflow.cnrm.cloud.google.com/v1alpha1
+    filename: dialogflow.cnrm.cloud.google.com/dialogflowplaybook_v1alpha1.json
+    kind: DialogflowPlaybook
+    name: dialogflowplaybook_v1alpha1
+  - apiVersion: dialogflow.cnrm.cloud.google.com/v1alpha1
+    filename: dialogflow.cnrm.cloud.google.com/dialogflowflow_v1alpha1.json
+    kind: DialogflowFlow
+    name: dialogflowflow_v1alpha1
+  - apiVersion: dialogflow.cnrm.cloud.google.com/v1alpha1
+    filename: dialogflow.cnrm.cloud.google.com/dialogflowsiptrunk_v1alpha1.json
+    kind: DialogflowSipTrunk
+    name: dialogflowsiptrunk_v1alpha1
+  - apiVersion: dialogflow.cnrm.cloud.google.com/v1alpha1
+    filename: dialogflow.cnrm.cloud.google.com/dialogflowgenerator_v1alpha1.json
+    kind: DialogflowGenerator
+    name: dialogflowgenerator_v1alpha1
+  - apiVersion: dialogflow.cnrm.cloud.google.com/v1alpha1
+    filename: dialogflow.cnrm.cloud.google.com/dialogflowconversationdataset_v1alpha1.json
+    kind: DialogflowConversationDataset
+    name: dialogflowconversationdataset_v1alpha1
+  - apiVersion: dialogflow.cnrm.cloud.google.com/v1alpha1
+    filename: dialogflow.cnrm.cloud.google.com/dialogflowpage_v1alpha1.json
+    kind: DialogflowPage
+    name: dialogflowpage_v1alpha1
+  - apiVersion: dialogflow.cnrm.cloud.google.com/v1alpha1
+    filename: dialogflow.cnrm.cloud.google.com/dialogflowconversationmodel_v1alpha1.json
+    kind: DialogflowConversationModel
+    name: dialogflowconversationmodel_v1alpha1
+  - apiVersion: dialogflow.cnrm.cloud.google.com/v1alpha1
+    filename: dialogflow.cnrm.cloud.google.com/dialogflowwebhook_v1alpha1.json
+    kind: DialogflowWebhook
+    name: dialogflowwebhook_v1alpha1
+  - apiVersion: dialogflow.cnrm.cloud.google.com/v1alpha1
+    filename: dialogflow.cnrm.cloud.google.com/dialogflowenvironment_v1alpha1.json
+    kind: DialogflowEnvironment
+    name: dialogflowenvironment_v1alpha1
+  - apiVersion: dialogflow.cnrm.cloud.google.com/v1alpha1
+    filename: dialogflow.cnrm.cloud.google.com/dialogflowsecuritysettings_v1alpha1.json
+    kind: DialogflowSecuritySettings
+    name: dialogflowsecuritysettings_v1alpha1
+  - apiVersion: dialogflow.cnrm.cloud.google.com/v1alpha1
+    filename: dialogflow.cnrm.cloud.google.com/dialogflowknowledgebase_v1alpha1.json
+    kind: DialogflowKnowledgeBase
+    name: dialogflowknowledgebase_v1alpha1
+  - apiVersion: dialogflow.cnrm.cloud.google.com/v1alpha1
+    filename: dialogflow.cnrm.cloud.google.com/dialogflowtransitionroutegroup_v1alpha1.json
+    kind: DialogflowTransitionRouteGroup
+    name: dialogflowtransitionroutegroup_v1alpha1
 dialogflowcx.cnrm.cloud.google.com:
   - apiVersion: dialogflowcx.cnrm.cloud.google.com/v1alpha1
     filename: dialogflowcx.cnrm.cloud.google.com/dialogflowcxintent_v1alpha1.json
@@ -4808,6 +5644,54 @@ discoveryengine.cnrm.cloud.google.com:
     filename: discoveryengine.cnrm.cloud.google.com/discoveryenginedatastore_v1alpha1.json
     kind: DiscoveryEngineDataStore
     name: discoveryenginedatastore_v1alpha1
+  - apiVersion: discoveryengine.cnrm.cloud.google.com/v1alpha1
+    filename: discoveryengine.cnrm.cloud.google.com/discoveryenginecontrol_v1alpha1.json
+    kind: DiscoveryEngineControl
+    name: discoveryenginecontrol_v1alpha1
+  - apiVersion: discoveryengine.cnrm.cloud.google.com/v1alpha1
+    filename: discoveryengine.cnrm.cloud.google.com/discoveryengineservingconfig_v1alpha1.json
+    kind: DiscoveryEngineServingConfig
+    name: discoveryengineservingconfig_v1alpha1
+  - apiVersion: discoveryengine.cnrm.cloud.google.com/v1alpha1
+    filename: discoveryengine.cnrm.cloud.google.com/discoveryenginesamplequeryset_v1alpha1.json
+    kind: DiscoveryEngineSampleQuerySet
+    name: discoveryenginesamplequeryset_v1alpha1
+  - apiVersion: discoveryengine.cnrm.cloud.google.com/v1alpha1
+    filename: discoveryengine.cnrm.cloud.google.com/discoveryengineschema_v1alpha1.json
+    kind: DiscoveryEngineSchema
+    name: discoveryengineschema_v1alpha1
+  - apiVersion: discoveryengine.cnrm.cloud.google.com/v1alpha1
+    filename: discoveryengine.cnrm.cloud.google.com/discoveryengineuserstore_v1alpha1.json
+    kind: DiscoveryEngineUserStore
+    name: discoveryengineuserstore_v1alpha1
+  - apiVersion: discoveryengine.cnrm.cloud.google.com/v1alpha1
+    filename: discoveryengine.cnrm.cloud.google.com/discoveryengineidentitymappingstore_v1alpha1.json
+    kind: DiscoveryEngineIdentityMappingStore
+    name: discoveryengineidentitymappingstore_v1alpha1
+  - apiVersion: discoveryengine.cnrm.cloud.google.com/v1alpha1
+    filename: discoveryengine.cnrm.cloud.google.com/discoveryenginesitemap_v1alpha1.json
+    kind: DiscoveryEngineSitemap
+    name: discoveryenginesitemap_v1alpha1
+  - apiVersion: discoveryengine.cnrm.cloud.google.com/v1alpha1
+    filename: discoveryengine.cnrm.cloud.google.com/discoveryenginedatastoretargetsite_v1alpha1.json
+    kind: DiscoveryEngineDataStoreTargetSite
+    name: discoveryenginedatastoretargetsite_v1alpha1
+  - apiVersion: discoveryengine.cnrm.cloud.google.com/v1alpha1
+    filename: discoveryengine.cnrm.cloud.google.com/discoveryenginelicenseconfig_v1alpha1.json
+    kind: DiscoveryEngineLicenseConfig
+    name: discoveryenginelicenseconfig_v1alpha1
+  - apiVersion: discoveryengine.cnrm.cloud.google.com/v1alpha1
+    filename: discoveryengine.cnrm.cloud.google.com/discoveryenginesession_v1alpha1.json
+    kind: DiscoveryEngineSession
+    name: discoveryenginesession_v1alpha1
+  - apiVersion: discoveryengine.cnrm.cloud.google.com/v1alpha1
+    filename: discoveryengine.cnrm.cloud.google.com/discoveryengineconversation_v1alpha1.json
+    kind: DiscoveryEngineConversation
+    name: discoveryengineconversation_v1alpha1
+  - apiVersion: discoveryengine.cnrm.cloud.google.com/v1alpha1
+    filename: discoveryengine.cnrm.cloud.google.com/discoveryengineengine_v1alpha1.json
+    kind: DiscoveryEngineEngine
+    name: discoveryengineengine_v1alpha1
 distro.eks.amazonaws.com:
   - apiVersion: distro.eks.amazonaws.com/v1alpha1
     filename: distro.eks.amazonaws.com/release_v1alpha1.json
@@ -4830,6 +5714,14 @@ dlp.cnrm.cloud.google.com:
     filename: dlp.cnrm.cloud.google.com/dlpdeidentifytemplate_v1beta1.json
     kind: dlpdeidentifytemplate
     name: dlpdeidentifytemplate_v1beta1
+  - apiVersion: dlp.cnrm.cloud.google.com/v1alpha1
+    filename: dlp.cnrm.cloud.google.com/dlpdiscoveryconfig_v1alpha1.json
+    kind: DLPDiscoveryConfig
+    name: dlpdiscoveryconfig_v1alpha1
+  - apiVersion: dlp.cnrm.cloud.google.com/v1alpha1
+    filename: dlp.cnrm.cloud.google.com/dlpconnection_v1alpha1.json
+    kind: DLPConnection
+    name: dlpconnection_v1alpha1
 dns.cnrm.cloud.google.com:
   - apiVersion: dns.cnrm.cloud.google.com/v1beta1
     filename: dns.cnrm.cloud.google.com/dnspolicy_v1beta1.json
@@ -5098,6 +5990,10 @@ dynatrace.com:
     filename: dynatrace.com/dynakube_v1beta5.json
     kind: dynakube
     name: dynakube_v1beta5
+  - apiVersion: dynatrace.com/v1beta6
+    filename: dynatrace.com/dynakube_v1beta6.json
+    kind: dynakube
+    name: dynakube_v1beta6
 ec2.aws.m.upbound.io:
   - apiVersion: ec2.aws.m.upbound.io/v1beta1
     filename: ec2.aws.m.upbound.io/transitgatewayconnectpeer_v1beta1.json
@@ -6133,6 +7029,10 @@ edgecontainer.cnrm.cloud.google.com:
     filename: edgecontainer.cnrm.cloud.google.com/edgecontainervpnconnection_v1beta1.json
     kind: edgecontainervpnconnection
     name: edgecontainervpnconnection_v1beta1
+  - apiVersion: edgecontainer.cnrm.cloud.google.com/v1alpha1
+    filename: edgecontainer.cnrm.cloud.google.com/edgecontainermachine_v1alpha1.json
+    kind: EdgeContainerMachine
+    name: edgecontainermachine_v1alpha1
 edgenetwork.cnrm.cloud.google.com:
   - apiVersion: edgenetwork.cnrm.cloud.google.com/v1beta1
     filename: edgenetwork.cnrm.cloud.google.com/edgenetworksubnet_v1beta1.json
@@ -6142,6 +7042,14 @@ edgenetwork.cnrm.cloud.google.com:
     filename: edgenetwork.cnrm.cloud.google.com/edgenetworknetwork_v1beta1.json
     kind: edgenetworknetwork
     name: edgenetworknetwork_v1beta1
+  - apiVersion: edgenetwork.cnrm.cloud.google.com/v1alpha1
+    filename: edgenetwork.cnrm.cloud.google.com/edgenetworkrouter_v1alpha1.json
+    kind: EdgenetworkRouter
+    name: edgenetworkrouter_v1alpha1
+  - apiVersion: edgenetwork.cnrm.cloud.google.com/v1alpha1
+    filename: edgenetwork.cnrm.cloud.google.com/edgenetworkinterconnectattachment_v1alpha1.json
+    kind: EdgeNetworkInterconnectAttachment
+    name: edgenetworkinterconnectattachment_v1alpha1
 eks.amazonaws.com:
   - apiVersion: eks.amazonaws.com/v1
     filename: eks.amazonaws.com/targetgroupbinding_v1.json
@@ -6477,6 +7385,10 @@ elbv2.k8s.aws:
     filename: elbv2.k8s.aws/ingressclassparams_v1beta1.json
     kind: IngressClassParams
     name: ingressclassparams_v1beta1
+  - apiVersion: elbv2.k8s.aws/v1beta1
+    filename: elbv2.k8s.aws/albtargetcontrolconfig_v1beta1.json
+    kind: ALBTargetControlConfig
+    name: albtargetcontrolconfig_v1beta1
 emrcontainers.services.k8s.aws:
   - apiVersion: emrcontainers.services.k8s.aws/v1alpha1
     filename: emrcontainers.services.k8s.aws/jobrun_v1alpha1.json
@@ -6647,6 +7559,34 @@ eventarc.cnrm.cloud.google.com:
     filename: eventarc.cnrm.cloud.google.com/eventarctrigger_v1beta1.json
     kind: eventarctrigger
     name: eventarctrigger_v1beta1
+  - apiVersion: eventarc.cnrm.cloud.google.com/v1alpha1
+    filename: eventarc.cnrm.cloud.google.com/eventarcgooglechannelconfig_v1alpha1.json
+    kind: EventarcGoogleChannelConfig
+    name: eventarcgooglechannelconfig_v1alpha1
+  - apiVersion: eventarc.cnrm.cloud.google.com/v1alpha1
+    filename: eventarc.cnrm.cloud.google.com/eventarcmessagebus_v1alpha1.json
+    kind: EventarcMessageBus
+    name: eventarcmessagebus_v1alpha1
+  - apiVersion: eventarc.cnrm.cloud.google.com/v1alpha1
+    filename: eventarc.cnrm.cloud.google.com/eventarcgoogleapisource_v1alpha1.json
+    kind: EventarcGoogleAPISource
+    name: eventarcgoogleapisource_v1alpha1
+  - apiVersion: eventarc.cnrm.cloud.google.com/v1alpha1
+    filename: eventarc.cnrm.cloud.google.com/eventarcenrollment_v1alpha1.json
+    kind: EventarcEnrollment
+    name: eventarcenrollment_v1alpha1
+  - apiVersion: eventarc.cnrm.cloud.google.com/v1alpha1
+    filename: eventarc.cnrm.cloud.google.com/eventarcchannelconnection_v1alpha1.json
+    kind: EventarcChannelConnection
+    name: eventarcchannelconnection_v1alpha1
+  - apiVersion: eventarc.cnrm.cloud.google.com/v1alpha1
+    filename: eventarc.cnrm.cloud.google.com/eventarcpipeline_v1alpha1.json
+    kind: EventarcPipeline
+    name: eventarcpipeline_v1alpha1
+  - apiVersion: eventarc.cnrm.cloud.google.com/v1alpha1
+    filename: eventarc.cnrm.cloud.google.com/eventarcchannel_v1alpha1.json
+    kind: EventarcChannel
+    name: eventarcchannel_v1alpha1
 eventbridge.services.k8s.aws:
   - apiVersion: eventbridge.services.k8s.aws/v1alpha1
     filename: eventbridge.services.k8s.aws/eventbus_v1alpha1.json
@@ -6816,11 +7756,28 @@ export.kubevirt.io:
     filename: export.kubevirt.io/virtualmachineexport_v1beta1.json
     kind: VirtualMachineExport
     name: virtualmachineexport_v1beta1
+extensions.agents.x-k8s.io:
+  - apiVersion: extensions.agents.x-k8s.io/v1beta1
+    filename: extensions.agents.x-k8s.io/sandboxtemplate_v1beta1.json
+    kind: sandboxtemplate
+    name: sandboxtemplate_v1beta1
+  - apiVersion: extensions.agents.x-k8s.io/v1beta1
+    filename: extensions.agents.x-k8s.io/sandboxwarmpool_v1beta1.json
+    kind: sandboxwarmpool
+    name: sandboxwarmpool_v1beta1
+  - apiVersion: extensions.agents.x-k8s.io/v1beta1
+    filename: extensions.agents.x-k8s.io/sandboxclaim_v1beta1.json
+    kind: sandboxclaim
+    name: sandboxclaim_v1beta1
 extensions.istio.io:
   - apiVersion: extensions.istio.io/v1alpha1
     filename: extensions.istio.io/wasmplugin_v1alpha1.json
     kind: wasmplugin
     name: wasmplugin_v1alpha1
+  - apiVersion: extensions.istio.io/v1alpha1
+    filename: extensions.istio.io/trafficextension_v1alpha1.json
+    kind: trafficextension
+    name: trafficextension_v1alpha1
 external-secrets.io:
   - apiVersion: external-secrets.io/v1beta1
     filename: external-secrets.io/clustersecretstore_v1beta1.json
@@ -6888,6 +7845,10 @@ externaldns.k8s.io:
     filename: externaldns.k8s.io/dnsendpoint_v1alpha1.json
     kind: dnsendpoint
     name: dnsendpoint_v1alpha1
+  - apiVersion: externaldns.k8s.io/v1alpha1
+    filename: externaldns.k8s.io/dnsrecord_v1alpha1.json
+    kind: dnsrecord
+    name: dnsrecord_v1alpha1
 externaldns.nginx.org:
   - apiVersion: externaldns.nginx.org/v1
     filename: externaldns.nginx.org/dnsendpoint_v1.json
@@ -6906,6 +7867,31 @@ filestore.cnrm.cloud.google.com:
     filename: filestore.cnrm.cloud.google.com/filestorebackup_v1beta1.json
     kind: filestorebackup
     name: filestorebackup_v1beta1
+financialservices.cnrm.cloud.google.com:
+  - apiVersion: financialservices.cnrm.cloud.google.com/v1alpha1
+    filename: financialservices.cnrm.cloud.google.com/financialservicesinstance_v1alpha1.json
+    kind: FinancialServicesInstance
+    name: financialservicesinstance_v1alpha1
+  - apiVersion: financialservices.cnrm.cloud.google.com/v1alpha1
+    filename: financialservices.cnrm.cloud.google.com/financialservicesbacktestresult_v1alpha1.json
+    kind: FinancialServicesBacktestResult
+    name: financialservicesbacktestresult_v1alpha1
+  - apiVersion: financialservices.cnrm.cloud.google.com/v1alpha1
+    filename: financialservices.cnrm.cloud.google.com/financialservicesmodel_v1alpha1.json
+    kind: FinancialServicesModel
+    name: financialservicesmodel_v1alpha1
+  - apiVersion: financialservices.cnrm.cloud.google.com/v1alpha1
+    filename: financialservices.cnrm.cloud.google.com/financialservicesdataset_v1alpha1.json
+    kind: FinancialServicesDataset
+    name: financialservicesdataset_v1alpha1
+  - apiVersion: financialservices.cnrm.cloud.google.com/v1alpha1
+    filename: financialservices.cnrm.cloud.google.com/financialservicespredictionresult_v1alpha1.json
+    kind: FinancialServicesPredictionResult
+    name: financialservicespredictionresult_v1alpha1
+  - apiVersion: financialservices.cnrm.cloud.google.com/v1alpha1
+    filename: financialservices.cnrm.cloud.google.com/financialservicesengineconfig_v1alpha1.json
+    kind: FinancialServicesEngineConfig
+    name: financialservicesengineconfig_v1alpha1
 firebase.cnrm.cloud.google.com:
   - apiVersion: firebase.cnrm.cloud.google.com/v1alpha1
     filename: firebase.cnrm.cloud.google.com/firebaseproject_v1alpha1.json
@@ -6951,6 +7937,18 @@ firestore.cnrm.cloud.google.com:
     filename: firestore.cnrm.cloud.google.com/firestoredatabase_v1beta1.json
     kind: FirestoreDatabase
     name: firestoredatabase_v1beta1
+  - apiVersion: firestore.cnrm.cloud.google.com/v1alpha1
+    filename: firestore.cnrm.cloud.google.com/firestorebackupschedule_v1alpha1.json
+    kind: FirestoreBackupSchedule
+    name: firestorebackupschedule_v1alpha1
+  - apiVersion: firestore.cnrm.cloud.google.com/v1alpha1
+    filename: firestore.cnrm.cloud.google.com/firestoredocument_v1alpha1.json
+    kind: FirestoreDocument
+    name: firestoredocument_v1alpha1
+  - apiVersion: firestore.cnrm.cloud.google.com/v1alpha1
+    filename: firestore.cnrm.cloud.google.com/firestorefield_v1alpha1.json
+    kind: FirestoreField
+    name: firestorefield_v1alpha1
 flagger.app:
   - apiVersion: flagger.app/v1beta1
     filename: flagger.app/metrictemplate_v1beta1.json
@@ -7158,6 +8156,60 @@ gameservices.cnrm.cloud.google.com:
     filename: gameservices.cnrm.cloud.google.com/gameservicesrealm_v1beta1.json
     kind: gameservicesrealm
     name: gameservicesrealm_v1beta1
+garage.rajsingh.info:
+  - apiVersion: garage.rajsingh.info/v1alpha1
+    filename: garage.rajsingh.info/garageadmintoken_v1alpha1.json
+    kind: garageadmintoken
+    name: garageadmintoken_v1alpha1
+  - apiVersion: garage.rajsingh.info/v1beta1
+    filename: garage.rajsingh.info/garageadmintoken_v1beta1.json
+    kind: GarageAdminToken
+    name: garageadmintoken_v1beta1
+  - apiVersion: garage.rajsingh.info/v1beta1
+    filename: garage.rajsingh.info/garagenode_v1beta1.json
+    kind: GarageNode
+    name: garagenode_v1beta1
+  - apiVersion: garage.rajsingh.info/v1alpha1
+    filename: garage.rajsingh.info/garagebucket_v1alpha1.json
+    kind: GarageBucket
+    name: garagebucket_v1alpha1
+  - apiVersion: garage.rajsingh.info/v1beta1
+    filename: garage.rajsingh.info/garagebucket_v1beta1.json
+    kind: GarageBucket
+    name: garagebucket_v1beta1
+  - apiVersion: garage.rajsingh.info/v1alpha1
+    filename: garage.rajsingh.info/garagecluster_v1alpha1.json
+    kind: garagecluster
+    name: garagecluster_v1alpha1
+  - apiVersion: garage.rajsingh.info/v1beta1
+    filename: garage.rajsingh.info/garagereferencegrant_v1beta1.json
+    kind: GarageReferenceGrant
+    name: garagereferencegrant_v1beta1
+  - apiVersion: garage.rajsingh.info/v1alpha1
+    filename: garage.rajsingh.info/garagenode_v1alpha1.json
+    kind: garagenode
+    name: garagenode_v1alpha1
+  - apiVersion: garage.rajsingh.info/v1beta1
+    filename: garage.rajsingh.info/garagekey_v1beta1.json
+    kind: GarageKey
+    name: garagekey_v1beta1
+  - apiVersion: garage.rajsingh.info/v1alpha1
+    filename: garage.rajsingh.info/garagekey_v1alpha1.json
+    kind: garagekey
+    name: garagekey_v1alpha1
+  - apiVersion: garage.rajsingh.info/v1beta1
+    filename: garage.rajsingh.info/garagecluster_v1beta1.json
+    kind: GarageCluster
+    name: garagecluster_v1beta1
+  - apiVersion: garage.rajsingh.info/v1beta2
+    filename: garage.rajsingh.info/garagecluster_v1beta2.json
+    kind: GarageCluster
+    name: garagecluster_v1beta2
+gateway.elbproxy.aws:
+  - apiVersion: gateway.elbproxy.aws/v1alpha1
+    filename: gateway.elbproxy.aws/elbproxyconfiguration_v1alpha1.json
+    kind: ELBProxyConfiguration
+    name: elbproxyconfiguration_v1alpha1
 gateway.envoyproxy.io:
   - apiVersion: gateway.envoyproxy.io/v1alpha1
     filename: gateway.envoyproxy.io/envoyextensionpolicy_v1alpha1.json
@@ -7355,6 +8407,10 @@ gateway.networking.x-k8s.io:
     filename: gateway.networking.x-k8s.io/xbackend_v1alpha1.json
     kind: XBackend
     name: xbackend_v1alpha1
+  - apiVersion: gateway.networking.x-k8s.io/v1alpha1
+    filename: gateway.networking.x-k8s.io/xtelemetrypolicy_v1alpha1.json
+    kind: xtelemetrypolicy
+    name: xtelemetrypolicy_v1alpha1
 gateway.nginx.org:
   - apiVersion: gateway.nginx.org/v1alpha1
     filename: gateway.nginx.org/observabilitypolicy_v1alpha1.json
@@ -7429,6 +8485,11 @@ gateway.solo.io:
     filename: gateway.solo.io/gateway_v1.json
     kind: gateway
     name: gateway_v1
+geminidataanalytics.cnrm.cloud.google.com:
+  - apiVersion: geminidataanalytics.cnrm.cloud.google.com/v1alpha1
+    filename: geminidataanalytics.cnrm.cloud.google.com/geminidataanalyticsconversation_v1alpha1.json
+    kind: GeminiDataAnalyticsConversation
+    name: geminidataanalyticsconversation_v1alpha1
 generators.external-secrets.io:
   - apiVersion: generators.external-secrets.io/v1alpha1
     filename: generators.external-secrets.io/fake_v1alpha1.json
@@ -7708,6 +8769,26 @@ gkebackup.cnrm.cloud.google.com:
     filename: gkebackup.cnrm.cloud.google.com/gkebackupbackupplan_v1alpha1.json
     kind: gkebackupbackupplan
     name: gkebackupbackupplan_v1alpha1
+  - apiVersion: gkebackup.cnrm.cloud.google.com/v1alpha1
+    filename: gkebackup.cnrm.cloud.google.com/gkebackuprestorechannel_v1alpha1.json
+    kind: GKEBackupRestoreChannel
+    name: gkebackuprestorechannel_v1alpha1
+  - apiVersion: gkebackup.cnrm.cloud.google.com/v1alpha1
+    filename: gkebackup.cnrm.cloud.google.com/gkebackuprestore_v1alpha1.json
+    kind: GKEBackupRestore
+    name: gkebackuprestore_v1alpha1
+  - apiVersion: gkebackup.cnrm.cloud.google.com/v1alpha1
+    filename: gkebackup.cnrm.cloud.google.com/gkebackupbackupchannel_v1alpha1.json
+    kind: GKEBackupBackupChannel
+    name: gkebackupbackupchannel_v1alpha1
+  - apiVersion: gkebackup.cnrm.cloud.google.com/v1alpha1
+    filename: gkebackup.cnrm.cloud.google.com/gkebackupbackup_v1alpha1.json
+    kind: GKEBackupBackup
+    name: gkebackupbackup_v1alpha1
+  - apiVersion: gkebackup.cnrm.cloud.google.com/v1alpha1
+    filename: gkebackup.cnrm.cloud.google.com/gkebackuprestoreplan_v1alpha1.json
+    kind: GKEBackupRestorePlan
+    name: gkebackuprestoreplan_v1alpha1
 gkehub.cnrm.cloud.google.com:
   - apiVersion: gkehub.cnrm.cloud.google.com/v1beta1
     filename: gkehub.cnrm.cloud.google.com/gkehubfeature_v1beta1.json
@@ -7721,6 +8802,43 @@ gkehub.cnrm.cloud.google.com:
     filename: gkehub.cnrm.cloud.google.com/gkehubmembership_v1beta1.json
     kind: gkehubmembership
     name: gkehubmembership_v1beta1
+  - apiVersion: gkehub.cnrm.cloud.google.com/v1alpha1
+    filename: gkehub.cnrm.cloud.google.com/gkehubscoperbacrolebinding_v1alpha1.json
+    kind: GKEHubScopeRBACRoleBinding
+    name: gkehubscoperbacrolebinding_v1alpha1
+  - apiVersion: gkehub.cnrm.cloud.google.com/v1alpha1
+    filename: gkehub.cnrm.cloud.google.com/gkehubfleet_v1alpha1.json
+    kind: GKEHubFleet
+    name: gkehubfleet_v1alpha1
+  - apiVersion: gkehub.cnrm.cloud.google.com/v1alpha1
+    filename: gkehub.cnrm.cloud.google.com/gkehubscope_v1alpha1.json
+    kind: GKEHubScope
+    name: gkehubscope_v1alpha1
+  - apiVersion: gkehub.cnrm.cloud.google.com/v1alpha1
+    filename: gkehub.cnrm.cloud.google.com/gkehubnamespace_v1alpha1.json
+    kind: GKEHubNamespace
+    name: gkehubnamespace_v1alpha1
+  - apiVersion: gkehub.cnrm.cloud.google.com/v1alpha1
+    filename: gkehub.cnrm.cloud.google.com/gkehubmembershipbinding_v1alpha1.json
+    kind: GKEHubMembershipBinding
+    name: gkehubmembershipbinding_v1alpha1
+gkemulticloud.cnrm.cloud.google.com:
+  - apiVersion: gkemulticloud.cnrm.cloud.google.com/v1alpha1
+    filename: gkemulticloud.cnrm.cloud.google.com/gkemulticloudazurenodepool_v1alpha1.json
+    kind: GKEMultiCloudAzureNodePool
+    name: gkemulticloudazurenodepool_v1alpha1
+  - apiVersion: gkemulticloud.cnrm.cloud.google.com/v1alpha1
+    filename: gkemulticloud.cnrm.cloud.google.com/gkemulticloudazureclient_v1alpha1.json
+    kind: GKEMultiCloudAzureClient
+    name: gkemulticloudazureclient_v1alpha1
+  - apiVersion: gkemulticloud.cnrm.cloud.google.com/v1alpha1
+    filename: gkemulticloud.cnrm.cloud.google.com/gkemulticloudawsnodepool_v1alpha1.json
+    kind: GKEMultiCloudAWSNodePool
+    name: gkemulticloudawsnodepool_v1alpha1
+  - apiVersion: gkemulticloud.cnrm.cloud.google.com/v1alpha1
+    filename: gkemulticloud.cnrm.cloud.google.com/gkemulticloudattachedcluster_v1alpha1.json
+    kind: GKEMulticloudAttachedCluster
+    name: gkemulticloudattachedcluster_v1alpha1
 gloo.solo.io:
   - apiVersion: gloo.solo.io/v1
     filename: gloo.solo.io/upstreamgroup_v1.json
@@ -7821,6 +8939,11 @@ grafana.m.crossplane.io:
     filename: grafana.m.crossplane.io/clusterproviderconfig_v1beta1.json
     kind: clusterproviderconfig
     name: clusterproviderconfig_v1beta1
+grafeas.cnrm.cloud.google.com:
+  - apiVersion: grafeas.cnrm.cloud.google.com/v1alpha1
+    filename: grafeas.cnrm.cloud.google.com/grafeasnote_v1alpha1.json
+    kind: GrafeasNote
+    name: grafeasnote_v1alpha1
 graphql.gloo.solo.io:
   - apiVersion: graphql.gloo.solo.io/v1beta1
     filename: graphql.gloo.solo.io/graphqlapi_v1beta1.json
@@ -7936,6 +9059,11 @@ groupsnapshot.storage.k8s.io:
     filename: groupsnapshot.storage.k8s.io/volumegroupsnapshotcontent_v1.json
     kind: VolumeGroupSnapshotContent
     name: volumegroupsnapshotcontent_v1
+gsuiteaddons.cnrm.cloud.google.com:
+  - apiVersion: gsuiteaddons.cnrm.cloud.google.com/v1alpha1
+    filename: gsuiteaddons.cnrm.cloud.google.com/gsuiteaddonsdeployment_v1alpha1.json
+    kind: GSuiteAddonsDeployment
+    name: gsuiteaddonsdeployment_v1alpha1
 healthcare.cnrm.cloud.google.com:
   - apiVersion: healthcare.cnrm.cloud.google.com/v1alpha1
     filename: healthcare.cnrm.cloud.google.com/healthcaredataset_v1alpha1.json
@@ -8015,6 +9143,11 @@ http.keda.sh:
     filename: http.keda.sh/interceptorroute_v1beta1.json
     kind: InterceptorRoute
     name: interceptorroute_v1beta1
+hypercomputecluster.cnrm.cloud.google.com:
+  - apiVersion: hypercomputecluster.cnrm.cloud.google.com/v1alpha1
+    filename: hypercomputecluster.cnrm.cloud.google.com/hypercomputeclustercluster_v1alpha1.json
+    kind: HypercomputeClusterCluster
+    name: hypercomputeclustercluster_v1alpha1
 iam.aws.m.upbound.io:
   - apiVersion: iam.aws.m.upbound.io/v1beta1
     filename: iam.aws.m.upbound.io/accesskey_v1beta1.json
@@ -8250,6 +9383,18 @@ iam.cnrm.cloud.google.com:
     filename: iam.cnrm.cloud.google.com/iamworkforcepool_v1beta1.json
     kind: iamworkforcepool
     name: iamworkforcepool_v1beta1
+  - apiVersion: iam.cnrm.cloud.google.com/v1alpha1
+    filename: iam.cnrm.cloud.google.com/iamdenypolicy_v1alpha1.json
+    kind: IAMDenyPolicy
+    name: iamdenypolicy_v1alpha1
+  - apiVersion: iam.cnrm.cloud.google.com/v1alpha1
+    filename: iam.cnrm.cloud.google.com/iamprincipalaccessboundarypolicy_v1alpha1.json
+    kind: IAMPrincipalAccessBoundaryPolicy
+    name: iamprincipalaccessboundarypolicy_v1alpha1
+  - apiVersion: iam.cnrm.cloud.google.com/v1alpha1
+    filename: iam.cnrm.cloud.google.com/iamaccesspolicy_v1alpha1.json
+    kind: IAMAccessPolicy
+    name: iamaccesspolicy_v1alpha1
 iam.services.k8s.aws:
   - apiVersion: iam.services.k8s.aws/v1alpha1
     filename: iam.services.k8s.aws/user_v1alpha1.json
@@ -8292,6 +9437,10 @@ iap.cnrm.cloud.google.com:
     filename: iap.cnrm.cloud.google.com/iapsettings_v1beta1.json
     kind: IAPSettings
     name: iapsettings_v1beta1
+  - apiVersion: iap.cnrm.cloud.google.com/v1alpha1
+    filename: iap.cnrm.cloud.google.com/iaptunneldestgroup_v1alpha1.json
+    kind: IAPTunnelDestGroup
+    name: iaptunneldestgroup_v1alpha1
 identityplatform.cnrm.cloud.google.com:
   - apiVersion: identityplatform.cnrm.cloud.google.com/v1beta1
     filename: identityplatform.cnrm.cloud.google.com/identityplatformoauthidpconfig_v1beta1.json
@@ -9275,6 +10424,31 @@ ingress.v1.haproxy.org:
     filename: ingress.v1.haproxy.org/backend_v1.json
     kind: Backend
     name: backend_v1
+ingress.v3.haproxy.org:
+  - apiVersion: ingress.v3.haproxy.org/v3
+    filename: ingress.v3.haproxy.org/defaults_v3.json
+    kind: Defaults
+    name: defaults_v3
+  - apiVersion: ingress.v3.haproxy.org/v3
+    filename: ingress.v3.haproxy.org/frontend_v3.json
+    kind: Frontend
+    name: frontend_v3
+  - apiVersion: ingress.v3.haproxy.org/v3
+    filename: ingress.v3.haproxy.org/tcp_v3.json
+    kind: TCP
+    name: tcp_v3
+  - apiVersion: ingress.v3.haproxy.org/v3
+    filename: ingress.v3.haproxy.org/validationrules_v3.json
+    kind: ValidationRules
+    name: validationrules_v3
+  - apiVersion: ingress.v3.haproxy.org/v3
+    filename: ingress.v3.haproxy.org/global_v3.json
+    kind: Global
+    name: global_v3
+  - apiVersion: ingress.v3.haproxy.org/v3
+    filename: ingress.v3.haproxy.org/backend_v3.json
+    kind: Backend
+    name: backend_v3
 insights.azure.com:
   - apiVersion: insights.azure.com/v1api20220615
     filename: insights.azure.com/webtest_v1api20220615.json
@@ -9317,6 +10491,15 @@ installation.mattermost.com:
     filename: installation.mattermost.com/mattermost_v1beta1.json
     kind: Mattermost
     name: mattermost_v1beta1
+instance.falcosecurity.dev:
+  - apiVersion: instance.falcosecurity.dev/v1alpha1
+    filename: instance.falcosecurity.dev/component_v1alpha1.json
+    kind: Component
+    name: component_v1alpha1
+  - apiVersion: instance.falcosecurity.dev/v1alpha1
+    filename: instance.falcosecurity.dev/falco_v1alpha1.json
+    kind: Falco
+    name: falco_v1alpha1
 instancetype.kubevirt.io:
   - apiVersion: instancetype.kubevirt.io/v1beta1
     filename: instancetype.kubevirt.io/virtualmachineinstancetype_v1beta1.json
@@ -10084,6 +11267,10 @@ kms.cnrm.cloud.google.com:
     filename: kms.cnrm.cloud.google.com/kmsautokeyconfig_v1beta1.json
     kind: KMSAutokeyConfig
     name: kmsautokeyconfig_v1beta1
+  - apiVersion: kms.cnrm.cloud.google.com/v1alpha1
+    filename: kms.cnrm.cloud.google.com/kmsekmconnection_v1alpha1.json
+    kind: KMSEkmConnection
+    name: kmsekmconnection_v1alpha1
 kms.services.k8s.aws:
   - apiVersion: kms.services.k8s.aws/v1alpha1
     filename: kms.services.k8s.aws/grant_v1alpha1.json
@@ -10651,6 +11838,11 @@ lib.projectsveltos.io:
     filename: lib.projectsveltos.io/configurationbundle_v1beta1.json
     kind: ConfigurationBundle
     name: configurationbundle_v1beta1
+licensemanager.cnrm.cloud.google.com:
+  - apiVersion: licensemanager.cnrm.cloud.google.com/v1alpha1
+    filename: licensemanager.cnrm.cloud.google.com/licensemanagerconfiguration_v1alpha1.json
+    kind: LicenseManagerConfiguration
+    name: licensemanagerconfiguration_v1alpha1
 linkerd.io:
   - apiVersion: linkerd.io/v1alpha1
     filename: linkerd.io/serviceprofile_v1alpha1.json
@@ -10660,6 +11852,23 @@ linkerd.io:
     filename: linkerd.io/serviceprofile_v1alpha2.json
     kind: serviceprofile
     name: serviceprofile_v1alpha2
+livestream.cnrm.cloud.google.com:
+  - apiVersion: livestream.cnrm.cloud.google.com/v1alpha1
+    filename: livestream.cnrm.cloud.google.com/livestreamasset_v1alpha1.json
+    kind: LiveStreamAsset
+    name: livestreamasset_v1alpha1
+  - apiVersion: livestream.cnrm.cloud.google.com/v1alpha1
+    filename: livestream.cnrm.cloud.google.com/livestreamdvrsession_v1alpha1.json
+    kind: LiveStreamDVRSession
+    name: livestreamdvrsession_v1alpha1
+  - apiVersion: livestream.cnrm.cloud.google.com/v1alpha1
+    filename: livestream.cnrm.cloud.google.com/livestreamchannel_v1alpha1.json
+    kind: LiveStreamChannel
+    name: livestreamchannel_v1alpha1
+  - apiVersion: livestream.cnrm.cloud.google.com/v1alpha1
+    filename: livestream.cnrm.cloud.google.com/livestreaminput_v1alpha1.json
+    kind: LiveStreamInput
+    name: livestreaminput_v1alpha1
 logging-extensions.banzaicloud.io:
   - apiVersion: logging-extensions.banzaicloud.io/v1alpha1
     filename: logging-extensions.banzaicloud.io/hosttailer_v1alpha1.json
@@ -10746,6 +11955,10 @@ logging.banzaicloud.io:
     filename: logging.banzaicloud.io/output_v1beta1.json
     kind: output
     name: output_v1beta1
+  - apiVersion: logging.banzaicloud.io/v1beta1
+    filename: logging.banzaicloud.io/axosyslog_v1beta1.json
+    kind: axosyslog
+    name: axosyslog_v1beta1
 logging.cnrm.cloud.google.com:
   - apiVersion: logging.cnrm.cloud.google.com/v1beta1
     filename: logging.cnrm.cloud.google.com/logginglogbucket_v1beta1.json
@@ -10775,6 +11988,10 @@ logging.cnrm.cloud.google.com:
     filename: logging.cnrm.cloud.google.com/logginglink_v1alpha1.json
     kind: LoggingLink
     name: logginglink_v1alpha1
+  - apiVersion: logging.cnrm.cloud.google.com/v1alpha1
+    filename: logging.cnrm.cloud.google.com/logginglogscope_v1alpha1.json
+    kind: LoggingLogScope
+    name: logginglogscope_v1alpha1
 logging.openshift.io:
   - apiVersion: logging.openshift.io/v1
     filename: logging.openshift.io/clusterlogging_v1.json
@@ -10993,6 +12210,26 @@ managedkafka.cnrm.cloud.google.com:
     filename: managedkafka.cnrm.cloud.google.com/managedkafkatopic_v1beta1.json
     kind: ManagedKafkaTopic
     name: managedkafkatopic_v1beta1
+  - apiVersion: managedkafka.cnrm.cloud.google.com/v1alpha1
+    filename: managedkafka.cnrm.cloud.google.com/managedkafkaschemaregistry_v1alpha1.json
+    kind: ManagedKafkaSchemaRegistry
+    name: managedkafkaschemaregistry_v1alpha1
+  - apiVersion: managedkafka.cnrm.cloud.google.com/v1alpha1
+    filename: managedkafka.cnrm.cloud.google.com/managedkafkaconnector_v1alpha1.json
+    kind: ManagedKafkaConnector
+    name: managedkafkaconnector_v1alpha1
+  - apiVersion: managedkafka.cnrm.cloud.google.com/v1alpha1
+    filename: managedkafka.cnrm.cloud.google.com/managedkafkaconnectcluster_v1alpha1.json
+    kind: ManagedKafkaConnectCluster
+    name: managedkafkaconnectcluster_v1alpha1
+  - apiVersion: managedkafka.cnrm.cloud.google.com/v1alpha1
+    filename: managedkafka.cnrm.cloud.google.com/managedkafkaacl_v1alpha1.json
+    kind: ManagedKafkaACL
+    name: managedkafkaacl_v1alpha1
+  - apiVersion: managedkafka.cnrm.cloud.google.com/v1alpha1
+    filename: managedkafka.cnrm.cloud.google.com/managedkafkaconsumergroup_v1alpha1.json
+    kind: ManagedKafkaConsumerGroup
+    name: managedkafkaconsumergroup_v1alpha1
 management.cattle.io:
   - apiVersion: management.cattle.io/v3
     filename: management.cattle.io/roletemplate_v3.json
@@ -11034,6 +12271,19 @@ management.cattle.io:
     filename: management.cattle.io/globalrole_v3.json
     kind: GlobalRole
     name: globalrole_v3
+mapmanagement.cnrm.cloud.google.com:
+  - apiVersion: mapmanagement.cnrm.cloud.google.com/v1alpha1
+    filename: mapmanagement.cnrm.cloud.google.com/mapmanagementstyleconfig_v1alpha1.json
+    kind: MapManagementStyleConfig
+    name: mapmanagementstyleconfig_v1alpha1
+  - apiVersion: mapmanagement.cnrm.cloud.google.com/v1alpha1
+    filename: mapmanagement.cnrm.cloud.google.com/mapmanagementmapcontextconfig_v1alpha1.json
+    kind: MapmanagementMapContextConfig
+    name: mapmanagementmapcontextconfig_v1alpha1
+  - apiVersion: mapmanagement.cnrm.cloud.google.com/v1alpha1
+    filename: mapmanagement.cnrm.cloud.google.com/mapmanagementmapconfig_v1alpha1.json
+    kind: MapManagementMapConfig
+    name: mapmanagementmapconfig_v1alpha1
 maps.k8s.elastic.co:
   - apiVersion: maps.k8s.elastic.co/v1alpha1
     filename: maps.k8s.elastic.co/elasticmapsserver_v1alpha1.json
@@ -11087,6 +12337,10 @@ memorystore.cnrm.cloud.google.com:
     filename: memorystore.cnrm.cloud.google.com/memorystoreinstance_v1alpha1.json
     kind: MemorystoreInstance
     name: memorystoreinstance_v1alpha1
+  - apiVersion: memorystore.cnrm.cloud.google.com/v1alpha1
+    filename: memorystore.cnrm.cloud.google.com/memorystoreinstanceendpoint_v1alpha1.json
+    kind: MemorystoreInstanceEndpoint
+    name: memorystoreinstanceendpoint_v1alpha1
 messaging.knative.dev:
   - apiVersion: messaging.knative.dev/v1
     filename: messaging.knative.dev/subscription_v1.json
@@ -11179,6 +12433,35 @@ metastore.cnrm.cloud.google.com:
     filename: metastore.cnrm.cloud.google.com/metastorebackup_v1beta1.json
     kind: MetastoreBackup
     name: metastorebackup_v1beta1
+  - apiVersion: metastore.cnrm.cloud.google.com/v1alpha1
+    filename: metastore.cnrm.cloud.google.com/metastoreservice_v1alpha1.json
+    kind: MetastoreService
+    name: metastoreservice_v1alpha1
+  - apiVersion: metastore.cnrm.cloud.google.com/v1alpha1
+    filename: metastore.cnrm.cloud.google.com/metastorefederation_v1alpha1.json
+    kind: MetastoreFederation
+    name: metastorefederation_v1alpha1
+migrationcenter.cnrm.cloud.google.com:
+  - apiVersion: migrationcenter.cnrm.cloud.google.com/v1alpha1
+    filename: migrationcenter.cnrm.cloud.google.com/migrationcenterimportjob_v1alpha1.json
+    kind: MigrationCenterImportJob
+    name: migrationcenterimportjob_v1alpha1
+  - apiVersion: migrationcenter.cnrm.cloud.google.com/v1alpha1
+    filename: migrationcenter.cnrm.cloud.google.com/migrationcenterpreferenceset_v1alpha1.json
+    kind: MigrationCenterPreferenceSet
+    name: migrationcenterpreferenceset_v1alpha1
+  - apiVersion: migrationcenter.cnrm.cloud.google.com/v1alpha1
+    filename: migrationcenter.cnrm.cloud.google.com/migrationcenterreportconfig_v1alpha1.json
+    kind: MigrationCenterReportConfig
+    name: migrationcenterreportconfig_v1alpha1
+  - apiVersion: migrationcenter.cnrm.cloud.google.com/v1alpha1
+    filename: migrationcenter.cnrm.cloud.google.com/migrationcentergroup_v1alpha1.json
+    kind: MigrationCenterGroup
+    name: migrationcentergroup_v1alpha1
+  - apiVersion: migrationcenter.cnrm.cloud.google.com/v1alpha1
+    filename: migrationcenter.cnrm.cloud.google.com/migrationcentersource_v1alpha1.json
+    kind: MigrationCenterSource
+    name: migrationcentersource_v1alpha1
 migrations.kubevirt.io:
   - apiVersion: migrations.kubevirt.io/v1alpha1
     filename: migrations.kubevirt.io/migrationpolicy_v1alpha1.json
@@ -11228,6 +12511,15 @@ mlengine.cnrm.cloud.google.com:
     filename: mlengine.cnrm.cloud.google.com/mlenginemodel_v1alpha1.json
     kind: mlenginemodel
     name: mlenginemodel_v1alpha1
+modelarmor.cnrm.cloud.google.com:
+  - apiVersion: modelarmor.cnrm.cloud.google.com/v1alpha1
+    filename: modelarmor.cnrm.cloud.google.com/modelarmortemplate_v1alpha1.json
+    kind: ModelArmorTemplate
+    name: modelarmortemplate_v1alpha1
+  - apiVersion: modelarmor.cnrm.cloud.google.com/v1alpha1
+    filename: modelarmor.cnrm.cloud.google.com/modelarmorfloorsetting_v1alpha1.json
+    kind: ModelArmorFloorSetting
+    name: modelarmorfloorsetting_v1alpha1
 mongodbcommunity.mongodb.com:
   - apiVersion: mongodbcommunity.mongodb.com/v1
     filename: mongodbcommunity.mongodb.com/mongodbcommunity_v1.json
@@ -11583,6 +12875,35 @@ nauth.io:
     filename: nauth.io/account_v1alpha1.json
     kind: Account
     name: account_v1alpha1
+netapp.cnrm.cloud.google.com:
+  - apiVersion: netapp.cnrm.cloud.google.com/v1alpha1
+    filename: netapp.cnrm.cloud.google.com/netappactivedirectory_v1alpha1.json
+    kind: NetAppActiveDirectory
+    name: netappactivedirectory_v1alpha1
+  - apiVersion: netapp.cnrm.cloud.google.com/v1alpha1
+    filename: netapp.cnrm.cloud.google.com/netappbackupvault_v1alpha1.json
+    kind: NetAppBackupVault
+    name: netappbackupvault_v1alpha1
+  - apiVersion: netapp.cnrm.cloud.google.com/v1alpha1
+    filename: netapp.cnrm.cloud.google.com/netapphostgroup_v1alpha1.json
+    kind: NetAppHostGroup
+    name: netapphostgroup_v1alpha1
+  - apiVersion: netapp.cnrm.cloud.google.com/v1alpha1
+    filename: netapp.cnrm.cloud.google.com/netappquotarule_v1alpha1.json
+    kind: NetappQuotaRule
+    name: netappquotarule_v1alpha1
+  - apiVersion: netapp.cnrm.cloud.google.com/v1alpha1
+    filename: netapp.cnrm.cloud.google.com/netappkmsconfig_v1alpha1.json
+    kind: NetAppKMSConfig
+    name: netappkmsconfig_v1alpha1
+  - apiVersion: netapp.cnrm.cloud.google.com/v1alpha1
+    filename: netapp.cnrm.cloud.google.com/netappreplication_v1alpha1.json
+    kind: NetappReplication
+    name: netappreplication_v1alpha1
+  - apiVersion: netapp.cnrm.cloud.google.com/v1alpha1
+    filename: netapp.cnrm.cloud.google.com/netappbackuppolicy_v1alpha1.json
+    kind: NetAppBackupPolicy
+    name: netappbackuppolicy_v1alpha1
 network.azure.com:
   - apiVersion: network.azure.com/v1api20220701
     filename: network.azure.com/privateendpoint_v1api20220701.json
@@ -11920,6 +13241,38 @@ networkconnectivity.cnrm.cloud.google.com:
     filename: networkconnectivity.cnrm.cloud.google.com/networkconnectivityhub_v1beta1.json
     kind: networkconnectivityhub
     name: networkconnectivityhub_v1beta1
+  - apiVersion: networkconnectivity.cnrm.cloud.google.com/v1alpha1
+    filename: networkconnectivity.cnrm.cloud.google.com/networkconnectivityserviceconnectionmap_v1alpha1.json
+    kind: NetworkConnectivityServiceConnectionMap
+    name: networkconnectivityserviceconnectionmap_v1alpha1
+  - apiVersion: networkconnectivity.cnrm.cloud.google.com/v1alpha1
+    filename: networkconnectivity.cnrm.cloud.google.com/networkconnectivitydestination_v1alpha1.json
+    kind: NetworkConnectivityDestination
+    name: networkconnectivitydestination_v1alpha1
+  - apiVersion: networkconnectivity.cnrm.cloud.google.com/v1alpha1
+    filename: networkconnectivity.cnrm.cloud.google.com/networkconnectivityserviceconnectiontoken_v1alpha1.json
+    kind: NetworkConnectivityServiceConnectionToken
+    name: networkconnectivityserviceconnectiontoken_v1alpha1
+  - apiVersion: networkconnectivity.cnrm.cloud.google.com/v1alpha1
+    filename: networkconnectivity.cnrm.cloud.google.com/networkconnectivitymulticlouddatatransferconfig_v1alpha1.json
+    kind: NetworkConnectivityMulticloudDataTransferConfig
+    name: networkconnectivitymulticlouddatatransferconfig_v1alpha1
+  - apiVersion: networkconnectivity.cnrm.cloud.google.com/v1alpha1
+    filename: networkconnectivity.cnrm.cloud.google.com/networkconnectivitytransport_v1alpha1.json
+    kind: NetworkConnectivityTransport
+    name: networkconnectivitytransport_v1alpha1
+  - apiVersion: networkconnectivity.cnrm.cloud.google.com/v1alpha1
+    filename: networkconnectivity.cnrm.cloud.google.com/networkconnectivityinternalrange_v1alpha1.json
+    kind: NetworkConnectivityInternalRange
+    name: networkconnectivityinternalrange_v1alpha1
+  - apiVersion: networkconnectivity.cnrm.cloud.google.com/v1alpha1
+    filename: networkconnectivity.cnrm.cloud.google.com/networkconnectivityregionalendpoint_v1alpha1.json
+    kind: NetworkConnectivityRegionalEndpoint
+    name: networkconnectivityregionalendpoint_v1alpha1
+  - apiVersion: networkconnectivity.cnrm.cloud.google.com/v1alpha1
+    filename: networkconnectivity.cnrm.cloud.google.com/networkconnectivitypolicybasedroute_v1alpha1.json
+    kind: NetworkConnectivityPolicyBasedRoute
+    name: networkconnectivitypolicybasedroute_v1alpha1
 networkfirewall.services.k8s.aws:
   - apiVersion: networkfirewall.services.k8s.aws/v1alpha1
     filename: networkfirewall.services.k8s.aws/firewall_v1alpha1.json
@@ -12158,6 +13511,10 @@ networkmanagement.cnrm.cloud.google.com:
     filename: networkmanagement.cnrm.cloud.google.com/networkmanagementconnectivitytest_v1alpha1.json
     kind: networkmanagementconnectivitytest
     name: networkmanagementconnectivitytest_v1alpha1
+  - apiVersion: networkmanagement.cnrm.cloud.google.com/v1alpha1
+    filename: networkmanagement.cnrm.cloud.google.com/networkmanagementvpcflowlogsconfig_v1alpha1.json
+    kind: NetworkManagementVPCFlowLogsConfig
+    name: networkmanagementvpcflowlogsconfig_v1alpha1
 networksecurity.cnrm.cloud.google.com:
   - apiVersion: networksecurity.cnrm.cloud.google.com/v1beta1
     filename: networksecurity.cnrm.cloud.google.com/networksecurityauthorizationpolicy_v1beta1.json
@@ -12171,6 +13528,98 @@ networksecurity.cnrm.cloud.google.com:
     filename: networksecurity.cnrm.cloud.google.com/networksecurityservertlspolicy_v1beta1.json
     kind: networksecurityservertlspolicy
     name: networksecurityservertlspolicy_v1beta1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecurityfirewallendpoint_v1alpha1.json
+    kind: NetworkSecurityFirewallEndpoint
+    name: networksecurityfirewallendpoint_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecuritygatewaysecuritypolicy_v1alpha1.json
+    kind: NetworkSecurityGatewaySecurityPolicy
+    name: networksecuritygatewaysecuritypolicy_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecuritygatewaysecuritypolicyrule_v1alpha1.json
+    kind: NetworkSecurityGatewaySecurityPolicyRule
+    name: networksecuritygatewaysecuritypolicyrule_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecuritysecurityprofilegroup_v1alpha1.json
+    kind: NetworkSecuritySecurityProfileGroup
+    name: networksecuritysecurityprofilegroup_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecurityinterceptendpointgroupassociation_v1alpha1.json
+    kind: NetworkSecurityInterceptEndpointGroupAssociation
+    name: networksecurityinterceptendpointgroupassociation_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecurityaddressgroup_v1alpha1.json
+    kind: NetworkSecurityAddressGroup
+    name: networksecurityaddressgroup_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecuritysecurityprofile_v1alpha1.json
+    kind: NetworkSecuritySecurityProfile
+    name: networksecuritysecurityprofile_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecuritymirroringendpointgroup_v1alpha1.json
+    kind: NetworkSecurityMirroringEndpointGroup
+    name: networksecuritymirroringendpointgroup_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecurityurllist_v1alpha1.json
+    kind: NetworkSecurityURLList
+    name: networksecurityurllist_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecuritybackendauthenticationconfig_v1alpha1.json
+    kind: NetworkSecurityBackendAuthenticationConfig
+    name: networksecuritybackendauthenticationconfig_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecuritymirroringdeployment_v1alpha1.json
+    kind: NetworkSecurityMirroringDeployment
+    name: networksecuritymirroringdeployment_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecuritytlsinspectionpolicy_v1alpha1.json
+    kind: NetworkSecurityTLSInspectionPolicy
+    name: networksecuritytlsinspectionpolicy_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecuritymirroringdeploymentgroup_v1alpha1.json
+    kind: NetworkSecurityMirroringDeploymentGroup
+    name: networksecuritymirroringdeploymentgroup_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecurityinterceptdeployment_v1alpha1.json
+    kind: NetworkSecurityInterceptDeployment
+    name: networksecurityinterceptdeployment_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecurityauthzpolicy_v1alpha1.json
+    kind: NetworkSecurityAuthzPolicy
+    name: networksecurityauthzpolicy_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecuritypartnerssegateway_v1alpha1.json
+    kind: NetworkSecurityPartnerSSEGateway
+    name: networksecuritypartnerssegateway_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecurityfirewallendpointassociation_v1alpha1.json
+    kind: NetworkSecurityFirewallEndpointAssociation
+    name: networksecurityfirewallendpointassociation_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecuritymirroringendpointgroupassociation_v1alpha1.json
+    kind: NetworkSecurityMirroringEndpointGroupAssociation
+    name: networksecuritymirroringendpointgroupassociation_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecurityinterceptdeploymentgroup_v1alpha1.json
+    kind: NetworkSecurityInterceptDeploymentGroup
+    name: networksecurityinterceptdeploymentgroup_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecuritydnsthreatdetector_v1alpha1.json
+    kind: NetworkSecurityDNSThreatDetector
+    name: networksecuritydnsthreatdetector_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecurityinterceptendpointgroup_v1alpha1.json
+    kind: NetworkSecurityInterceptEndpointGroup
+    name: networksecurityinterceptendpointgroup_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecuritysacrealm_v1alpha1.json
+    kind: NetworkSecuritySACRealm
+    name: networksecuritysacrealm_v1alpha1
+  - apiVersion: networksecurity.cnrm.cloud.google.com/v1alpha1
+    filename: networksecurity.cnrm.cloud.google.com/networksecuritypartnersserealm_v1alpha1.json
+    kind: NetworkSecurityPartnerSSERealm
+    name: networksecuritypartnersserealm_v1alpha1
 networkservices.cnrm.cloud.google.com:
   - apiVersion: networkservices.cnrm.cloud.google.com/v1beta1
     filename: networkservices.cnrm.cloud.google.com/networkservicesgateway_v1beta1.json
@@ -12212,6 +13661,34 @@ networkservices.cnrm.cloud.google.com:
     filename: networkservices.cnrm.cloud.google.com/networkserviceshttproute_v1beta1.json
     kind: networkserviceshttproute
     name: networkserviceshttproute_v1beta1
+  - apiVersion: networkservices.cnrm.cloud.google.com/v1alpha1
+    filename: networkservices.cnrm.cloud.google.com/networkserviceslbedgeextension_v1alpha1.json
+    kind: NetworkServicesLBEdgeExtension
+    name: networkserviceslbedgeextension_v1alpha1
+  - apiVersion: networkservices.cnrm.cloud.google.com/v1alpha1
+    filename: networkservices.cnrm.cloud.google.com/networkserviceslbtrafficextension_v1alpha1.json
+    kind: NetworkServicesLBTrafficExtension
+    name: networkserviceslbtrafficextension_v1alpha1
+  - apiVersion: networkservices.cnrm.cloud.google.com/v1alpha1
+    filename: networkservices.cnrm.cloud.google.com/networkservicesservicelbpolicy_v1alpha1.json
+    kind: NetworkServicesServiceLBPolicy
+    name: networkservicesservicelbpolicy_v1alpha1
+  - apiVersion: networkservices.cnrm.cloud.google.com/v1alpha1
+    filename: networkservices.cnrm.cloud.google.com/networkservicesservicebinding_v1alpha1.json
+    kind: NetworkServicesServiceBinding
+    name: networkservicesservicebinding_v1alpha1
+  - apiVersion: networkservices.cnrm.cloud.google.com/v1alpha1
+    filename: networkservices.cnrm.cloud.google.com/networkserviceswasmplugin_v1alpha1.json
+    kind: NetworkServicesWasmPlugin
+    name: networkserviceswasmplugin_v1alpha1
+  - apiVersion: networkservices.cnrm.cloud.google.com/v1alpha1
+    filename: networkservices.cnrm.cloud.google.com/networkservicesauthzextension_v1alpha1.json
+    kind: NetworkServicesAuthzExtension
+    name: networkservicesauthzextension_v1alpha1
+  - apiVersion: networkservices.cnrm.cloud.google.com/v1alpha1
+    filename: networkservices.cnrm.cloud.google.com/networkserviceslbrouteextension_v1alpha1.json
+    kind: NetworkServicesLBRouteExtension
+    name: networkserviceslbrouteextension_v1alpha1
 nfd.k8s-sigs.io:
   - apiVersion: nfd.k8s-sigs.io/v1alpha1
     filename: nfd.k8s-sigs.io/nodefeaturerule_v1alpha1.json
@@ -12238,6 +13715,22 @@ notebooks.cnrm.cloud.google.com:
     filename: notebooks.cnrm.cloud.google.com/notebookinstance_v1alpha1.json
     kind: NotebookInstance
     name: notebookinstance_v1alpha1
+  - apiVersion: notebooks.cnrm.cloud.google.com/v1alpha1
+    filename: notebooks.cnrm.cloud.google.com/notebooksschedule_v1alpha1.json
+    kind: NotebooksSchedule
+    name: notebooksschedule_v1alpha1
+  - apiVersion: notebooks.cnrm.cloud.google.com/v1alpha1
+    filename: notebooks.cnrm.cloud.google.com/notebooksruntime_v1alpha1.json
+    kind: NotebooksRuntime
+    name: notebooksruntime_v1alpha1
+  - apiVersion: notebooks.cnrm.cloud.google.com/v1alpha1
+    filename: notebooks.cnrm.cloud.google.com/notebookinstancev2_v1alpha1.json
+    kind: NotebookInstanceV2
+    name: notebookinstancev2_v1alpha1
+  - apiVersion: notebooks.cnrm.cloud.google.com/v1alpha1
+    filename: notebooks.cnrm.cloud.google.com/notebooksexecution_v1alpha1.json
+    kind: NotebooksExecution
+    name: notebooksexecution_v1alpha1
 notification.toolkit.fluxcd.io:
   - apiVersion: notification.toolkit.fluxcd.io/v1beta1
     filename: notification.toolkit.fluxcd.io/alert_v1beta1.json
@@ -12275,6 +13768,14 @@ notification.toolkit.fluxcd.io:
     filename: notification.toolkit.fluxcd.io/alert_v1beta2.json
     kind: Alert
     name: alert_v1beta2
+  - apiVersion: notification.toolkit.fluxcd.io/v1
+    filename: notification.toolkit.fluxcd.io/provider_v1.json
+    kind: Provider
+    name: provider_v1
+  - apiVersion: notification.toolkit.fluxcd.io/v1
+    filename: notification.toolkit.fluxcd.io/alert_v1.json
+    kind: Alert
+    name: alert_v1
 notificationhubs.azure.com:
   - apiVersion: notificationhubs.azure.com/v1api20230901
     filename: notificationhubs.azure.com/notificationhub_v1api20230901.json
@@ -12716,6 +14217,23 @@ ops.crossplane.io:
     filename: ops.crossplane.io/watchoperation_v1alpha1.json
     kind: WatchOperation
     name: watchoperation_v1alpha1
+oracledatabase.cnrm.cloud.google.com:
+  - apiVersion: oracledatabase.cnrm.cloud.google.com/v1alpha1
+    filename: oracledatabase.cnrm.cloud.google.com/oracledatabaseautonomousdatabase_v1alpha1.json
+    kind: OracleDatabaseAutonomousDatabase
+    name: oracledatabaseautonomousdatabase_v1alpha1
+  - apiVersion: oracledatabase.cnrm.cloud.google.com/v1alpha1
+    filename: oracledatabase.cnrm.cloud.google.com/oracledatabasecloudvmcluster_v1alpha1.json
+    kind: OracleDatabaseCloudVMCluster
+    name: oracledatabasecloudvmcluster_v1alpha1
+  - apiVersion: oracledatabase.cnrm.cloud.google.com/v1alpha1
+    filename: oracledatabase.cnrm.cloud.google.com/oracledatabaseexadbvmcluster_v1alpha1.json
+    kind: OracleDatabaseExadbVMCluster
+    name: oracledatabaseexadbvmcluster_v1alpha1
+  - apiVersion: oracledatabase.cnrm.cloud.google.com/v1alpha1
+    filename: oracledatabase.cnrm.cloud.google.com/oracledatabasecloudexadatainfrastructure_v1alpha1.json
+    kind: OracleDatabaseCloudExadataInfrastructure
+    name: oracledatabasecloudexadatainfrastructure_v1alpha1
 organizations.services.k8s.aws:
   - apiVersion: organizations.services.k8s.aws/v1alpha1
     filename: organizations.services.k8s.aws/organizationalunit_v1alpha1.json
@@ -13059,6 +14577,11 @@ oss.grafana.o.crossplane.io:
     filename: oss.grafana.o.crossplane.io/dashboardset_v1alpha1.json
     kind: DashboardSet
     name: dashboardset_v1alpha1
+packageregistry.k8s.elastic.co:
+  - apiVersion: packageregistry.k8s.elastic.co/v1alpha1
+    filename: packageregistry.k8s.elastic.co/packageregistry_v1alpha1.json
+    kind: PackageRegistry
+    name: packageregistry_v1alpha1
 packages.eks.amazonaws.com:
   - apiVersion: packages.eks.amazonaws.com/v1alpha1
     filename: packages.eks.amazonaws.com/packagebundlecontroller_v1alpha1.json
@@ -13072,6 +14595,20 @@ packages.eks.amazonaws.com:
     filename: packages.eks.amazonaws.com/package_v1alpha1.json
     kind: Package
     name: package_v1alpha1
+parallelstore.cnrm.cloud.google.com:
+  - apiVersion: parallelstore.cnrm.cloud.google.com/v1alpha1
+    filename: parallelstore.cnrm.cloud.google.com/parallelstoreinstance_v1alpha1.json
+    kind: ParallelstoreInstance
+    name: parallelstoreinstance_v1alpha1
+parametermanager.cnrm.cloud.google.com:
+  - apiVersion: parametermanager.cnrm.cloud.google.com/v1alpha1
+    filename: parametermanager.cnrm.cloud.google.com/parametermanagerparameterversion_v1alpha1.json
+    kind: ParameterManagerParameterVersion
+    name: parametermanagerparameterversion_v1alpha1
+  - apiVersion: parametermanager.cnrm.cloud.google.com/v1alpha1
+    filename: parametermanager.cnrm.cloud.google.com/parametermanagerparameter_v1alpha1.json
+    kind: ParameterManagerParameter
+    name: parametermanagerparameter_v1alpha1
 pg.percona.com:
   - apiVersion: pg.percona.com/v1
     filename: pg.percona.com/perconapgcluster_v1.json
@@ -14006,6 +15543,11 @@ ram.services.k8s.aws:
     filename: ram.services.k8s.aws/permission_v1alpha1.json
     kind: Permission
     name: permission_v1alpha1
+rapidmigrationassessment.cnrm.cloud.google.com:
+  - apiVersion: rapidmigrationassessment.cnrm.cloud.google.com/v1alpha1
+    filename: rapidmigrationassessment.cnrm.cloud.google.com/rapidmigrationassessmentcollector_v1alpha1.json
+    kind: RapidMigrationAssessmentCollector
+    name: rapidmigrationassessmentcollector_v1alpha1
 ratelimit.solo.io:
   - apiVersion: ratelimit.solo.io/v1alpha1
     filename: ratelimit.solo.io/ratelimitconfig_v1alpha1.json
@@ -14251,6 +15793,11 @@ rds.services.k8s.aws:
     filename: rds.services.k8s.aws/dbclustersnapshot_v1alpha1.json
     kind: DBClusterSnapshot
     name: dbclustersnapshot_v1alpha1
+rds.valkey.buf.red:
+  - apiVersion: rds.valkey.buf.red/v1alpha1
+    filename: rds.valkey.buf.red/valkey_v1alpha1.json
+    kind: Valkey
+    name: valkey_v1alpha1
 readiness.node.x-k8s.io:
   - apiVersion: readiness.node.x-k8s.io/v1alpha1
     filename: readiness.node.x-k8s.io/nodereadinessrule_v1alpha1.json
@@ -14261,6 +15808,10 @@ recaptchaenterprise.cnrm.cloud.google.com:
     filename: recaptchaenterprise.cnrm.cloud.google.com/recaptchaenterprisekey_v1beta1.json
     kind: recaptchaenterprisekey
     name: recaptchaenterprisekey_v1beta1
+  - apiVersion: recaptchaenterprise.cnrm.cloud.google.com/v1alpha1
+    filename: recaptchaenterprise.cnrm.cloud.google.com/recaptchaenterprisefirewallpolicy_v1alpha1.json
+    kind: ReCAPTCHAEnterpriseFirewallPolicy
+    name: recaptchaenterprisefirewallpolicy_v1alpha1
 redhatopenshift.azure.com:
   - apiVersion: redhatopenshift.azure.com/v1api20231122
     filename: redhatopenshift.azure.com/openshiftcluster_v1api20231122.json
@@ -14279,6 +15830,10 @@ redis.cnrm.cloud.google.com:
     filename: redis.cnrm.cloud.google.com/rediscluster_v1alpha1.json
     kind: RedisCluster
     name: rediscluster_v1alpha1
+  - apiVersion: redis.cnrm.cloud.google.com/v1alpha1
+    filename: redis.cnrm.cloud.google.com/redisclusterendpoint_v1alpha1.json
+    kind: RedisClusterEndpoint
+    name: redisclusterendpoint_v1alpha1
 redis.redis.opstreelabs.in:
   - apiVersion: redis.redis.opstreelabs.in/v1beta2
     filename: redis.redis.opstreelabs.in/redisreplication_v1beta2.json
@@ -14301,6 +15856,22 @@ renovate-operator.mogenius.com:
     filename: renovate-operator.mogenius.com/renovatejob_v1alpha1.json
     kind: renovatejob
     name: renovatejob_v1alpha1
+  - apiVersion: renovate-operator.mogenius.com/v1alpha1
+    filename: renovate-operator.mogenius.com/renovateproject_v1alpha1.json
+    kind: renovateproject
+    name: renovateproject_v1alpha1
+  - apiVersion: renovate-operator.mogenius.com/v1alpha1
+    filename: renovate-operator.mogenius.com/clusterrenovatejobtemplate_v1alpha1.json
+    kind: ClusterRenovateJobTemplate
+    name: clusterrenovatejobtemplate_v1alpha1
+  - apiVersion: renovate-operator.mogenius.com/v1alpha1
+    filename: renovate-operator.mogenius.com/renovatejobtemplate_v1alpha1.json
+    kind: RenovateJobTemplate
+    name: renovatejobtemplate_v1alpha1
+  - apiVersion: renovate-operator.mogenius.com/v1alpha1
+    filename: renovate-operator.mogenius.com/githubappinstallationset_v1alpha1.json
+    kind: GitHubAppInstallationSet
+    name: githubappinstallationset_v1alpha1
 repo-manager.pulpproject.org:
   - apiVersion: repo-manager.pulpproject.org/v1
     filename: repo-manager.pulpproject.org/pulprestore_v1.json
@@ -14544,6 +16115,19 @@ restate.dev:
     filename: restate.dev/restatedeployment_v1beta1.json
     kind: RestateDeployment
     name: restatedeployment_v1beta1
+retail.cnrm.cloud.google.com:
+  - apiVersion: retail.cnrm.cloud.google.com/v1alpha1
+    filename: retail.cnrm.cloud.google.com/retailcontrol_v1alpha1.json
+    kind: RetailControl
+    name: retailcontrol_v1alpha1
+  - apiVersion: retail.cnrm.cloud.google.com/v1alpha1
+    filename: retail.cnrm.cloud.google.com/retailservingconfig_v1alpha1.json
+    kind: RetailServingConfig
+    name: retailservingconfig_v1alpha1
+  - apiVersion: retail.cnrm.cloud.google.com/v1alpha1
+    filename: retail.cnrm.cloud.google.com/retailmodel_v1alpha1.json
+    kind: RetailModel
+    name: retailmodel_v1alpha1
 rke-machine-config.cattle.io:
   - apiVersion: rke-machine-config.cattle.io/v1
     filename: rke-machine-config.cattle.io/hetznerconfig_v1.json
@@ -14580,6 +16164,10 @@ run.cnrm.cloud.google.com:
     filename: run.cnrm.cloud.google.com/runservice_v1beta1.json
     kind: runservice
     name: runservice_v1beta1
+  - apiVersion: run.cnrm.cloud.google.com/v1alpha1
+    filename: run.cnrm.cloud.google.com/runworkerpool_v1alpha1.json
+    kind: RunWorkerPool
+    name: runworkerpool_v1alpha1
 runtime.cluster.x-k8s.io:
   - apiVersion: runtime.cluster.x-k8s.io/v1alpha1
     filename: runtime.cluster.x-k8s.io/extensionconfig_v1alpha1.json
@@ -14934,6 +16522,31 @@ s3control.aws.upbound.io:
     filename: s3control.aws.upbound.io/objectlambdaaccesspoint_v1beta2.json
     kind: ObjectLambdaAccessPoint
     name: objectlambdaaccesspoint_v1beta2
+saasservicemgmt.cnrm.cloud.google.com:
+  - apiVersion: saasservicemgmt.cnrm.cloud.google.com/v1alpha1
+    filename: saasservicemgmt.cnrm.cloud.google.com/saasservicemgmtrelease_v1alpha1.json
+    kind: SaasServiceMgmtRelease
+    name: saasservicemgmtrelease_v1alpha1
+  - apiVersion: saasservicemgmt.cnrm.cloud.google.com/v1alpha1
+    filename: saasservicemgmt.cnrm.cloud.google.com/saasservicemgmtrollout_v1alpha1.json
+    kind: SaaSServiceMgmtRollout
+    name: saasservicemgmtrollout_v1alpha1
+  - apiVersion: saasservicemgmt.cnrm.cloud.google.com/v1alpha1
+    filename: saasservicemgmt.cnrm.cloud.google.com/saasservicemgmttenant_v1alpha1.json
+    kind: SaaSServiceMgmtTenant
+    name: saasservicemgmttenant_v1alpha1
+  - apiVersion: saasservicemgmt.cnrm.cloud.google.com/v1alpha1
+    filename: saasservicemgmt.cnrm.cloud.google.com/saasservicemgmtunitkind_v1alpha1.json
+    kind: SaaSServiceMgmtUnitKind
+    name: saasservicemgmtunitkind_v1alpha1
+  - apiVersion: saasservicemgmt.cnrm.cloud.google.com/v1alpha1
+    filename: saasservicemgmt.cnrm.cloud.google.com/saasservicemgmtrolloutkind_v1alpha1.json
+    kind: SaaSServiceMgmtRolloutKind
+    name: saasservicemgmtrolloutkind_v1alpha1
+  - apiVersion: saasservicemgmt.cnrm.cloud.google.com/v1alpha1
+    filename: saasservicemgmt.cnrm.cloud.google.com/saasservicemgmtunit_v1alpha1.json
+    kind: SaaSServiceMgmtUnit
+    name: saasservicemgmtunit_v1alpha1
 sagemaker.services.k8s.aws:
   - apiVersion: sagemaker.services.k8s.aws/v1alpha1
     filename: sagemaker.services.k8s.aws/userprofile_v1alpha1.json
@@ -15114,6 +16727,10 @@ seaweed.seaweedfs.com:
     filename: seaweed.seaweedfs.com/resourcereferencegrant_v1.json
     kind: resourcereferencegrant
     name: resourcereferencegrant_v1
+  - apiVersion: seaweed.seaweedfs.com/v1
+    filename: seaweed.seaweedfs.com/bucketnotification_v1.json
+    kind: bucketnotification
+    name: bucketnotification_v1
 secret-sync.gke.io:
   - apiVersion: secret-sync.gke.io/v1
     filename: secret-sync.gke.io/secretsync_v1.json
@@ -15256,6 +16873,14 @@ securesourcemanager.cnrm.cloud.google.com:
     filename: securesourcemanager.cnrm.cloud.google.com/securesourcemanagerinstance_v1beta1.json
     kind: SecureSourceManagerInstance
     name: securesourcemanagerinstance_v1beta1
+  - apiVersion: securesourcemanager.cnrm.cloud.google.com/v1alpha1
+    filename: securesourcemanager.cnrm.cloud.google.com/securesourcemanagerhook_v1alpha1.json
+    kind: SecureSourceManagerHook
+    name: securesourcemanagerhook_v1alpha1
+  - apiVersion: securesourcemanager.cnrm.cloud.google.com/v1alpha1
+    filename: securesourcemanager.cnrm.cloud.google.com/securesourcemanagerbranchrule_v1alpha1.json
+    kind: SecureSourceManagerBranchRule
+    name: securesourcemanagerbranchrule_v1alpha1
 security.istio.io:
   - apiVersion: security.istio.io/v1beta1
     filename: security.istio.io/peerauthentication_v1beta1.json
@@ -15290,6 +16915,40 @@ securitycenter.cnrm.cloud.google.com:
     filename: securitycenter.cnrm.cloud.google.com/securitycentersource_v1alpha1.json
     kind: securitycentersource
     name: securitycentersource_v1alpha1
+  - apiVersion: securitycenter.cnrm.cloud.google.com/v1alpha1
+    filename: securitycenter.cnrm.cloud.google.com/securitycentereventthreatdetectioncustommodule_v1alpha1.json
+    kind: SecuritycenterEventThreatDetectionCustomModule
+    name: securitycentereventthreatdetectioncustommodule_v1alpha1
+  - apiVersion: securitycenter.cnrm.cloud.google.com/v1alpha1
+    filename: securitycenter.cnrm.cloud.google.com/securitycentermuteconfig_v1alpha1.json
+    kind: SecurityCenterMuteConfig
+    name: securitycentermuteconfig_v1alpha1
+  - apiVersion: securitycenter.cnrm.cloud.google.com/v1alpha1
+    filename: securitycenter.cnrm.cloud.google.com/securitycentersecurityhealthanalyticscustommodule_v1alpha1.json
+    kind: SecuritycenterSecurityHealthAnalyticsCustomModule
+    name: securitycentersecurityhealthanalyticscustommodule_v1alpha1
+  - apiVersion: securitycenter.cnrm.cloud.google.com/v1alpha1
+    filename: securitycenter.cnrm.cloud.google.com/securitycenterbigqueryexport_v1alpha1.json
+    kind: SecurityCenterBigQueryExport
+    name: securitycenterbigqueryexport_v1alpha1
+securitycentermanagement.cnrm.cloud.google.com:
+  - apiVersion: securitycentermanagement.cnrm.cloud.google.com/v1alpha1
+    filename: securitycentermanagement.cnrm.cloud.google.com/securitycentermanagementeventthreatdetectioncustommodule_v1alpha1.json
+    kind: SecurityCenterManagementEventThreatDetectionCustomModule
+    name: securitycentermanagementeventthreatdetectioncustommodule_v1alpha1
+  - apiVersion: securitycentermanagement.cnrm.cloud.google.com/v1alpha1
+    filename: securitycentermanagement.cnrm.cloud.google.com/securitycentermanagementsecurityhealthanalyticscustommodule_v1alpha1.json
+    kind: SecurityCenterManagementSecurityHealthAnalyticsCustomModule
+    name: securitycentermanagementsecurityhealthanalyticscustommodule_v1alpha1
+securityposture.cnrm.cloud.google.com:
+  - apiVersion: securityposture.cnrm.cloud.google.com/v1alpha1
+    filename: securityposture.cnrm.cloud.google.com/securitypostureposture_v1alpha1.json
+    kind: SecurityposturePosture
+    name: securitypostureposture_v1alpha1
+  - apiVersion: securityposture.cnrm.cloud.google.com/v1alpha1
+    filename: securityposture.cnrm.cloud.google.com/securitypostureposturedeployment_v1alpha1.json
+    kind: SecurityposturePostureDeployment
+    name: securitypostureposturedeployment_v1alpha1
 servicebus.azure.com:
   - apiVersion: servicebus.azure.com/v1api20221001preview
     filename: servicebus.azure.com/namespacestopicssubscription_v1api20221001preview.json
@@ -15409,6 +17068,10 @@ servicenetworking.cnrm.cloud.google.com:
     filename: servicenetworking.cnrm.cloud.google.com/servicenetworkingconnection_v1beta1.json
     kind: servicenetworkingconnection
     name: servicenetworkingconnection_v1beta1
+  - apiVersion: servicenetworking.cnrm.cloud.google.com/v1alpha1
+    filename: servicenetworking.cnrm.cloud.google.com/servicenetworkingpeereddnsdomain_v1alpha1.json
+    kind: ServiceNetworkingPeeredDNSDomain
+    name: servicenetworkingpeereddnsdomain_v1alpha1
 services.k8s.aws:
   - apiVersion: services.k8s.aws/v1alpha1
     filename: services.k8s.aws/fieldexport_v1alpha1.json
@@ -15822,6 +17485,14 @@ spanner.cnrm.cloud.google.com:
     filename: spanner.cnrm.cloud.google.com/spannerbackupschedule_v1beta1.json
     kind: SpannerBackupSchedule
     name: spannerbackupschedule_v1beta1
+  - apiVersion: spanner.cnrm.cloud.google.com/v1alpha1
+    filename: spanner.cnrm.cloud.google.com/spannerinstanceconfig_v1alpha1.json
+    kind: SpannerInstanceConfig
+    name: spannerinstanceconfig_v1alpha1
+  - apiVersion: spanner.cnrm.cloud.google.com/v1alpha1
+    filename: spanner.cnrm.cloud.google.com/spannerinstancepartition_v1alpha1.json
+    kind: SpannerInstancePartition
+    name: spannerinstancepartition_v1alpha1
 sparkoperator.k8s.io:
   - apiVersion: sparkoperator.k8s.io/v1beta2
     filename: sparkoperator.k8s.io/sparkapplication_v1beta2.json
@@ -15983,6 +17654,11 @@ sql.cnrm.cloud.google.com:
     filename: sql.cnrm.cloud.google.com/sqluser_v1beta1.json
     kind: sqluser
     name: sqluser_v1beta1
+sqladmin.cnrm.cloud.google.com:
+  - apiVersion: sqladmin.cnrm.cloud.google.com/v1alpha1
+    filename: sqladmin.cnrm.cloud.google.com/sqladminbackup_v1alpha1.json
+    kind: SQLAdminBackup
+    name: sqladminbackup_v1alpha1
 sqs.aws.m.upbound.io:
   - apiVersion: sqs.aws.m.upbound.io/v1beta1
     filename: sqs.aws.m.upbound.io/queue_v1beta1.json
@@ -16178,6 +17854,27 @@ storage.cnrm.cloud.google.com:
     filename: storage.cnrm.cloud.google.com/storageanywherecache_v1alpha1.json
     kind: StorageAnywhereCache
     name: storageanywherecache_v1alpha1
+  - apiVersion: storage.cnrm.cloud.google.com/v1alpha1
+    filename: storage.cnrm.cloud.google.com/storagemanagedfolder_v1alpha1.json
+    kind: StorageManagedFolder
+    name: storagemanagedfolder_v1alpha1
+  - apiVersion: storage.cnrm.cloud.google.com/v1alpha1
+    filename: storage.cnrm.cloud.google.com/storagerapidcache_v1alpha1.json
+    kind: StorageRapidCache
+    name: storagerapidcache_v1alpha1
+  - apiVersion: storage.cnrm.cloud.google.com/v1alpha1
+    filename: storage.cnrm.cloud.google.com/storagefolder_v1alpha1.json
+    kind: StorageFolder
+    name: storagefolder_v1alpha1
+storageinsights.cnrm.cloud.google.com:
+  - apiVersion: storageinsights.cnrm.cloud.google.com/v1alpha1
+    filename: storageinsights.cnrm.cloud.google.com/storageinsightsdatasetconfig_v1alpha1.json
+    kind: StorageInsightsDatasetConfig
+    name: storageinsightsdatasetconfig_v1alpha1
+  - apiVersion: storageinsights.cnrm.cloud.google.com/v1alpha1
+    filename: storageinsights.cnrm.cloud.google.com/storageinsightsreportconfig_v1alpha1.json
+    kind: StorageInsightsReportConfig
+    name: storageinsightsreportconfig_v1alpha1
 storagetransfer.cnrm.cloud.google.com:
   - apiVersion: storagetransfer.cnrm.cloud.google.com/v1beta1
     filename: storagetransfer.cnrm.cloud.google.com/storagetransferjob_v1beta1.json
@@ -16225,6 +17922,18 @@ stunner.l7mp.io:
     filename: stunner.l7mp.io/staticservice_v1alpha1.json
     kind: StaticService
     name: staticservice_v1alpha1
+  - apiVersion: stunner.l7mp.io/v1
+    filename: stunner.l7mp.io/tcproute_v1.json
+    kind: TCPRoute
+    name: tcproute_v1
+  - apiVersion: stunner.l7mp.io/v1alpha1
+    filename: stunner.l7mp.io/siptrunk_v1alpha1.json
+    kind: SIPTrunk
+    name: siptrunk_v1alpha1
+  - apiVersion: stunner.l7mp.io/v1
+    filename: stunner.l7mp.io/turnroute_v1.json
+    kind: TURNRoute
+    name: turnroute_v1
 subscription.azure.com:
   - apiVersion: subscription.azure.com/v1api20211001
     filename: subscription.azure.com/alias_v1api20211001.json
@@ -16303,6 +18012,19 @@ talos.dev:
     filename: talos.dev/serviceaccount_v1alpha1.json
     kind: serviceaccount
     name: serviceaccount_v1alpha1
+telcoautomation.cnrm.cloud.google.com:
+  - apiVersion: telcoautomation.cnrm.cloud.google.com/v1alpha1
+    filename: telcoautomation.cnrm.cloud.google.com/telcoautomationdeployment_v1alpha1.json
+    kind: TelcoAutomationDeployment
+    name: telcoautomationdeployment_v1alpha1
+  - apiVersion: telcoautomation.cnrm.cloud.google.com/v1alpha1
+    filename: telcoautomation.cnrm.cloud.google.com/telcoautomationblueprint_v1alpha1.json
+    kind: TelcoAutomationBlueprint
+    name: telcoautomationblueprint_v1alpha1
+  - apiVersion: telcoautomation.cnrm.cloud.google.com/v1alpha1
+    filename: telcoautomation.cnrm.cloud.google.com/telcoautomationorchestrationcluster_v1alpha1.json
+    kind: TelcoAutomationOrchestrationCluster
+    name: telcoautomationorchestrationcluster_v1alpha1
 telemetry.istio.io:
   - apiVersion: telemetry.istio.io/v1
     filename: telemetry.istio.io/telemetry_v1.json
@@ -16408,6 +18130,15 @@ temporal.io:
     filename: temporal.io/workerresourcetemplate_v1alpha1.json
     kind: workerresourcetemplate
     name: workerresourcetemplate_v1alpha1
+  - apiVersion: temporal.io/v1alpha1
+    filename: temporal.io/clusterconnection_v1alpha1.json
+    kind: clusterconnection
+    name: clusterconnection_v1alpha1
+testing.cnrm.cloud.google.com:
+  - apiVersion: testing.cnrm.cloud.google.com/v1alpha1
+    filename: testing.cnrm.cloud.google.com/testingdevicesession_v1alpha1.json
+    kind: TestingDeviceSession
+    name: testingdevicesession_v1alpha1
 tests.testkube.io:
   - apiVersion: tests.testkube.io/v2
     filename: tests.testkube.io/script_v2.json
@@ -16496,6 +18227,14 @@ tpu.cnrm.cloud.google.com:
     filename: tpu.cnrm.cloud.google.com/tpunode_v1alpha1.json
     kind: tpunode
     name: tpunode_v1alpha1
+  - apiVersion: tpu.cnrm.cloud.google.com/v1alpha1
+    filename: tpu.cnrm.cloud.google.com/tpuvirtualmachine_v1alpha1.json
+    kind: TPUVirtualMachine
+    name: tpuvirtualmachine_v1alpha1
+  - apiVersion: tpu.cnrm.cloud.google.com/v1alpha1
+    filename: tpu.cnrm.cloud.google.com/tpuqueuedresource_v1alpha1.json
+    kind: TPUQueuedResource
+    name: tpuqueuedresource_v1alpha1
 traefik.containo.us:
   - apiVersion: traefik.containo.us/v1alpha1
     filename: traefik.containo.us/ingressroute_v1alpha1.json
@@ -16574,6 +18313,36 @@ traefik.io:
     filename: traefik.io/middleware_v1alpha1.json
     kind: Middleware
     name: middleware_v1alpha1
+transcoder.cnrm.cloud.google.com:
+  - apiVersion: transcoder.cnrm.cloud.google.com/v1alpha1
+    filename: transcoder.cnrm.cloud.google.com/transcoderjob_v1alpha1.json
+    kind: TranscoderJob
+    name: transcoderjob_v1alpha1
+  - apiVersion: transcoder.cnrm.cloud.google.com/v1alpha1
+    filename: transcoder.cnrm.cloud.google.com/transcoderjobtemplate_v1alpha1.json
+    kind: TranscoderJobTemplate
+    name: transcoderjobtemplate_v1alpha1
+translate.cnrm.cloud.google.com:
+  - apiVersion: translate.cnrm.cloud.google.com/v1alpha1
+    filename: translate.cnrm.cloud.google.com/translatedataset_v1alpha1.json
+    kind: TranslateDataset
+    name: translatedataset_v1alpha1
+  - apiVersion: translate.cnrm.cloud.google.com/v1alpha1
+    filename: translate.cnrm.cloud.google.com/translateglossary_v1alpha1.json
+    kind: TranslateGlossary
+    name: translateglossary_v1alpha1
+  - apiVersion: translate.cnrm.cloud.google.com/v1alpha1
+    filename: translate.cnrm.cloud.google.com/translateglossaryentry_v1alpha1.json
+    kind: TranslateGlossaryEntry
+    name: translateglossaryentry_v1alpha1
+  - apiVersion: translate.cnrm.cloud.google.com/v1alpha1
+    filename: translate.cnrm.cloud.google.com/translateadaptivemtdataset_v1alpha1.json
+    kind: TranslateAdaptiveMtDataset
+    name: translateadaptivemtdataset_v1alpha1
+  - apiVersion: translate.cnrm.cloud.google.com/v1alpha1
+    filename: translate.cnrm.cloud.google.com/translatemodel_v1alpha1.json
+    kind: TranslateModel
+    name: translatemodel_v1alpha1
 trident.netapp.io:
   - apiVersion: trident.netapp.io/v1
     filename: trident.netapp.io/tridentvolumepublication_v1.json
@@ -16651,6 +18420,11 @@ trident.netapp.io:
     filename: trident.netapp.io/tridentactionsnapshotrestore_v1.json
     kind: tridentactionsnapshotrestore
     name: tridentactionsnapshotrestore_v1
+trust-manager.io:
+  - apiVersion: trust-manager.io/v1alpha2
+    filename: trust-manager.io/clusterbundle_v1alpha2.json
+    kind: clusterbundle
+    name: clusterbundle_v1alpha2
 trust.cert-manager.io:
   - apiVersion: trust.cert-manager.io/v1alpha1
     filename: trust.cert-manager.io/bundle_v1alpha1.json
@@ -16749,6 +18523,23 @@ v1.edp.epam.com:
     filename: v1.edp.epam.com/keycloakrealmgroup_v1.json
     kind: KeycloakRealmGroup
     name: keycloakrealmgroup_v1
+valkey.buf.red:
+  - apiVersion: valkey.buf.red/v1alpha1
+    filename: valkey.buf.red/failover_v1alpha1.json
+    kind: Failover
+    name: failover_v1alpha1
+  - apiVersion: valkey.buf.red/v1alpha1
+    filename: valkey.buf.red/user_v1alpha1.json
+    kind: User
+    name: user_v1alpha1
+  - apiVersion: valkey.buf.red/v1alpha1
+    filename: valkey.buf.red/cluster_v1alpha1.json
+    kind: Cluster
+    name: cluster_v1alpha1
+  - apiVersion: valkey.buf.red/v1alpha1
+    filename: valkey.buf.red/sentinel_v1alpha1.json
+    kind: Sentinel
+    name: sentinel_v1alpha1
 valkey.io:
   - apiVersion: valkey.io/v1alpha1
     filename: valkey.io/valkeynode_v1alpha1.json
@@ -16763,6 +18554,15 @@ vault.banzaicloud.com:
     filename: vault.banzaicloud.com/vault_v1alpha1.json
     kind: vault
     name: vault_v1alpha1
+vectorsearch.cnrm.cloud.google.com:
+  - apiVersion: vectorsearch.cnrm.cloud.google.com/v1alpha1
+    filename: vectorsearch.cnrm.cloud.google.com/vectorsearchindex_v1alpha1.json
+    kind: VectorsearchIndex
+    name: vectorsearchindex_v1alpha1
+  - apiVersion: vectorsearch.cnrm.cloud.google.com/v1alpha1
+    filename: vectorsearch.cnrm.cloud.google.com/vectorsearchcollection_v1alpha1.json
+    kind: VectorSearchCollection
+    name: vectorsearchcollection_v1alpha1
 velero.io:
   - apiVersion: velero.io/v1
     filename: velero.io/deletebackuprequest_v1.json
@@ -16869,6 +18669,134 @@ vertexai.cnrm.cloud.google.com:
     filename: vertexai.cnrm.cloud.google.com/vertexaimetadatastore_v1beta1.json
     kind: VertexAIMetadataStore
     name: vertexaimetadatastore_v1beta1
+  - apiVersion: vertexai.cnrm.cloud.google.com/v1alpha1
+    filename: vertexai.cnrm.cloud.google.com/vertexaifeaturegroup_v1alpha1.json
+    kind: VertexAIFeatureGroup
+    name: vertexaifeaturegroup_v1alpha1
+  - apiVersion: vertexai.cnrm.cloud.google.com/v1alpha1
+    filename: vertexai.cnrm.cloud.google.com/vertexaideploymentresourcepool_v1alpha1.json
+    kind: VertexAIDeploymentResourcePool
+    name: vertexaideploymentresourcepool_v1alpha1
+  - apiVersion: vertexai.cnrm.cloud.google.com/v1alpha1
+    filename: vertexai.cnrm.cloud.google.com/vertexaidatalabelingjob_v1alpha1.json
+    kind: VertexAIDataLabelingJob
+    name: vertexaidatalabelingjob_v1alpha1
+  - apiVersion: vertexai.cnrm.cloud.google.com/v1alpha1
+    filename: vertexai.cnrm.cloud.google.com/vertexaiexamplestore_v1alpha1.json
+    kind: VertexAIExampleStore
+    name: vertexaiexamplestore_v1alpha1
+  - apiVersion: vertexai.cnrm.cloud.google.com/v1alpha1
+    filename: vertexai.cnrm.cloud.google.com/vertexaitensorboardexperiment_v1alpha1.json
+    kind: VertexAITensorboardExperiment
+    name: vertexaitensorboardexperiment_v1alpha1
+videostitcher.cnrm.cloud.google.com:
+  - apiVersion: videostitcher.cnrm.cloud.google.com/v1alpha1
+    filename: videostitcher.cnrm.cloud.google.com/videostitchercdnkey_v1alpha1.json
+    kind: VideoStitcherCDNKey
+    name: videostitchercdnkey_v1alpha1
+  - apiVersion: videostitcher.cnrm.cloud.google.com/v1alpha1
+    filename: videostitcher.cnrm.cloud.google.com/videostitchervodconfig_v1alpha1.json
+    kind: VideoStitcherVODConfig
+    name: videostitchervodconfig_v1alpha1
+  - apiVersion: videostitcher.cnrm.cloud.google.com/v1alpha1
+    filename: videostitcher.cnrm.cloud.google.com/videostitcherliveconfig_v1alpha1.json
+    kind: VideoStitcherLiveConfig
+    name: videostitcherliveconfig_v1alpha1
+  - apiVersion: videostitcher.cnrm.cloud.google.com/v1alpha1
+    filename: videostitcher.cnrm.cloud.google.com/videostitcherslate_v1alpha1.json
+    kind: VideoStitcherSlate
+    name: videostitcherslate_v1alpha1
+vision.cnrm.cloud.google.com:
+  - apiVersion: vision.cnrm.cloud.google.com/v1alpha1
+    filename: vision.cnrm.cloud.google.com/visionproduct_v1alpha1.json
+    kind: VisionProduct
+    name: visionproduct_v1alpha1
+  - apiVersion: vision.cnrm.cloud.google.com/v1alpha1
+    filename: vision.cnrm.cloud.google.com/visionreferenceimage_v1alpha1.json
+    kind: VisionReferenceImage
+    name: visionreferenceimage_v1alpha1
+  - apiVersion: vision.cnrm.cloud.google.com/v1alpha1
+    filename: vision.cnrm.cloud.google.com/visionproductset_v1alpha1.json
+    kind: VisionProductSet
+    name: visionproductset_v1alpha1
+visionai.cnrm.cloud.google.com:
+  - apiVersion: visionai.cnrm.cloud.google.com/v1alpha1
+    filename: visionai.cnrm.cloud.google.com/visionaistream_v1alpha1.json
+    kind: VisionAIStream
+    name: visionaistream_v1alpha1
+  - apiVersion: visionai.cnrm.cloud.google.com/v1alpha1
+    filename: visionai.cnrm.cloud.google.com/visionaidataschema_v1alpha1.json
+    kind: VisionAIDataSchema
+    name: visionaidataschema_v1alpha1
+  - apiVersion: visionai.cnrm.cloud.google.com/v1alpha1
+    filename: visionai.cnrm.cloud.google.com/visionaicollection_v1alpha1.json
+    kind: VisionAICollection
+    name: visionaicollection_v1alpha1
+  - apiVersion: visionai.cnrm.cloud.google.com/v1alpha1
+    filename: visionai.cnrm.cloud.google.com/visionaisearchconfig_v1alpha1.json
+    kind: VisionAISearchConfig
+    name: visionaisearchconfig_v1alpha1
+  - apiVersion: visionai.cnrm.cloud.google.com/v1alpha1
+    filename: visionai.cnrm.cloud.google.com/visionaiannotation_v1alpha1.json
+    kind: VisionAIAnnotation
+    name: visionaiannotation_v1alpha1
+  - apiVersion: visionai.cnrm.cloud.google.com/v1alpha1
+    filename: visionai.cnrm.cloud.google.com/visionaiindexendpoint_v1alpha1.json
+    kind: VisionAIIndexEndpoint
+    name: visionaiindexendpoint_v1alpha1
+  - apiVersion: visionai.cnrm.cloud.google.com/v1alpha1
+    filename: visionai.cnrm.cloud.google.com/visionaiasset_v1alpha1.json
+    kind: VisionAIAsset
+    name: visionaiasset_v1alpha1
+  - apiVersion: visionai.cnrm.cloud.google.com/v1alpha1
+    filename: visionai.cnrm.cloud.google.com/visionaicluster_v1alpha1.json
+    kind: VisionAICluster
+    name: visionaicluster_v1alpha1
+  - apiVersion: visionai.cnrm.cloud.google.com/v1alpha1
+    filename: visionai.cnrm.cloud.google.com/visionaiindex_v1alpha1.json
+    kind: VisionAIIndex
+    name: visionaiindex_v1alpha1
+  - apiVersion: visionai.cnrm.cloud.google.com/v1alpha1
+    filename: visionai.cnrm.cloud.google.com/visionaioperator_v1alpha1.json
+    kind: VisionAIOperator
+    name: visionaioperator_v1alpha1
+  - apiVersion: visionai.cnrm.cloud.google.com/v1alpha1
+    filename: visionai.cnrm.cloud.google.com/visionaicorpus_v1alpha1.json
+    kind: VisionAICorpus
+    name: visionaicorpus_v1alpha1
+  - apiVersion: visionai.cnrm.cloud.google.com/v1alpha1
+    filename: visionai.cnrm.cloud.google.com/visionaiapplication_v1alpha1.json
+    kind: VisionAIApplication
+    name: visionaiapplication_v1alpha1
+  - apiVersion: visionai.cnrm.cloud.google.com/v1alpha1
+    filename: visionai.cnrm.cloud.google.com/visionaisearchhypernym_v1alpha1.json
+    kind: VisionAISearchHypernym
+    name: visionaisearchhypernym_v1alpha1
+  - apiVersion: visionai.cnrm.cloud.google.com/v1alpha1
+    filename: visionai.cnrm.cloud.google.com/visionaiprocessor_v1alpha1.json
+    kind: VisionAIProcessor
+    name: visionaiprocessor_v1alpha1
+vmmigration.cnrm.cloud.google.com:
+  - apiVersion: vmmigration.cnrm.cloud.google.com/v1alpha1
+    filename: vmmigration.cnrm.cloud.google.com/vmmigrationsource_v1alpha1.json
+    kind: VMMigrationSource
+    name: vmmigrationsource_v1alpha1
+  - apiVersion: vmmigration.cnrm.cloud.google.com/v1alpha1
+    filename: vmmigration.cnrm.cloud.google.com/vmmigrationmigratingvm_v1alpha1.json
+    kind: VMMigrationMigratingVM
+    name: vmmigrationmigratingvm_v1alpha1
+  - apiVersion: vmmigration.cnrm.cloud.google.com/v1alpha1
+    filename: vmmigration.cnrm.cloud.google.com/vmmigrationtargetproject_v1alpha1.json
+    kind: VMMigrationTargetProject
+    name: vmmigrationtargetproject_v1alpha1
+  - apiVersion: vmmigration.cnrm.cloud.google.com/v1alpha1
+    filename: vmmigration.cnrm.cloud.google.com/vmmigrationgroup_v1alpha1.json
+    kind: VMMigrationGroup
+    name: vmmigrationgroup_v1alpha1
+  - apiVersion: vmmigration.cnrm.cloud.google.com/v1alpha1
+    filename: vmmigration.cnrm.cloud.google.com/vmmigrationdatacenterconnector_v1alpha1.json
+    kind: VMMigrationDatacenterConnector
+    name: vmmigrationdatacenterconnector_v1alpha1
 vmwareengine.cnrm.cloud.google.com:
   - apiVersion: vmwareengine.cnrm.cloud.google.com/v1beta1
     filename: vmwareengine.cnrm.cloud.google.com/vmwareengineexternaladdress_v1beta1.json
@@ -16878,6 +18806,42 @@ vmwareengine.cnrm.cloud.google.com:
     filename: vmwareengine.cnrm.cloud.google.com/vmwareengineexternaladdress_v1alpha1.json
     kind: VMwareEngineExternalAddress
     name: vmwareengineexternaladdress_v1alpha1
+  - apiVersion: vmwareengine.cnrm.cloud.google.com/v1alpha1
+    filename: vmwareengine.cnrm.cloud.google.com/vmwareengineprivateconnection_v1alpha1.json
+    kind: VMwareEnginePrivateConnection
+    name: vmwareengineprivateconnection_v1alpha1
+  - apiVersion: vmwareengine.cnrm.cloud.google.com/v1alpha1
+    filename: vmwareengine.cnrm.cloud.google.com/vmwareengineloggingserver_v1alpha1.json
+    kind: VMwareEngineLoggingServer
+    name: vmwareengineloggingserver_v1alpha1
+  - apiVersion: vmwareengine.cnrm.cloud.google.com/v1alpha1
+    filename: vmwareengine.cnrm.cloud.google.com/vmwareenginenetworkpolicy_v1alpha1.json
+    kind: VMwareEngineNetworkPolicy
+    name: vmwareenginenetworkpolicy_v1alpha1
+  - apiVersion: vmwareengine.cnrm.cloud.google.com/v1alpha1
+    filename: vmwareengine.cnrm.cloud.google.com/vmwareenginenetwork_v1alpha1.json
+    kind: VMwareEngineNetwork
+    name: vmwareenginenetwork_v1alpha1
+  - apiVersion: vmwareengine.cnrm.cloud.google.com/v1alpha1
+    filename: vmwareengine.cnrm.cloud.google.com/vmwareenginecluster_v1alpha1.json
+    kind: VMwareEngineCluster
+    name: vmwareenginecluster_v1alpha1
+  - apiVersion: vmwareengine.cnrm.cloud.google.com/v1alpha1
+    filename: vmwareengine.cnrm.cloud.google.com/vmwareengineexternalaccessrule_v1alpha1.json
+    kind: VMwareEngineExternalAccessRule
+    name: vmwareengineexternalaccessrule_v1alpha1
+  - apiVersion: vmwareengine.cnrm.cloud.google.com/v1alpha1
+    filename: vmwareengine.cnrm.cloud.google.com/vmwareenginemanagementdnszonebinding_v1alpha1.json
+    kind: VMwareEngineManagementDNSZoneBinding
+    name: vmwareenginemanagementdnszonebinding_v1alpha1
+  - apiVersion: vmwareengine.cnrm.cloud.google.com/v1alpha1
+    filename: vmwareengine.cnrm.cloud.google.com/vmwareengineprivatecloud_v1alpha1.json
+    kind: VMwareEnginePrivateCloud
+    name: vmwareengineprivatecloud_v1alpha1
+  - apiVersion: vmwareengine.cnrm.cloud.google.com/v1alpha1
+    filename: vmwareengine.cnrm.cloud.google.com/vmwareenginenetworkpeering_v1alpha1.json
+    kind: VMwareEngineNetworkPeering
+    name: vmwareenginenetworkpeering_v1alpha1
 volsync.backube:
   - apiVersion: volsync.backube/v1alpha1
     filename: volsync.backube/replicationsource_v1alpha1.json
@@ -16971,6 +18935,11 @@ web.azure.com:
     filename: web.azure.com/sitessourcecontrol_v1api20220301.json
     kind: sitessourcecontrol
     name: sitessourcecontrol_v1api20220301
+websecurityscanner.cnrm.cloud.google.com:
+  - apiVersion: websecurityscanner.cnrm.cloud.google.com/v1alpha1
+    filename: websecurityscanner.cnrm.cloud.google.com/websecurityscannerscanconfig_v1alpha1.json
+    kind: WebSecurityScannerScanConfig
+    name: websecurityscannerscanconfig_v1alpha1
 wgpolicyk8s.io:
   - apiVersion: wgpolicyk8s.io/v1alpha2
     filename: wgpolicyk8s.io/clusterpolicyreport_v1alpha2.json
@@ -16993,11 +18962,21 @@ work.open-cluster-management.io:
     filename: work.open-cluster-management.io/manifestwork_v1.json
     kind: ManifestWork
     name: manifestwork_v1
+workflowexecutions.cnrm.cloud.google.com:
+  - apiVersion: workflowexecutions.cnrm.cloud.google.com/v1alpha1
+    filename: workflowexecutions.cnrm.cloud.google.com/workflowsexecution_v1alpha1.json
+    kind: WorkflowsExecution
+    name: workflowsexecution_v1alpha1
 workflows.cnrm.cloud.google.com:
   - apiVersion: workflows.cnrm.cloud.google.com/v1alpha1
     filename: workflows.cnrm.cloud.google.com/workflowsworkflow_v1alpha1.json
     kind: workflowsworkflow
     name: workflowsworkflow_v1alpha1
+workloadmanager.cnrm.cloud.google.com:
+  - apiVersion: workloadmanager.cnrm.cloud.google.com/v1alpha1
+    filename: workloadmanager.cnrm.cloud.google.com/workloadmanagerevaluation_v1alpha1.json
+    kind: WorkloadManagerEvaluation
+    name: workloadmanagerevaluation_v1alpha1
 workstations.cnrm.cloud.google.com:
   - apiVersion: workstations.cnrm.cloud.google.com/v1alpha1
     filename: workstations.cnrm.cloud.google.com/workstationcluster_v1alpha1.json
